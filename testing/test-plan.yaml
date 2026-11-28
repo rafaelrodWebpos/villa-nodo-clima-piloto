@@ -2225,7 +2225,7 @@ tests:
       FSD 0.9.12 (H-94/H-95): núcleo de conectividad — STA asociado sin IP 59 s → nada, 60 s →
       wifi_down con desasociación; IP_LOST en CONECTANDO_BROKER, OPERATIVO y OTA_DESCARGA →
       wifi_down (T14, T16, T22); en VALIDANDO solo el plazo de T06 (20 s)
-    impl: null   # firmware en la ronda siguiente (§3.6)
+    impl: tests/host/test_vigia.c   # núcleo puro (conectividad_vigia); la conexión al adaptador Wi-Fi va en la ronda de firmware de §3.6
   - id: TC-CON-20
     shape: atomic
     kind: standard
@@ -2266,7 +2266,7 @@ tests:
       FSD 0.9.12: broker_ausente a 600 s de la entrada en CONECTANDO_BROKER (no a 599 s); tras
       T27 y T08, el siguiente a 600 s de la nueva entrada; salir del estado cancela el
       temporizador; T27 desasocia y lanza un intento de unión con el backoff a 1 s
-    impl: null   # firmware en la ronda siguiente (§3.6)
+    impl: tests/host/test_vigia.c   # núcleo puro (conectividad_vigia + T27); la conexión al adaptador va en la ronda de firmware de §3.6
   - id: TC-CON-19
     shape: atomic
     kind: standard

@@ -17,6 +17,7 @@ typedef enum {
     CON_EV_OTA_OK,                       /* T19: descarga y validación completas */
     CON_EV_OTA_ERR,                      /* T20: fallo de la descarga o de la imagen */
     CON_EV_VALIDACION_VENCE,             /* T23: 300 s sin T11 desde el arranque (región de validación) */
+    CON_EV_BROKER_AUSENTE,               /* T27: 600 s en CONECTANDO_BROKER (FR-CON-09, vigía) */
     CON_N_EVENTOS                        /* el resto de §6.4 llega con sus filas */
 } con_evento_t;
 
@@ -46,6 +47,7 @@ typedef enum {
     CON_ACC_ABORTAR_WIFI,      /* T22 (wifi_down): abortar la descarga, ota = error:red, reintento Wi-Fi */
     CON_ACC_ABORTAR_MQTT,      /* T22 (mqtt_down): abortar la descarga, ota = error:red, reintento MQTT */
     CON_ACC_ROLLBACK,          /* T23: reiniciar; el bootloader arranca la imagen anterior */
+    CON_ACC_REASOCIAR,         /* T27: detener MQTT, desasociar el STA y un intento de unión a 1 s (FR-CON-09) */
 } con_accion_t;
 
 typedef struct {

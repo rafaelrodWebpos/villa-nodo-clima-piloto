@@ -10,7 +10,7 @@ static const char *const NOMBRE_ESTADO[CON_N_ESTADOS] = {
 };
 static const char *const NOMBRE_EVENTO[CON_N_EVENTOS] = {
     "fin_arranque", "envío", "wifi_up", "wifi_down", "backoff", "mqtt_up", "mqtt_down",
-    "portal_vence", "cmd_ota", "ota_ok", "ota_err", "validacion_vence",
+    "portal_vence", "cmd_ota", "ota_ok", "ota_err", "validacion_vence", "broker_ausente",
 };
 
 con_transicion_t con_transicion(con_estado_t origen, con_evento_t evento, con_guardas_t g)
@@ -70,6 +70,7 @@ con_transicion_t con_transicion(con_estado_t origen, con_evento_t evento, con_gu
         case CON_EV_MQTT_DOWN: return (con_transicion_t){"T12", CON_CONECTANDO_BROKER, CON_ACC_PROGRAMAR_REINTENTO_MQTT};
         case CON_EV_BACKOFF:   return (con_transicion_t){"T13", CON_CONECTANDO_BROKER, CON_ACC_INTENTAR_MQTT};
         case CON_EV_WIFI_DOWN: return (con_transicion_t){"T14", CON_CONECTANDO_WIFI, CON_ACC_RED_CAIDA};
+        case CON_EV_BROKER_AUSENTE: return (con_transicion_t){"T27", CON_CONECTANDO_WIFI, CON_ACC_REASOCIAR};
         default: break;                  /* wifi_up: ign (§6.4) */
         }
     }
