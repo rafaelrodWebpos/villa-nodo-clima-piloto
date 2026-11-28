@@ -92,3 +92,8 @@ const char *con_nombre_evento(con_evento_t ev)
 {
     return (ev >= 0 && ev < CON_N_EVENTOS) ? NOMBRE_EVENTO[ev] : "?";
 }
+
+bool con_ip_lost_cuenta(con_estado_t e)
+{
+    return e == CON_CONECTANDO_BROKER || e == CON_OPERATIVO || e == CON_OTA_DESCARGA;
+}

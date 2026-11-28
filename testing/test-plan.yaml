@@ -2226,6 +2226,19 @@ tests:
       wifi_down con desasociación; IP_LOST en CONECTANDO_BROKER, OPERATIVO y OTA_DESCARGA →
       wifi_down (T14, T16, T22); en VALIDANDO solo el plazo de T06 (20 s)
     impl: null   # firmware en la ronda siguiente (§3.6)
+  - id: TC-CON-20
+    shape: atomic
+    kind: standard
+    wave: 1
+    phase: 4
+    tier: host
+    verifies: [FR-CON-08]
+    needs: [hosted-ci]
+    expect: >
+      FSD 0.9.13 (propietario, 2026-11-23): con_ip_lost_cuenta() es verdadero solo en
+      CONECTANDO_BROKER, OPERATIVO y OTA_DESCARGA; falso en ARRANQUE, PORTAL, VALIDANDO,
+      CONECTANDO_WIFI, ESPERA y fuera de rango (IP_LOST sin IP no suelta la asociación)
+    impl: tests/host/test_ip_lost.c   # la conexión al adaptador Wi-Fi va en la ronda de firmware de §3.6
   - id: TC-CON-17
     shape: atomic
     kind: standard

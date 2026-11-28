@@ -2,7 +2,7 @@
 
 ```yaml
 document_status: vigente — Load defined
-fsd_version: 0.9.12
+fsd_version: 0.9.13
 repository: villa-nodo-clima-piloto (público)
 baseline_commit: (commit que introduce este documento)
 applicable_firmware_version: ninguna todavía
@@ -10,7 +10,7 @@ author: Rafael Rodriguez
 reviewers: []
 approval_status: decisiones D1–D22 y FR-OTA-11 aceptadas por el propietario (2026-10-11); D23 aceptada por el propietario (2026-11-02)
 created: 2026-10-11
-last_updated: 2026-11-10
+last_updated: 2026-11-28
 change_history:
   - 0.1.0 (2026-10-11): versión inicial; incluye sincronización SNTP (FR-TIME-*) y lista OTA
     verificada contra la cadena de redirección real de GitHub Releases.
@@ -160,6 +160,11 @@ change_history:
     puerta 01 (2026-11-21, propietario): salvedad de §3.6, rig de la fila bench de FR-CON-08 (contrato
     DHCP de 30 s), caso CONECTANDO_WIFI en su núcleo, nota en FR-CON-04 y FR-MED-02, tolerancia de
     FR-CON-09 y orden de T27; los valores aprobados no cambian.
+  - 0.9.13 (2026-11-28): aclaración del propietario (2026-11-23) en FR-CON-08: `IP_LOST` solo
+    cuenta en los estados que tienen IP (CONECTANDO_BROKER, OPERATIVO y OTA_DESCARGA). ESP-IDF
+    6.0.3 emite `IP_EVENT_STA_LOST_IP` unos 120 s después de cada desconexión aunque el nodo nunca
+    haya tenido IP; en nodo-agua eso soltaba la asociación cada 120 s (su TC-CON-06, FSD de agua
+    0.8.2). En los demás estados se ignora. Contrato host ampliado. Sin otros cambios.
 superseded_requirements: []
 open_decisions: []
 related_test_baseline: ninguna todavía (testing/test-plan.yaml, propiedad de /build)
@@ -730,7 +735,10 @@ y sus fallos llegan como `ota_err` (T20).
 - **FR-CON-08** [Must] [user] (H-94, H-95): fuera de VALIDANDO, si el STA pierde su IP
   (`IP_LOST`) o pasa **60 s** asociado sin obtener IP, el nodo deberá desasociar el STA,
   escribir E15 y tratarlo como `wifi_down` en ≤ **1 s** (T09, T14, T16 o T22, según el estado),
-  sin reiniciarse.
+  sin reiniciarse. `IP_LOST` solo cuenta en los estados que tienen IP (CONECTANDO_BROKER,
+  OPERATIVO y OTA_DESCARGA); en los demás deberá ignorarse, sin desasociar ni escribir E15,
+  porque ESP-IDF 6.0.3 lo emite unos 120 s después de cada desconexión aunque el nodo nunca haya
+  tenido IP [user, 2026-11-23].
 - **FR-CON-09** [Must] [user] (H-94, H-95): con el Wi-Fi asociado y con IP, si el nodo lleva
   **600 s** seguidos en CONECTANDO_BROKER, deberá desasociar el STA y volver a unirse
   (`broker_ausente`, T27) en ≤ **1 s**, sin reiniciarse. Como cada entrada en CONECTANDO_BROKER
@@ -821,7 +829,7 @@ verification:
 | FR-CON-06 | Aprovisionar contra el AP del banco y apagar ese AP (desde el arranque en la Fase 1; después de conectar, pasando por T14 (broker caído) o T16 (desde OPERATIVO), en la Fase 2); esperar 15 min | Ninguna línea `con:` con destino distinto de CONECTANDO_WIFI en los 15 min; el AP del portal no aparece en el escaneo | AP `clima-*` visible; una línea `con: … -> PORTAL` | bench |
 | FR-CON-07 | Función que prepara la configuración del STA con clave vacía y con clave de 8–63 caracteres | Umbral `WIFI_AUTH_OPEN` con clave vacía y `WIFI_AUTH_WPA2_PSK` con clave; PMF `capable` = true en los dos | Umbral abierto con clave; PMF `required` (dejaría fuera routers sin PMF) | host |
 | FR-CON-07 | DUT configurado contra el AP desechable del banco con clave; el banco levanta en su lugar un AP abierto con el mismo SSID de prueba (nunca el SSID de la casa, H-83) durante 3 min; después, el AP con clave otra vez | Con el AP abierto: líneas `wifi: intento` y ninguna `con: CONECTANDO_WIFI -> CONECTANDO_BROKER (wifi_up)` ni asociación (la lista de estaciones del AP del banco no muestra la MAC del DUT); con el AP con clave: T08 en ≤ 90 s | Que el DUT obtenga IP del AP abierto | bench |
-| FR-CON-08 | Núcleo: un STA asociado sin IP durante 59 s y durante 60 s en CONECTANDO_WIFI; un evento `IP_LOST` en CONECTANDO_BROKER, OPERATIVO y OTA_DESCARGA; el mismo plazo en VALIDANDO | En CONECTANDO_WIFI, 60 s sin IP → `wifi_down` con desasociación (T09); 59 s → nada; `IP_LOST` → `wifi_down` en cada estado (T14, T16, T22); en VALIDANDO solo el plazo de T06 (20 s) | `wifi_down` antes de 60 s; ninguna acción en VALIDANDO distinta de T06 | host |
+| FR-CON-08 | Núcleo: un STA asociado sin IP durante 59 s y durante 60 s en CONECTANDO_WIFI; un evento `IP_LOST` en CONECTANDO_BROKER, OPERATIVO y OTA_DESCARGA; el mismo plazo en VALIDANDO | En CONECTANDO_WIFI, 60 s sin IP → `wifi_down` con desasociación (T09); 59 s → nada; `IP_LOST` → `wifi_down` en cada estado (T14, T16, T22); `IP_LOST` en ARRANQUE, PORTAL, VALIDANDO, CONECTANDO_WIFI y ESPERA → sin efecto (ni desasociación ni E15); en VALIDANDO solo el plazo de T06 (20 s) | `wifi_down` antes de 60 s; `IP_LOST` que suelta la asociación en un estado sin IP; ninguna acción en VALIDANDO distinta de T06 | host |
 | FR-CON-08 | DUT en OPERATIVO con el AP desechable del banco, que da contratos DHCP de **30 s**; en el instante t0 el banco apaga solo su DHCP con el AP arriba (`bench-dhcp-off`, CR-TB-24); 5 min después lo vuelve a encender | El DUT pierde la IP al vencer su contrato sin renovarlo (≤ t0 + 30 s) y lwIP la retira a los 120 s (`IP_LOST_TIMER`); E15 `wifi: sin ip (perdida)` y `con: … -> CONECTANDO_WIFI (wifi_down)` en ≤ t0 + 30 s + 120 s + 1 s; después, en CONECTANDO_WIFI, cada unión sin IP acaba en E15 `wifi: sin ip (60s)` a 60 s (+ 1 s) de su `wifi: intento`; nuevos intentos de unión; al volver el DHCP, `wifi_up` y una medida en ≤ 90 s; ninguna línea `boot:` | Quedarse en CONECTANDO_BROKER u OPERATIVO sin IP más de 61 s; reiniciar | bench |
 | FR-CON-09 | Núcleo: entrada en CONECTANDO_BROKER y reloj simulado a 599 s, 600 s, y otra vez tras la reasociación; salida a OPERATIVO a los 300 s | `broker_ausente` a 600 s, no a 599 s; tras T27 y T08, el siguiente a 600 s de la nueva entrada; salir del estado cancela el temporizador | Dos `broker_ausente` en menos de 600 s; `broker_ausente` fuera de CONECTANDO_BROKER | host |
 | FR-CON-09 | DUT en OPERATIVO; broker del banco detenido 25 min con el AP arriba; luego arrancado | `con: CONECTANDO_BROKER -> CONECTANDO_WIFI (broker_ausente)` dos veces, a 600 s (tolerancia −0 s / +5 s: nunca antes de 600 s) de cada entrada en CONECTANDO_BROKER, cada una seguida de `wifi_up`; `uptime_s` monótono y ninguna línea `boot:`; al volver el broker, una medida en ≤ 75 s | Más de una reasociación cada 600 s; reiniciar; abrir el AP | bench |

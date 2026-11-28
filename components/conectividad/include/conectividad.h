@@ -65,3 +65,7 @@ typedef struct {
 con_transicion_t con_transicion(con_estado_t origen, con_evento_t evento, con_guardas_t g);
 const char *con_nombre_estado(con_estado_t e);
 const char *con_nombre_evento(con_evento_t ev);
+
+/* FR-CON-08 (FSD 0.9.13): `IP_LOST` solo cuenta en los estados que tienen IP (CONECTANDO_BROKER,
+ * OPERATIVO, OTA_DESCARGA). En los demás, el adaptador lo ignora: ni desasocia ni escribe E15. */
+bool con_ip_lost_cuenta(con_estado_t e);
