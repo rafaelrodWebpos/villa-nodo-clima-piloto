@@ -20,6 +20,11 @@ add_executable(test_conectividad test_conectividad.c ${COMP}/conectividad/conect
 target_include_directories(test_conectividad PRIVATE ${COMP}/conectividad/include)
 add_test(NAME TC-CON-01 COMMAND test_conectividad)
 
+# TC-CON-20 · FR-CON-08 (IP_LOST solo en los estados con IP)
+add_executable(test_ip_lost test_ip_lost.c ${COMP}/conectividad/conectividad.c)
+target_include_directories(test_ip_lost PRIVATE ${COMP}/conectividad/include)
+add_test(NAME TC-CON-20 COMMAND test_ip_lost)
+
 # TC-CON-13 · FR-CON-07 (seguridad mínima del STA, SEC-07)
 add_executable(test_conectividad_sta test_conectividad_sta.c ${COMP}/conectividad/conectividad_sta.c)
 target_include_directories(test_conectividad_sta PRIVATE ${COMP}/conectividad/include)
