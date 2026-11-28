@@ -20,6 +20,12 @@ add_executable(test_conectividad test_conectividad.c ${COMP}/conectividad/conect
 target_include_directories(test_conectividad PRIVATE ${COMP}/conectividad/include)
 add_test(NAME TC-CON-01 COMMAND test_conectividad)
 
+# TC-CON-16 · FR-CON-08, TC-CON-18 · FR-CON-09 y T27 (vigía de conectividad)
+add_executable(test_vigia test_vigia.c ${COMP}/conectividad/conectividad.c ${COMP}/conectividad/conectividad_vigia.c)
+target_include_directories(test_vigia PRIVATE ${COMP}/conectividad/include)
+add_test(NAME TC-CON-16 COMMAND test_vigia)
+add_test(NAME TC-CON-18 COMMAND test_vigia)
+
 # TC-CON-20 · FR-CON-08 (IP_LOST solo en los estados con IP)
 add_executable(test_ip_lost test_ip_lost.c ${COMP}/conectividad/conectividad.c)
 target_include_directories(test_ip_lost PRIVATE ${COMP}/conectividad/include)

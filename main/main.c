@@ -839,6 +839,7 @@ static void ejecutar(con_estado_t origen, con_evento_t ev, con_transicion_t t)
         ESP_LOGW(TAG, "ota: rollback");                                                      /* E9 */
         esp_ota_mark_app_invalid_rollback_and_reboot();
         break;
+    case CON_ACC_REASOCIAR:            /* T27: el vigía aún no está conectado (ronda de firmware de §3.6) */ break;
     case CON_ACC_NINGUNA:              break;
     }
     /* E0 (salvo T23, que es de la región de validación, §18) */
