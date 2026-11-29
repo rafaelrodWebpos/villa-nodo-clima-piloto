@@ -1,0 +1,1000 @@
+I (44268983) nodo: sntp: inicio pool.ntp.org
+I (44278983) nodo: sntp: inicio pool.ntp.org
+I (44280493) nodo: med: T=30.0 HR=71.9 Td=24.4
+W (44288983) nodo: sntp: fallo
+I (44288983) nodo: sntp: inicio pool.ntp.org
+I (44298983) nodo: sntp: inicio pool.ntp.org
+I (44308983) nodo: sntp: inicio pool.ntp.org
+W (44318983) nodo: sntp: fallo
+I (44318993) nodo: sntp: inicio pool.ntp.org
+I (44328993) nodo: sntp: inicio pool.ntp.org
+I (44338993) nodo: sntp: inicio pool.ntp.org
+I (44340493) nodo: med: T=30.0 HR=71.9 Td=24.3
+W (44348993) nodo: sntp: fallo
+I (44348993) nodo: sntp: inicio pool.ntp.org
+I (44358993) nodo: sntp: inicio pool.ntp.org
+I (44368993) nodo: sntp: inicio pool.ntp.org
+W (44378993) nodo: sntp: fallo
+I (44378993) nodo: sntp: inicio pool.ntp.org
+I (44388993) nodo: sntp: inicio pool.ntp.org
+I (44398993) nodo: sntp: inicio pool.ntp.org
+I (44400493) nodo: med: T=30.0 HR=71.5 Td=24.2
+W (44408993) nodo: sntp: fallo
+I (44408993) nodo: sntp: inicio pool.ntp.org
+I (44418993) nodo: sntp: inicio pool.ntp.org
+I (44428993) nodo: sntp: inicio pool.ntp.org
+W (44438993) nodo: sntp: fallo
+I (44438993) nodo: sntp: inicio pool.ntp.org
+I (44449003) nodo: sntp: inicio pool.ntp.org
+I (44459003) nodo: sntp: inicio pool.ntp.org
+I (44460493) nodo: med: T=29.9 HR=71.6 Td=24.2
+W (44469003) nodo: sntp: fallo
+I (44469003) nodo: sntp: inicio pool.ntp.org
+I (44479003) nodo: sntp: inicio pool.ntp.org
+I (44489003) nodo: sntp: inicio pool.ntp.org
+W (44499003) nodo: sntp: fallo
+I (44499003) nodo: sntp: inicio pool.ntp.org
+I (44509003) nodo: sntp: inicio pool.ntp.org
+I (44519003) nodo: sntp: inicio pool.ntp.org
+I (44520493) nodo: med: T=30.0 HR=71.5 Td=24.2
+W (44529003) nodo: sntp: fallo
+I (44529003) nodo: sntp: inicio pool.ntp.org
+I (44539003) nodo: sntp: inicio pool.ntp.org
+I (44549003) nodo: sntp: inicio pool.ntp.org
+W (44559003) nodo: sntp: fallo
+I (44559003) nodo: sntp: inicio pool.ntp.org
+I (44569003) nodo: sntp: inicio pool.ntp.org
+I (44579013) nodo: sntp: inicio pool.ntp.org
+I (44580493) nodo: med: T=29.9 HR=71.7 Td=24.3
+W (44589013) nodo: sntp: fallo
+I (44589013) nodo: sntp: inicio pool.ntp.org
+I (44599013) nodo: sntp: inicio pool.ntp.org
+I (44609013) nodo: sntp: inicio pool.ntp.org
+W (44619013) nodo: sntp: fallo
+I (44619013) nodo: sntp: inicio pool.ntp.org
+I (44629013) nodo: sntp: inicio pool.ntp.org
+I (44639013) nodo: sntp: inicio pool.ntp.org
+I (44640493) nodo: med: T=29.9 HR=71.8 Td=24.3
+W (44649013) nodo: sntp: fallo
+I (44649013) nodo: sntp: inicio pool.ntp.org
+I (44659013) nodo: sntp: inicio pool.ntp.org
+I (44669013) nodo: sntp: inicio pool.ntp.org
+W (44679013) nodo: sntp: fallo
+I (44679013) nodo: sntp: inicio pool.ntp.org
+I (44689013) nodo: sntp: inicio pool.ntp.org
+I (44699013) nodo: sntp: inicio pool.ntp.org
+I (44700493) nodo: med: T=29.9 HR=71.8 Td=24.3
+W (44709023) nodo: sntp: fallo
+I (44709023) nodo: sntp: inicio pool.ntp.org
+I (44719023) nodo: sntp: inicio pool.ntp.org
+I (44729023) nodo: sntp: inicio pool.ntp.org
+W (44739023) nodo: sntp: fallo
+I (44739023) nodo: sntp: inicio pool.ntp.org
+I (44749023) nodo: sntp: inicio pool.ntp.org
+I (44759023) nodo: sntp: inicio pool.ntp.org
+I (44760493) nodo: med: T=29.9 HR=71.2 Td=24.1
+W (44769023) nodo: sntp: fallo
+I (44769023) nodo: sntp: inicio pool.ntp.org
+I (44779023) nodo: sntp: inicio pool.ntp.org
+I (44789023) nodo: sntp: inicio pool.ntp.org
+W (44799023) nodo: sntp: fallo
+I (44799023) nodo: sntp: inicio pool.ntp.org
+I (44809023) nodo: sntp: inicio pool.ntp.org
+I (44819023) nodo: sntp: inicio pool.ntp.org
+I (44820493) nodo: med: T=29.9 HR=71.7 Td=24.3
+W (44829033) nodo: sntp: fallo
+I (44829033) nodo: sntp: inicio pool.ntp.org
+I (44839033) nodo: sntp: inicio pool.ntp.org
+I (44849033) nodo: sntp: inicio pool.ntp.org
+W (44859033) nodo: sntp: fallo
+I (44859033) nodo: sntp: inicio pool.ntp.org
+I (44869033) nodo: sntp: inicio pool.ntp.org
+I (44879033) nodo: sntp: inicio pool.ntp.org
+I (44880493) nodo: med: T=29.9 HR=71.6 Td=24.2
+W (44889033) nodo: sntp: fallo
+I (44889033) nodo: sntp: inicio pool.ntp.org
+I (44899033) nodo: sntp: inicio pool.ntp.org
+I (44909033) nodo: sntp: inicio pool.ntp.org
+W (44919033) nodo: sntp: fallo
+I (44919033) nodo: sntp: inicio pool.ntp.org
+I (44929033) nodo: sntp: inicio pool.ntp.org
+I (44939033) nodo: sntp: inicio pool.ntp.org
+I (44940493) nodo: med: T=29.9 HR=71.5 Td=24.2
+W (44949033) nodo: sntp: fallo
+I (44949043) nodo: sntp: inicio pool.ntp.org
+I (44959043) nodo: sntp: inicio pool.ntp.org
+I (44969043) nodo: sntp: inicio pool.ntp.org
+W (44979043) nodo: sntp: fallo
+I (44979043) nodo: sntp: inicio pool.ntp.org
+I (44989043) nodo: sntp: inicio pool.ntp.org
+I (44999043) nodo: sntp: inicio pool.ntp.org
+I (45000493) nodo: med: T=30.0 HR=71.5 Td=24.2
+W (45009043) nodo: sntp: fallo
+I (45009043) nodo: sntp: inicio pool.ntp.org
+I (45019043) nodo: sntp: inicio pool.ntp.org
+I (45029043) nodo: sntp: inicio pool.ntp.org
+W (45039043) nodo: sntp: fallo
+I (45039043) nodo: sntp: inicio pool.ntp.org
+I (45049043) nodo: sntp: inicio pool.ntp.org
+I (45059043) nodo: sntp: inicio pool.ntp.org
+I (45060493) nodo: med: T=30.0 HR=71.0 Td=24.2
+W (45069043) nodo: sntp: fallo
+I (45069053) nodo: sntp: inicio pool.ntp.org
+I (45079053) nodo: sntp: inicio pool.ntp.org
+I (45089053) nodo: sntp: inicio pool.ntp.org
+W (45099053) nodo: sntp: fallo
+I (45099053) nodo: sntp: inicio pool.ntp.org
+I (45109053) nodo: sntp: inicio pool.ntp.org
+I (45119053) nodo: sntp: inicio pool.ntp.org
+I (45120493) nodo: med: T=30.0 HR=71.2 Td=24.2
+W (45129053) nodo: sntp: fallo
+I (45129053) nodo: sntp: inicio pool.ntp.org
+I (45139053) nodo: sntp: inicio pool.ntp.org
+I (45149053) nodo: sntp: inicio pool.ntp.org
+W (45159053) nodo: sntp: fallo
+I (45159053) nodo: sntp: inicio pool.ntp.org
+I (45169053) nodo: sntp: inicio pool.ntp.org
+I (45179053) nodo: sntp: inicio pool.ntp.org
+I (45180493) nodo: med: T=30.0 HR=71.4 Td=24.2
+W (45189053) nodo: sntp: fallo
+I (45189053) nodo: sntp: inicio pool.ntp.org
+I (45199063) nodo: sntp: inicio pool.ntp.org
+I (45209063) nodo: sntp: inicio pool.ntp.org
+W (45219063) nodo: sntp: fallo
+I (45219063) nodo: sntp: inicio pool.ntp.org
+I (45229063) nodo: sntp: inicio pool.ntp.org
+I (45239063) nodo: sntp: inicio pool.ntp.org
+I (45240493) nodo: med: T=29.9 HR=71.6 Td=24.2
+W (45249063) nodo: sntp: fallo
+I (45249063) nodo: sntp: inicio pool.ntp.org
+I (45259063) nodo: sntp: inicio pool.ntp.org
+I (45269063) nodo: sntp: inicio pool.ntp.org
+W (45279063) nodo: sntp: fallo
+I (45279063) nodo: sntp: inicio pool.ntp.org
+I (45289063) nodo: sntp: inicio pool.ntp.org
+I (45299063) nodo: sntp: inicio pool.ntp.org
+I (45300493) nodo: med: T=29.9 HR=71.8 Td=24.3
+W (45309063) nodo: sntp: fallo
+I (45309063) nodo: sntp: inicio pool.ntp.org
+I (45319063) nodo: sntp: inicio pool.ntp.org
+I (45329073) nodo: sntp: inicio pool.ntp.org
+W (45339073) nodo: sntp: fallo
+I (45339073) nodo: sntp: inicio pool.ntp.org
+I (45349073) nodo: sntp: inicio pool.ntp.org
+I (45359073) nodo: sntp: inicio pool.ntp.org
+I (45360493) nodo: med: T=29.9 HR=71.8 Td=24.3
+W (45369073) nodo: sntp: fallo
+I (45369073) nodo: sntp: inicio pool.ntp.org
+I (45379073) nodo: sntp: inicio pool.ntp.org
+I (45389073) nodo: sntp: inicio pool.ntp.org
+W (45399073) nodo: sntp: fallo
+I (45399073) nodo: sntp: inicio pool.ntp.org
+I (45409073) nodo: sntp: inicio pool.ntp.org
+I (45419073) nodo: sntp: inicio pool.ntp.org
+I (45420493) nodo: med: T=30.0 HR=71.6 Td=24.3
+W (45429073) nodo: sntp: fallo
+I (45429073) nodo: sntp: inicio pool.ntp.org
+I (45439073) nodo: sntp: inicio pool.ntp.org
+I (45449083) nodo: sntp: inicio pool.ntp.org
+W (45459083) nodo: sntp: fallo
+I (45459083) nodo: sntp: inicio pool.ntp.org
+I (45469083) nodo: sntp: inicio pool.ntp.org
+I (45479083) nodo: sntp: inicio pool.ntp.org
+I (45480493) nodo: med: T=29.9 HR=71.4 Td=24.2
+W (45489083) nodo: sntp: fallo
+I (45489083) nodo: sntp: inicio pool.ntp.org
+I (45499083) nodo: sntp: inicio pool.ntp.org
+I (45509083) nodo: sntp: inicio pool.ntp.org
+W (45519083) nodo: sntp: fallo
+I (45519083) nodo: sntp: inicio pool.ntp.org
+I (45529083) nodo: sntp: inicio pool.ntp.org
+I (45539083) nodo: sntp: inicio pool.ntp.org
+I (45540493) nodo: med: T=30.0 HR=71.7 Td=24.3
+W (45549083) nodo: sntp: fallo
+I (45549083) nodo: sntp: inicio pool.ntp.org
+I (45559083) nodo: sntp: inicio pool.ntp.org
+I (45569083) nodo: sntp: inicio pool.ntp.org
+W (45579093) nodo: sntp: fallo
+I (45579093) nodo: sntp: inicio pool.ntp.org
+I (45589093) nodo: sntp: inicio pool.ntp.org
+I (45599093) nodo: sntp: inicio pool.ntp.org
+I (45600493) nodo: med: T=29.9 HR=71.0 Td=24.1
+W (45609093) nodo: sntp: fallo
+I (45609093) nodo: sntp: inicio pool.ntp.org
+I (45619093) nodo: sntp: inicio pool.ntp.org
+I (45629093) nodo: sntp: inicio pool.ntp.org
+W (45639093) nodo: sntp: fallo
+I (45639093) nodo: sntp: inicio pool.ntp.org
+I (45649093) nodo: sntp: inicio pool.ntp.org
+I (45659093) nodo: sntp: inicio pool.ntp.org
+I (45660493) nodo: med: T=29.9 HR=71.0 Td=24.1
+W (45669093) nodo: sntp: fallo
+I (45669093) nodo: sntp: inicio pool.ntp.org
+I (45679093) nodo: sntp: inicio pool.ntp.org
+I (45689093) nodo: sntp: inicio pool.ntp.org
+W (45699103) nodo: sntp: fallo
+I (45699103) nodo: sntp: inicio pool.ntp.org
+I (45709103) nodo: sntp: inicio pool.ntp.org
+I (45719103) nodo: sntp: inicio pool.ntp.org
+I (45720493) nodo: med: T=29.9 HR=71.5 Td=24.2
+W (45729103) nodo: sntp: fallo
+I (45729103) nodo: sntp: inicio pool.ntp.org
+I (45739103) nodo: sntp: inicio pool.ntp.org
+I (45749103) nodo: sntp: inicio pool.ntp.org
+W (45759103) nodo: sntp: fallo
+I (45759103) nodo: sntp: inicio pool.ntp.org
+I (45769103) nodo: sntp: inicio pool.ntp.org
+I (45779103) nodo: sntp: inicio pool.ntp.org
+I (45780493) nodo: med: T=29.9 HR=71.4 Td=24.2
+W (45789103) nodo: sntp: fallo
+I (45789103) nodo: sntp: inicio pool.ntp.org
+I (45799103) nodo: sntp: inicio pool.ntp.org
+I (45809103) nodo: sntp: inicio pool.ntp.org
+W (45819113) nodo: sntp: fallo
+I (45819113) nodo: sntp: inicio pool.ntp.org
+I (45829113) nodo: sntp: inicio pool.ntp.org
+I (45839113) nodo: sntp: inicio pool.ntp.org
+I (45840493) nodo: med: T=29.9 HR=71.1 Td=24.1
+W (45849113) nodo: sntp: fallo
+I (45849113) nodo: sntp: inicio pool.ntp.org
+I (45859113) nodo: sntp: inicio pool.ntp.org
+I (45869113) nodo: sntp: inicio pool.ntp.org
+W (45879113) nodo: sntp: fallo
+I (45879113) nodo: sntp: inicio pool.ntp.org
+I (45889113) nodo: sntp: inicio pool.ntp.org
+I (45899113) nodo: sntp: inicio pool.ntp.org
+I (45900493) nodo: med: T=29.9 HR=70.8 Td=24.0
+W (45909113) nodo: sntp: fallo
+I (45909113) nodo: sntp: inicio pool.ntp.org
+I (45919113) nodo: sntp: inicio pool.ntp.org
+I (45929113) nodo: sntp: inicio pool.ntp.org
+W (45939113) nodo: sntp: fallo
+I (45939123) nodo: sntp: inicio pool.ntp.org
+I (45949123) nodo: sntp: inicio pool.ntp.org
+I (45959123) nodo: sntp: inicio pool.ntp.org
+I (45960493) nodo: med: T=29.9 HR=70.5 Td=23.9
+W (45969123) nodo: sntp: fallo
+I (45969123) nodo: sntp: inicio pool.ntp.org
+I (45979123) nodo: sntp: inicio pool.ntp.org
+I (45989123) nodo: sntp: inicio pool.ntp.org
+W (45999123) nodo: sntp: fallo
+I (45999123) nodo: sntp: inicio pool.ntp.org
+I (46009123) nodo: sntp: inicio pool.ntp.org
+I (46019123) nodo: sntp: inicio pool.ntp.org
+I (46020493) nodo: med: T=29.9 HR=71.0 Td=24.1
+W (46029123) nodo: sntp: fallo
+I (46029123) nodo: sntp: inicio pool.ntp.org
+I (46039123) nodo: sntp: inicio pool.ntp.org
+I (46049123) nodo: sntp: inicio pool.ntp.org
+W (46059123) nodo: sntp: fallo
+I (46059133) nodo: sntp: inicio pool.ntp.org
+I (46069133) nodo: sntp: inicio pool.ntp.org
+I (46079133) nodo: sntp: inicio pool.ntp.org
+I (46080493) nodo: med: T=30.0 HR=71.3 Td=24.2
+W (46089133) nodo: sntp: fallo
+I (46089133) nodo: sntp: inicio pool.ntp.org
+I (46099133) nodo: sntp: inicio pool.ntp.org
+I (46109133) nodo: sntp: inicio pool.ntp.org
+W (46119133) nodo: sntp: fallo
+I (46119133) nodo: sntp: inicio pool.ntp.org
+I (46129133) nodo: sntp: inicio pool.ntp.org
+I (46139133) nodo: sntp: inicio pool.ntp.org
+I (46140493) nodo: med: T=29.9 HR=70.9 Td=24.1
+W (46149133) nodo: sntp: fallo
+I (46149133) nodo: sntp: inicio pool.ntp.org
+I (46159133) nodo: sntp: inicio pool.ntp.org
+I (46169133) nodo: sntp: inicio pool.ntp.org
+W (46179133) nodo: sntp: fallo
+I (46179133) nodo: sntp: inicio pool.ntp.org
+I (46189143) nodo: sntp: inicio pool.ntp.org
+I (46199143) nodo: sntp: inicio pool.ntp.org
+I (46200493) nodo: med: T=29.9 HR=70.9 Td=24.1
+W (46209143) nodo: sntp: fallo
+I (46209143) nodo: sntp: inicio pool.ntp.org
+I (46219143) nodo: sntp: inicio pool.ntp.org
+I (46229143) nodo: sntp: inicio pool.ntp.org
+W (46239143) nodo: sntp: fallo
+I (46239143) nodo: sntp: inicio pool.ntp.org
+I (46249143) nodo: sntp: inicio pool.ntp.org
+I (46259143) nodo: sntp: inicio pool.ntp.org
+I (46260493) nodo: med: T=29.9 HR=71.3 Td=24.1
+W (46269143) nodo: sntp: fallo
+I (46269143) nodo: sntp: inicio pool.ntp.org
+I (46279143) nodo: sntp: inicio pool.ntp.org
+I (46289143) nodo: sntp: inicio pool.ntp.org
+W (46299143) nodo: sntp: fallo
+I (46299143) nodo: sntp: inicio pool.ntp.org
+I (46309153) nodo: sntp: inicio pool.ntp.org
+I (46319153) nodo: sntp: inicio pool.ntp.org
+I (46320493) nodo: med: T=29.9 HR=70.9 Td=24.1
+W (46329153) nodo: sntp: fallo
+I (46329153) nodo: sntp: inicio pool.ntp.org
+I (46339153) nodo: sntp: inicio pool.ntp.org
+I (46349153) nodo: sntp: inicio pool.ntp.org
+W (46359153) nodo: sntp: fallo
+I (46359153) nodo: sntp: inicio pool.ntp.org
+I (46369153) nodo: sntp: inicio pool.ntp.org
+I (46379153) nodo: sntp: inicio pool.ntp.org
+I (46380493) nodo: med: T=29.9 HR=70.9 Td=24.0
+W (46389153) nodo: sntp: fallo
+I (46389153) nodo: sntp: inicio pool.ntp.org
+I (46399153) nodo: sntp: inicio pool.ntp.org
+I (46409153) nodo: sntp: inicio pool.ntp.org
+W (46419153) nodo: sntp: fallo
+I (46419153) nodo: sntp: inicio pool.ntp.org
+I (46429153) nodo: sntp: inicio pool.ntp.org
+I (46439163) nodo: sntp: inicio pool.ntp.org
+I (46440493) nodo: med: T=29.9 HR=71.4 Td=24.1
+W (46449163) nodo: sntp: fallo
+I (46449163) nodo: sntp: inicio pool.ntp.org
+I (46459163) nodo: sntp: inicio pool.ntp.org
+I (46469163) nodo: sntp: inicio pool.ntp.org
+W (46479163) nodo: sntp: fallo
+I (46479163) nodo: sntp: inicio pool.ntp.org
+I (46489163) nodo: sntp: inicio pool.ntp.org
+I (46499163) nodo: sntp: inicio pool.ntp.org
+I (46500493) nodo: med: T=29.9 HR=71.5 Td=24.2
+W (46509163) nodo: sntp: fallo
+I (46509163) nodo: sntp: inicio pool.ntp.org
+I (46519163) nodo: sntp: inicio pool.ntp.org
+I (46529163) nodo: sntp: inicio pool.ntp.org
+W (46539163) nodo: sntp: fallo
+I (46539163) nodo: sntp: inicio pool.ntp.org
+I (46549163) nodo: sntp: inicio pool.ntp.org
+I (46559163) nodo: sntp: inicio pool.ntp.org
+I (46560493) nodo: med: T=29.9 HR=71.4 Td=24.1
+W (46569173) nodo: sntp: fallo
+I (46569173) nodo: sntp: inicio pool.ntp.org
+I (46579173) nodo: sntp: inicio pool.ntp.org
+I (46589173) nodo: sntp: inicio pool.ntp.org
+W (46599173) nodo: sntp: fallo
+I (46599173) nodo: sntp: inicio pool.ntp.org
+I (46609173) nodo: sntp: inicio pool.ntp.org
+I (46619173) nodo: sntp: inicio pool.ntp.org
+I (46620493) nodo: med: T=29.9 HR=70.0 Td=23.8
+W (46629173) nodo: sntp: fallo
+I (46629173) nodo: sntp: inicio pool.ntp.org
+I (46639173) nodo: sntp: inicio pool.ntp.org
+I (46649173) nodo: sntp: inicio pool.ntp.org
+W (46659173) nodo: sntp: fallo
+I (46659173) nodo: sntp: inicio pool.ntp.org
+I (46669173) nodo: sntp: inicio pool.ntp.org
+I (46679173) nodo: sntp: inicio pool.ntp.org
+I (46680493) nodo: med: T=29.9 HR=70.9 Td=24.0
+W (46689173) nodo: sntp: fallo
+I (46689183) nodo: sntp: inicio pool.ntp.org
+I (46699183) nodo: sntp: inicio pool.ntp.org
+I (46709183) nodo: sntp: inicio pool.ntp.org
+W (46719183) nodo: sntp: fallo
+I (46719183) nodo: sntp: inicio pool.ntp.org
+I (46729183) nodo: sntp: inicio pool.ntp.org
+I (46739183) nodo: sntp: inicio pool.ntp.org
+I (46740493) nodo: med: T=29.9 HR=70.6 Td=24.0
+W (46749183) nodo: sntp: fallo
+I (46749183) nodo: sntp: inicio pool.ntp.org
+I (46759183) nodo: sntp: inicio pool.ntp.org
+I (46769183) nodo: sntp: inicio pool.ntp.org
+W (46779183) nodo: sntp: fallo
+I (46779183) nodo: sntp: inicio pool.ntp.org
+I (46789183) nodo: sntp: inicio pool.ntp.org
+I (46799183) nodo: sntp: inicio pool.ntp.org
+I (46800493) nodo: med: T=29.9 HR=71.2 Td=24.1
+W (46809183) nodo: sntp: fallo
+I (46809183) nodo: sntp: inicio pool.ntp.org
+I (46819183) nodo: sntp: inicio pool.ntp.org
+I (46829193) nodo: sntp: inicio pool.ntp.org
+W (46839193) nodo: sntp: fallo
+I (46839193) nodo: sntp: inicio pool.ntp.org
+I (46849193) nodo: sntp: inicio pool.ntp.org
+I (46859193) nodo: sntp: inicio pool.ntp.org
+I (46860493) nodo: med: T=29.9 HR=71.3 Td=24.1
+W (46869193) nodo: sntp: fallo
+I (46869193) nodo: sntp: inicio pool.ntp.org
+I (46879193) nodo: sntp: inicio pool.ntp.org
+I (46889193) nodo: sntp: inicio pool.ntp.org
+W (46899193) nodo: sntp: fallo
+I (46899193) nodo: sntp: inicio pool.ntp.org
+I (46909193) nodo: sntp: inicio pool.ntp.org
+I (46919193) nodo: sntp: inicio pool.ntp.org
+I (46920493) nodo: med: T=29.9 HR=71.1 Td=24.1
+W (46929193) nodo: sntp: fallo
+I (46929193) nodo: sntp: inicio pool.ntp.org
+I (46939193) nodo: sntp: inicio pool.ntp.org
+I (46949203) nodo: sntp: inicio pool.ntp.org
+W (46959203) nodo: sntp: fallo
+I (46959203) nodo: sntp: inicio pool.ntp.org
+I (46969203) nodo: sntp: inicio pool.ntp.org
+I (46979203) nodo: sntp: inicio pool.ntp.org
+I (46980493) nodo: med: T=29.9 HR=71.0 Td=24.1
+W (46989203) nodo: sntp: fallo
+I (46989203) nodo: sntp: inicio pool.ntp.org
+I (46999203) nodo: sntp: inicio pool.ntp.org
+I (47009203) nodo: sntp: inicio pool.ntp.org
+W (47019203) nodo: sntp: fallo
+I (47019203) nodo: sntp: inicio pool.ntp.org
+I (47029203) nodo: sntp: inicio pool.ntp.org
+I (47039203) nodo: sntp: inicio pool.ntp.org
+I (47040493) nodo: med: T=29.9 HR=71.4 Td=24.2
+W (47049203) nodo: sntp: fallo
+I (47049203) nodo: sntp: inicio pool.ntp.org
+I (47059203) nodo: sntp: inicio pool.ntp.org
+I (47069203) nodo: sntp: inicio pool.ntp.org
+W (47079213) nodo: sntp: fallo
+I (47079213) nodo: sntp: inicio pool.ntp.org
+I (47089213) nodo: sntp: inicio pool.ntp.org
+I (47099213) nodo: sntp: inicio pool.ntp.org
+I (47100493) nodo: med: T=29.9 HR=71.3 Td=24.1
+W (47109213) nodo: sntp: fallo
+I (47109213) nodo: sntp: inicio pool.ntp.org
+I (47119213) nodo: sntp: inicio pool.ntp.org
+I (47129213) nodo: sntp: inicio pool.ntp.org
+W (47139213) nodo: sntp: fallo
+I (47139213) nodo: sntp: inicio pool.ntp.org
+I (47149213) nodo: sntp: inicio pool.ntp.org
+I (47159213) nodo: sntp: inicio pool.ntp.org
+I (47160493) nodo: med: T=29.9 HR=71.9 Td=24.3
+W (47169213) nodo: sntp: fallo
+I (47169213) nodo: sntp: inicio pool.ntp.org
+I (47179213) nodo: sntp: inicio pool.ntp.org
+I (47189213) nodo: sntp: inicio pool.ntp.org
+W (47199213) nodo: sntp: fallo
+I (47199223) nodo: sntp: inicio pool.ntp.org
+I (47209223) nodo: sntp: inicio pool.ntp.org
+I (47219223) nodo: sntp: inicio pool.ntp.org
+I (47220493) nodo: med: T=29.9 HR=71.0 Td=24.1
+W (47229223) nodo: sntp: fallo
+I (47229223) nodo: sntp: inicio pool.ntp.org
+I (47239223) nodo: sntp: inicio pool.ntp.org
+I (47249223) nodo: sntp: inicio pool.ntp.org
+W (47259223) nodo: sntp: fallo
+I (47259223) nodo: sntp: inicio pool.ntp.org
+I (47269223) nodo: sntp: inicio pool.ntp.org
+I (47279223) nodo: sntp: inicio pool.ntp.org
+I (47280493) nodo: med: T=29.9 HR=71.5 Td=24.2
+W (47289223) nodo: sntp: fallo
+I (47289223) nodo: sntp: inicio pool.ntp.org
+I (47299223) nodo: sntp: inicio pool.ntp.org
+I (47309223) nodo: sntp: inicio pool.ntp.org
+W (47319223) nodo: sntp: fallo
+I (47319223) nodo: sntp: inicio pool.ntp.org
+I (47329233) nodo: sntp: inicio pool.ntp.org
+I (47339233) nodo: sntp: inicio pool.ntp.org
+I (47340493) nodo: med: T=29.9 HR=71.4 Td=24.2
+W (47349233) nodo: sntp: fallo
+I (47349233) nodo: sntp: inicio pool.ntp.org
+I (47359233) nodo: sntp: inicio pool.ntp.org
+I (47369233) nodo: sntp: inicio pool.ntp.org
+W (47379233) nodo: sntp: fallo
+I (47379233) nodo: sntp: inicio pool.ntp.org
+I (47389233) nodo: sntp: inicio pool.ntp.org
+I (47399233) nodo: sntp: inicio pool.ntp.org
+I (47400493) nodo: med: T=29.9 HR=70.3 Td=23.9
+W (47409233) nodo: sntp: fallo
+I (47409233) nodo: sntp: inicio pool.ntp.org
+I (47419233) nodo: sntp: inicio pool.ntp.org
+I (47429233) nodo: sntp: inicio pool.ntp.org
+W (47439233) nodo: sntp: fallo
+I (47439233) nodo: sntp: inicio pool.ntp.org
+I (47449233) nodo: sntp: inicio pool.ntp.org
+I (47459233) nodo: sntp: inicio pool.ntp.org
+I (47460493) nodo: med: T=29.9 HR=71.1 Td=24.1
+W (47469243) nodo: sntp: fallo
+I (47469243) nodo: sntp: inicio pool.ntp.org
+I (47479243) nodo: sntp: inicio pool.ntp.org
+I (47489243) nodo: sntp: inicio pool.ntp.org
+W (47499243) nodo: sntp: fallo
+I (47499243) nodo: sntp: inicio pool.ntp.org
+I (47509243) nodo: sntp: inicio pool.ntp.org
+I (47519243) nodo: sntp: inicio pool.ntp.org
+I (47520493) nodo: med: T=29.9 HR=70.3 Td=23.9
+W (47529243) nodo: sntp: fallo
+I (47529243) nodo: sntp: inicio pool.ntp.org
+I (47539243) nodo: sntp: inicio pool.ntp.org
+I (47549243) nodo: sntp: inicio pool.ntp.org
+W (47559243) nodo: sntp: fallo
+I (47559243) nodo: sntp: inicio pool.ntp.org
+I (47569243) nodo: sntp: inicio pool.ntp.org
+I (47579243) nodo: sntp: inicio pool.ntp.org
+I (47580493) nodo: med: T=29.9 HR=70.4 Td=23.9
+W (47589253) nodo: sntp: fallo
+I (47589253) nodo: sntp: inicio pool.ntp.org
+I (47599253) nodo: sntp: inicio pool.ntp.org
+I (47609253) nodo: sntp: inicio pool.ntp.org
+W (47619253) nodo: sntp: fallo
+I (47619253) nodo: sntp: inicio pool.ntp.org
+I (47629253) nodo: sntp: inicio pool.ntp.org
+I (47639253) nodo: sntp: inicio pool.ntp.org
+I (47640493) nodo: med: T=29.9 HR=71.0 Td=24.0
+W (47649253) nodo: sntp: fallo
+I (47649253) nodo: sntp: inicio pool.ntp.org
+I (47659253) nodo: sntp: inicio pool.ntp.org
+I (47669253) nodo: sntp: inicio pool.ntp.org
+W (47679253) nodo: sntp: fallo
+I (47679253) nodo: sntp: inicio pool.ntp.org
+I (47689253) nodo: sntp: inicio pool.ntp.org
+I (47699253) nodo: sntp: inicio pool.ntp.org
+I (47700493) nodo: med: T=29.9 HR=71.0 Td=24.0
+W (47709253) nodo: sntp: fallo
+I (47709263) nodo: sntp: inicio pool.ntp.org
+I (47719263) nodo: sntp: inicio pool.ntp.org
+I (47729263) nodo: sntp: inicio pool.ntp.org
+W (47739263) nodo: sntp: fallo
+I (47739263) nodo: sntp: inicio pool.ntp.org
+I (47749263) nodo: sntp: inicio pool.ntp.org
+I (47759263) nodo: sntp: inicio pool.ntp.org
+I (47760493) nodo: med: T=29.8 HR=71.4 Td=24.1
+W (47769263) nodo: sntp: fallo
+I (47769263) nodo: sntp: inicio pool.ntp.org
+I (47779263) nodo: sntp: inicio pool.ntp.org
+I (47789263) nodo: sntp: inicio pool.ntp.org
+W (47799263) nodo: sntp: fallo
+I (47799263) nodo: sntp: inicio pool.ntp.org
+I (47809263) nodo: sntp: inicio pool.ntp.org
+I (47819263) nodo: sntp: inicio pool.ntp.org
+I (47820493) nodo: med: T=29.8 HR=71.4 Td=24.1
+W (47829263) nodo: sntp: fallo
+I (47829263) nodo: sntp: inicio pool.ntp.org
+I (47839273) nodo: sntp: inicio pool.ntp.org
+I (47849273) nodo: sntp: inicio pool.ntp.org
+W (47859273) nodo: sntp: fallo
+I (47859273) nodo: sntp: inicio pool.ntp.org
+I (47869273) nodo: sntp: inicio pool.ntp.org
+I (47879273) nodo: sntp: inicio pool.ntp.org
+I (47880493) nodo: med: T=29.8 HR=71.4 Td=24.1
+W (47889273) nodo: sntp: fallo
+I (47889273) nodo: sntp: inicio pool.ntp.org
+I (47899273) nodo: sntp: inicio pool.ntp.org
+I (47909273) nodo: sntp: inicio pool.ntp.org
+W (47919273) nodo: sntp: fallo
+I (47919273) nodo: sntp: inicio pool.ntp.org
+I (47929273) nodo: sntp: inicio pool.ntp.org
+I (47939273) nodo: sntp: inicio pool.ntp.org
+I (47940493) nodo: med: T=29.8 HR=71.4 Td=24.1
+W (47949273) nodo: sntp: fallo
+I (47949273) nodo: sntp: inicio pool.ntp.org
+I (47959273) nodo: sntp: inicio pool.ntp.org
+I (47969283) nodo: sntp: inicio pool.ntp.org
+W (47979283) nodo: sntp: fallo
+I (47979283) nodo: sntp: inicio pool.ntp.org
+I (47989283) nodo: sntp: inicio pool.ntp.org
+I (47999283) nodo: sntp: inicio pool.ntp.org
+I (48000493) nodo: med: T=29.8 HR=71.1 Td=24.0
+W (48009283) nodo: sntp: fallo
+I (48009283) nodo: sntp: inicio pool.ntp.org
+I (48019283) nodo: sntp: inicio pool.ntp.org
+I (48029283) nodo: sntp: inicio pool.ntp.org
+W (48039283) nodo: sntp: fallo
+I (48039283) nodo: sntp: inicio pool.ntp.org
+I (48049283) nodo: sntp: inicio pool.ntp.org
+I (48059283) nodo: sntp: inicio pool.ntp.org
+I (48060493) nodo: med: T=29.8 HR=71.1 Td=24.0
+W (48069283) nodo: sntp: fallo
+I (48069283) nodo: sntp: inicio pool.ntp.org
+I (48079283) nodo: sntp: inicio pool.ntp.org
+I (48089283) nodo: sntp: inicio pool.ntp.org
+W (48099293) nodo: sntp: fallo
+I (48099293) nodo: sntp: inicio pool.ntp.org
+I (48109293) nodo: sntp: inicio pool.ntp.org
+I (48119293) nodo: sntp: inicio pool.ntp.org
+I (48120493) nodo: med: T=29.8 HR=71.2 Td=24.1
+W (48129293) nodo: sntp: fallo
+I (48129293) nodo: sntp: inicio pool.ntp.org
+I (48139293) nodo: sntp: inicio pool.ntp.org
+I (48149293) nodo: sntp: inicio pool.ntp.org
+W (48159293) nodo: sntp: fallo
+I (48159293) nodo: sntp: inicio pool.ntp.org
+I (48169293) nodo: sntp: inicio pool.ntp.org
+I (48179293) nodo: sntp: inicio pool.ntp.org
+I (48180493) nodo: med: T=29.8 HR=71.1 Td=24.0
+W (48189293) nodo: sntp: fallo
+I (48189293) nodo: sntp: inicio pool.ntp.org
+I (48199293) nodo: sntp: inicio pool.ntp.org
+I (48209293) nodo: sntp: inicio pool.ntp.org
+W (48219303) nodo: sntp: fallo
+I (48219303) nodo: sntp: inicio pool.ntp.org
+I (48229303) nodo: sntp: inicio pool.ntp.org
+I (48239303) nodo: sntp: inicio pool.ntp.org
+I (48240493) nodo: med: T=29.8 HR=71.1 Td=24.0
+W (48249303) nodo: sntp: fallo
+I (48249303) nodo: sntp: inicio pool.ntp.org
+I (48259303) nodo: sntp: inicio pool.ntp.org
+I (48269303) nodo: sntp: inicio pool.ntp.org
+W (48279303) nodo: sntp: fallo
+I (48279303) nodo: sntp: inicio pool.ntp.org
+I (48289303) nodo: sntp: inicio pool.ntp.org
+I (48299303) nodo: sntp: inicio pool.ntp.org
+I (48300493) nodo: med: T=29.9 HR=70.3 Td=23.9
+W (48309303) nodo: sntp: fallo
+I (48309303) nodo: sntp: inicio pool.ntp.org
+I (48319303) nodo: sntp: inicio pool.ntp.org
+I (48329303) nodo: sntp: inicio pool.ntp.org
+W (48339303) nodo: sntp: fallo
+I (48339313) nodo: sntp: inicio pool.ntp.org
+I (48349313) nodo: sntp: inicio pool.ntp.org
+I (48359313) nodo: sntp: inicio pool.ntp.org
+I (48360493) nodo: med: T=29.8 HR=71.0 Td=24.0
+W (48369313) nodo: sntp: fallo
+I (48369313) nodo: sntp: inicio pool.ntp.org
+I (48379313) nodo: sntp: inicio pool.ntp.org
+I (48389313) nodo: sntp: inicio pool.ntp.org
+W (48399313) nodo: sntp: fallo
+I (48399313) nodo: sntp: inicio pool.ntp.org
+I (48409313) nodo: sntp: inicio pool.ntp.org
+I (48419313) nodo: sntp: inicio pool.ntp.org
+I (48420493) nodo: med: T=29.8 HR=70.8 Td=23.9
+W (48429313) nodo: sntp: fallo
+I (48429313) nodo: sntp: inicio pool.ntp.org
+I (48439313) nodo: sntp: inicio pool.ntp.org
+I (48449313) nodo: sntp: inicio pool.ntp.org
+W (48459313) nodo: sntp: fallo
+I (48459313) nodo: sntp: inicio pool.ntp.org
+I (48469323) nodo: sntp: inicio pool.ntp.org
+I (48479323) nodo: sntp: inicio pool.ntp.org
+I (48480493) nodo: med: T=29.8 HR=71.0 Td=24.0
+W (48489323) nodo: sntp: fallo
+I (48489323) nodo: sntp: inicio pool.ntp.org
+I (48499323) nodo: sntp: inicio pool.ntp.org
+I (48509323) nodo: sntp: inicio pool.ntp.org
+W (48519323) nodo: sntp: fallo
+I (48519323) nodo: sntp: inicio pool.ntp.org
+I (48529323) nodo: sntp: inicio pool.ntp.org
+I (48539323) nodo: sntp: inicio pool.ntp.org
+I (48540493) nodo: med: T=29.8 HR=70.5 Td=23.9
+W (48549323) nodo: sntp: fallo
+I (48549323) nodo: sntp: inicio pool.ntp.org
+I (48559323) nodo: sntp: inicio pool.ntp.org
+I (48569323) nodo: sntp: inicio pool.ntp.org
+W (48579323) nodo: sntp: fallo
+I (48579323) nodo: sntp: inicio pool.ntp.org
+I (48589323) nodo: sntp: inicio pool.ntp.org
+I (48599333) nodo: sntp: inicio pool.ntp.org
+I (48600493) nodo: med: T=29.8 HR=71.1 Td=24.0
+W (48609333) nodo: sntp: fallo
+I (48609333) nodo: sntp: inicio pool.ntp.org
+I (48619333) nodo: sntp: inicio pool.ntp.org
+I (48629333) nodo: sntp: inicio pool.ntp.org
+W (48639333) nodo: sntp: fallo
+I (48639333) nodo: sntp: inicio pool.ntp.org
+I (48649333) nodo: sntp: inicio pool.ntp.org
+I (48659333) nodo: sntp: inicio pool.ntp.org
+I (48660493) nodo: med: T=29.8 HR=71.2 Td=24.0
+W (48669333) nodo: sntp: fallo
+I (48669333) nodo: sntp: inicio pool.ntp.org
+I (48679333) nodo: sntp: inicio pool.ntp.org
+I (48689333) nodo: sntp: inicio pool.ntp.org
+W (48699333) nodo: sntp: fallo
+I (48699333) nodo: sntp: inicio pool.ntp.org
+I (48709333) nodo: sntp: inicio pool.ntp.org
+I (48719343) nodo: sntp: inicio pool.ntp.org
+I (48720493) nodo: med: T=29.8 HR=71.2 Td=24.0
+W (48729343) nodo: sntp: fallo
+I (48729343) nodo: sntp: inicio pool.ntp.org
+I (48739343) nodo: sntp: inicio pool.ntp.org
+I (48749343) nodo: sntp: inicio pool.ntp.org
+W (48759343) nodo: sntp: fallo
+I (48759343) nodo: sntp: inicio pool.ntp.org
+I (48769343) nodo: sntp: inicio pool.ntp.org
+I (48779343) nodo: sntp: inicio pool.ntp.org
+I (48780493) nodo: med: T=29.8 HR=71.0 Td=24.0
+W (48789343) nodo: sntp: fallo
+I (48789343) nodo: sntp: inicio pool.ntp.org
+I (48799343) nodo: sntp: inicio pool.ntp.org
+I (48809343) nodo: sntp: inicio pool.ntp.org
+W (48819343) nodo: sntp: fallo
+I (48819343) nodo: sntp: inicio pool.ntp.org
+I (48829343) nodo: sntp: inicio pool.ntp.org
+I (48839343) nodo: sntp: inicio pool.ntp.org
+I (48840493) nodo: med: T=29.8 HR=70.5 Td=23.8
+W (48849353) nodo: sntp: fallo
+I (48849353) nodo: sntp: inicio pool.ntp.org
+I (48859353) nodo: sntp: inicio pool.ntp.org
+I (48869353) nodo: sntp: inicio pool.ntp.org
+W (48879353) nodo: sntp: fallo
+I (48879353) nodo: sntp: inicio pool.ntp.org
+I (48889353) nodo: sntp: inicio pool.ntp.org
+I (48899353) nodo: sntp: inicio pool.ntp.org
+I (48900493) nodo: med: T=29.8 HR=70.0 Td=23.7
+W (48909353) nodo: sntp: fallo
+I (48909353) nodo: sntp: inicio pool.ntp.org
+I (48919353) nodo: sntp: inicio pool.ntp.org
+I (48929353) nodo: sntp: inicio pool.ntp.org
+W (48939353) nodo: sntp: fallo
+I (48939353) nodo: sntp: inicio pool.ntp.org
+I (48949353) nodo: sntp: inicio pool.ntp.org
+I (48959353) nodo: sntp: inicio pool.ntp.org
+I (48960493) nodo: med: T=29.8 HR=70.8 Td=23.9
+W (48969363) nodo: sntp: fallo
+I (48969363) nodo: sntp: inicio pool.ntp.org
+I (48979363) nodo: sntp: inicio pool.ntp.org
+I (48989363) nodo: sntp: inicio pool.ntp.org
+W (48999363) nodo: sntp: fallo
+I (48999363) nodo: sntp: inicio pool.ntp.org
+I (49009363) nodo: sntp: inicio pool.ntp.org
+I (49019363) nodo: sntp: inicio pool.ntp.org
+I (49020493) nodo: med: T=29.8 HR=71.1 Td=24.0
+W (49029363) nodo: sntp: fallo
+I (49029363) nodo: sntp: inicio pool.ntp.org
+I (49039363) nodo: sntp: inicio pool.ntp.org
+I (49049363) nodo: sntp: inicio pool.ntp.org
+W (49059363) nodo: sntp: fallo
+I (49059363) nodo: sntp: inicio pool.ntp.org
+I (49069363) nodo: sntp: inicio pool.ntp.org
+I (49079363) nodo: sntp: inicio pool.ntp.org
+I (49080493) nodo: med: T=29.8 HR=71.2 Td=24.0
+W (49089373) nodo: sntp: fallo
+I (49089373) nodo: sntp: inicio pool.ntp.org
+I (49099373) nodo: sntp: inicio pool.ntp.org
+I (49109373) nodo: sntp: inicio pool.ntp.org
+W (49119373) nodo: sntp: fallo
+I (49119373) nodo: sntp: inicio pool.ntp.org
+I (49129373) nodo: sntp: inicio pool.ntp.org
+I (49139373) nodo: sntp: inicio pool.ntp.org
+I (49140493) nodo: med: T=29.8 HR=71.2 Td=24.0
+W (49149373) nodo: sntp: fallo
+I (49149373) nodo: sntp: inicio pool.ntp.org
+I (49159373) nodo: sntp: inicio pool.ntp.org
+I (49169373) nodo: sntp: inicio pool.ntp.org
+W (49179373) nodo: sntp: fallo
+I (49179373) nodo: sntp: inicio pool.ntp.org
+I (49189373) nodo: sntp: inicio pool.ntp.org
+I (49199373) nodo: sntp: inicio pool.ntp.org
+I (49200493) nodo: med: T=29.8 HR=71.2 Td=24.0
+W (49209373) nodo: sntp: fallo
+I (49209383) nodo: sntp: inicio pool.ntp.org
+I (49219383) nodo: sntp: inicio pool.ntp.org
+I (49229383) nodo: sntp: inicio pool.ntp.org
+W (49239383) nodo: sntp: fallo
+I (49239383) nodo: sntp: inicio pool.ntp.org
+I (49249383) nodo: sntp: inicio pool.ntp.org
+I (49259383) nodo: sntp: inicio pool.ntp.org
+I (49260493) nodo: med: T=29.8 HR=71.0 Td=24.0
+W (49269383) nodo: sntp: fallo
+I (49269383) nodo: sntp: inicio pool.ntp.org
+I (49279383) nodo: sntp: inicio pool.ntp.org
+I (49289383) nodo: sntp: inicio pool.ntp.org
+W (49299383) nodo: sntp: fallo
+I (49299383) nodo: sntp: inicio pool.ntp.org
+I (49309383) nodo: sntp: inicio pool.ntp.org
+I (49319383) nodo: sntp: inicio pool.ntp.org
+I (49320493) nodo: med: T=29.8 HR=70.6 Td=23.8
+W (49329383) nodo: sntp: fallo
+I (49329383) nodo: sntp: inicio pool.ntp.org
+I (49339383) nodo: sntp: inicio pool.ntp.org
+I (49349393) nodo: sntp: inicio pool.ntp.org
+W (49359393) nodo: sntp: fallo
+I (49359393) nodo: sntp: inicio pool.ntp.org
+I (49369393) nodo: sntp: inicio pool.ntp.org
+I (49379393) nodo: sntp: inicio pool.ntp.org
+I (49380493) nodo: med: T=29.8 HR=70.2 Td=23.8
+W (49389393) nodo: sntp: fallo
+I (49389393) nodo: sntp: inicio pool.ntp.org
+I (49399393) nodo: sntp: inicio pool.ntp.org
+I (49409393) nodo: sntp: inicio pool.ntp.org
+W (49419393) nodo: sntp: fallo
+I (49419393) nodo: sntp: inicio pool.ntp.org
+I (49429393) nodo: sntp: inicio pool.ntp.org
+I (49439393) nodo: sntp: inicio pool.ntp.org
+I (49440503) nodo: med: T=29.8 HR=70.6 Td=23.8
+W (49449393) nodo: sntp: fallo
+I (49449393) nodo: sntp: inicio pool.ntp.org
+I (49459393) nodo: sntp: inicio pool.ntp.org
+I (49469403) nodo: sntp: inicio pool.ntp.org
+W (49479403) nodo: sntp: fallo
+I (49479403) nodo: sntp: inicio pool.ntp.org
+I (49489403) nodo: sntp: inicio pool.ntp.org
+I (49499403) nodo: sntp: inicio pool.ntp.org
+I (49500493) nodo: med: T=29.8 HR=70.5 Td=23.8
+W (49509403) nodo: sntp: fallo
+I (49509403) nodo: sntp: inicio pool.ntp.org
+I (49519403) nodo: sntp: inicio pool.ntp.org
+I (49529403) nodo: sntp: inicio pool.ntp.org
+W (49539403) nodo: sntp: fallo
+I (49539403) nodo: sntp: inicio pool.ntp.org
+I (49549403) nodo: sntp: inicio pool.ntp.org
+I (49559403) nodo: sntp: inicio pool.ntp.org
+I (49560493) nodo: med: T=29.8 HR=70.7 Td=23.9
+W (49569403) nodo: sntp: fallo
+I (49569403) nodo: sntp: inicio pool.ntp.org
+I (49579403) nodo: sntp: inicio pool.ntp.org
+I (49589403) nodo: sntp: inicio pool.ntp.org
+W (49599413) nodo: sntp: fallo
+I (49599413) nodo: sntp: inicio pool.ntp.org
+I (49609413) nodo: sntp: inicio pool.ntp.org
+I (49619413) nodo: sntp: inicio pool.ntp.org
+I (49620493) nodo: med: T=29.8 HR=70.8 Td=23.9
+W (49629413) nodo: sntp: fallo
+I (49629413) nodo: sntp: inicio pool.ntp.org
+I (49639413) nodo: sntp: inicio pool.ntp.org
+I (49649413) nodo: sntp: inicio pool.ntp.org
+W (49659413) nodo: sntp: fallo
+I (49659413) nodo: sntp: inicio pool.ntp.org
+I (49669413) nodo: sntp: inicio pool.ntp.org
+I (49679413) nodo: sntp: inicio pool.ntp.org
+I (49680493) nodo: med: T=29.8 HR=71.0 Td=23.9
+W (49689413) nodo: sntp: fallo
+I (49689413) nodo: sntp: inicio pool.ntp.org
+I (49699413) nodo: sntp: inicio pool.ntp.org
+I (49709413) nodo: sntp: inicio pool.ntp.org
+W (49719413) nodo: sntp: fallo
+I (49719423) nodo: sntp: inicio pool.ntp.org
+I (49729423) nodo: sntp: inicio pool.ntp.org
+I (49739423) nodo: sntp: inicio pool.ntp.org
+I (49740493) nodo: med: T=29.8 HR=70.4 Td=23.8
+W (49749423) nodo: sntp: fallo
+I (49749423) nodo: sntp: inicio pool.ntp.org
+I (49759423) nodo: sntp: inicio pool.ntp.org
+I (49769423) nodo: sntp: inicio pool.ntp.org
+W (49779423) nodo: sntp: fallo
+I (49779423) nodo: sntp: inicio pool.ntp.org
+I (49789423) nodo: sntp: inicio pool.ntp.org
+I (49799423) nodo: sntp: inicio pool.ntp.org
+I (49800493) nodo: med: T=29.8 HR=69.8 Td=23.6
+W (49809423) nodo: sntp: fallo
+I (49809423) nodo: sntp: inicio pool.ntp.org
+I (49819423) nodo: sntp: inicio pool.ntp.org
+I (49829423) nodo: sntp: inicio pool.ntp.org
+W (49839423) nodo: sntp: fallo
+I (49839423) nodo: sntp: inicio pool.ntp.org
+I (49849433) nodo: sntp: inicio pool.ntp.org
+I (49859433) nodo: sntp: inicio pool.ntp.org
+I (49860493) nodo: med: T=29.8 HR=70.0 Td=23.7
+W (49869433) nodo: sntp: fallo
+I (49869433) nodo: sntp: inicio pool.ntp.org
+I (49879433) nodo: sntp: inicio pool.ntp.org
+I (49889433) nodo: sntp: inicio pool.ntp.org
+W (49899433) nodo: sntp: fallo
+I (49899433) nodo: sntp: inicio pool.ntp.org
+I (49909433) nodo: sntp: inicio pool.ntp.org
+I (49919433) nodo: sntp: inicio pool.ntp.org
+I (49920493) nodo: med: T=29.8 HR=70.2 Td=23.7
+W (49929433) nodo: sntp: fallo
+I (49929433) nodo: sntp: inicio pool.ntp.org
+I (49939433) nodo: sntp: inicio pool.ntp.org
+I (49949433) nodo: sntp: inicio pool.ntp.org
+W (49959433) nodo: sntp: fallo
+I (49959433) nodo: sntp: inicio pool.ntp.org
+I (49969433) nodo: sntp: inicio pool.ntp.org
+I (49979443) nodo: sntp: inicio pool.ntp.org
+I (49980493) nodo: med: T=29.8 HR=70.1 Td=23.7
+W (49989443) nodo: sntp: fallo
+I (49989443) nodo: sntp: inicio pool.ntp.org
+I (49999443) nodo: sntp: inicio pool.ntp.org
+I (50009443) nodo: sntp: inicio pool.ntp.org
+W (50019443) nodo: sntp: fallo
+I (50019443) nodo: sntp: inicio pool.ntp.org
+I (50029443) nodo: sntp: inicio pool.ntp.org
+I (50039443) nodo: sntp: inicio pool.ntp.org
+I (50040493) nodo: med: T=29.8 HR=70.3 Td=23.8
+W (50049443) nodo: sntp: fallo
+I (50049443) nodo: sntp: inicio pool.ntp.org
+I (50059443) nodo: sntp: inicio pool.ntp.org
+I (50069443) nodo: sntp: inicio pool.ntp.org
+W (50079443) nodo: sntp: fallo
+I (50079443) nodo: sntp: inicio pool.ntp.org
+I (50089453) nodo: sntp: inicio pool.ntp.org
+I (50099453) nodo: sntp: inicio pool.ntp.org
+I (50100493) nodo: med: T=29.8 HR=70.3 Td=23.8
+W (50109453) nodo: sntp: fallo
+I (50109453) nodo: sntp: inicio pool.ntp.org
+I (50119453) nodo: sntp: inicio pool.ntp.org
+I (50129453) nodo: sntp: inicio pool.ntp.org
+W (50139453) nodo: sntp: fallo
+I (50139453) nodo: sntp: inicio pool.ntp.org
+I (50149453) nodo: sntp: inicio pool.ntp.org
+I (50159453) nodo: sntp: inicio pool.ntp.org
+I (50160493) nodo: med: T=29.7 HR=69.9 Td=23.6
+W (50169453) nodo: sntp: fallo
+I (50169453) nodo: sntp: inicio pool.ntp.org
+I (50179453) nodo: sntp: inicio pool.ntp.org
+I (50189453) nodo: sntp: inicio pool.ntp.org
+W (50199453) nodo: sntp: fallo
+I (50199453) nodo: sntp: inicio pool.ntp.org
+I (50209453) nodo: sntp: inicio pool.ntp.org
+I (50219463) nodo: sntp: inicio pool.ntp.org
+I (50220493) nodo: med: T=29.8 HR=70.5 Td=23.8
+I (50224793) wifi:state: run -> init (0x3c0)
+I (50224803) wifi:pm stop, total sleep time: 26959017947 us / 28229138284 us
+I (50224803) wifi:<ba-del>idx:1, tid:0
+I (50224803) wifi:<ba-del>idx:0, tid:7
+E (50224803) transport_base: poll_write select error 113, errno = Software caused connection abort, fd = 55
+W (50224813) transport_base: Poll timeout or error, errno=Success, fd=55, timeout_ms=10000
+E (50224823) mqtt_client: Writing failed: errno=0
+E (50224823) mqtt_client: Error sending disconnect message
+I (50224833) nodo: con: OPERATIVO -> CONECTANDO_WIFI (wifi_down)
+I (50225833) nodo: wifi: intento 1
+I (50225833) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (backoff)
+I (50228243) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (wifi_down)
+I (50230243) nodo: wifi: intento 2
+I (50230243) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (backoff)
+I (50232653) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (wifi_down)
+I (50236653) nodo: wifi: intento 3
+I (50236663) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (backoff)
+I (50239073) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (wifi_down)
+I (50247073) nodo: wifi: intento 4
+I (50247073) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (backoff)
+I (50249483) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (wifi_down)
+I (50265483) nodo: wifi: intento 5
+I (50265483) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (backoff)
+I (50267893) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (wifi_down)
+I (50280483) nodo: udplog: descartadas=2 reintentadas=0 cola_llena=0
+I (50280493) nodo: med: T=29.8 HR=69.9 Td=23.7
+I (50299893) nodo: wifi: intento 6
+I (50299903) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (backoff)
+I (50302313) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (wifi_down)
+I (50340493) nodo: med: T=29.8 HR=68.1 Td=23.3
+I (50362313) nodo: wifi: intento 7
+I (50362313) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (backoff)
+I (50364723) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (wifi_down)
+I (50400493) nodo: med: T=29.9 HR=69.0 Td=23.6
+I (50424723) nodo: wifi: intento 8
+I (50424723) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (backoff)
+I (50427133) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (wifi_down)
+I (50460493) nodo: med: T=29.9 HR=69.1 Td=23.6
+I (50487133) nodo: wifi: intento 9
+I (50487133) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (backoff)
+I (50489553) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (wifi_down)
+I (50520493) nodo: med: T=29.8 HR=68.2 Td=23.3
+I (50549553) nodo: wifi: intento 10
+I (50549553) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (backoff)
+I (50551963) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (wifi_down)
+I (50580493) nodo: med: T=29.8 HR=69.2 Td=23.6
+I (50611963) nodo: wifi: intento 11
+I (50611963) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (backoff)
+I (50614373) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (wifi_down)
+I (50640493) nodo: med: T=29.9 HR=69.6 Td=23.7
+I (50674373) nodo: wifi: intento 12
+I (50674373) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (backoff)
+I (50676793) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (wifi_down)
+I (50700493) nodo: med: T=29.8 HR=68.8 Td=23.5
+I (50736793) nodo: wifi: intento 13
+I (50736793) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (backoff)
+I (50739203) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (wifi_down)
+I (50760493) nodo: med: T=29.9 HR=70.1 Td=23.8
+I (50799203) nodo: wifi: intento 14
+I (50799203) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (backoff)
+I (50801613) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (wifi_down)
+I (50820493) nodo: med: T=29.8 HR=69.6 Td=23.7
+I (50861613) nodo: wifi: intento 15
+I (50861613) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (backoff)
+I (50864033) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (wifi_down)
+I (50880493) nodo: med: T=29.9 HR=69.8 Td=23.8
+I (50924033) nodo: wifi: intento 16
+I (50924033) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (backoff)
+I (50926443) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (wifi_down)
+I (50940493) nodo: med: T=29.9 HR=69.6 Td=23.7
+I (50986443) nodo: wifi: intento 17
+I (50986443) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (backoff)
+I (50988853) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (wifi_down)
+I (51000493) nodo: med: T=29.9 HR=69.0 Td=23.5
+I (51048853) nodo: wifi: intento 18
+I (51048853) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (backoff)
+I (51051263) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (wifi_down)
+I (51060493) nodo: med: T=29.9 HR=69.6 Td=23.7
+I (51111263) nodo: wifi: intento 19
+I (51111273) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (backoff)
+I (51113683) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (wifi_down)
+I (51120493) nodo: med: T=29.9 HR=69.4 Td=23.7
+I (51173683) nodo: wifi: intento 20
+I (51173683) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (backoff)
+I (51176093) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (wifi_down)
+I (51180493) nodo: med: T=29.9 HR=69.5 Td=23.7
+I (51236093) nodo: wifi: intento 21
+I (51236093) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (backoff)
+I (51238503) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (wifi_down)
+I (51240493) nodo: med: T=29.9 HR=69.7 Td=23.8
+I (51298503) nodo: wifi: intento 22
+I (51298513) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (backoff)
+I (51300493) nodo: med: T=29.9 HR=69.5 Td=23.7
+I (51300923) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (wifi_down)
+I (51360493) nodo: med: T=30.0 HR=69.8 Td=23.8
+I (51360923) nodo: wifi: intento 23
+I (51360923) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (backoff)
+I (51363333) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (wifi_down)
+I (51420493) nodo: med: T=30.0 HR=69.9 Td=23.9
+I (51423333) nodo: wifi: intento 24
+I (51423333) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (backoff)
+I (51425743) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (wifi_down)
+I (51480493) nodo: med: T=30.0 HR=70.1 Td=23.9
+I (51485743) nodo: wifi: intento 25
+I (51485753) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (backoff)
+I (51488163) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (wifi_down)
