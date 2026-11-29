@@ -1,0 +1,103 @@
+Checking "python3" ...
+Python 3.12.3
+"python3" has been detected
+Activating ESP-IDF 6.0
+Setting IDF_PATH to '/opt/esp/idf'.
+* Checking python version ... 3.12.3
+* Checking python dependencies ... OK
+* Deactivating the current ESP-IDF environment (if any) ... OK
+* Establishing a new ESP-IDF environment ... OK
+* Identifying shell ... bash
+* Detecting outdated tools in system ... OK - no outdated tools found
+* Shell completion ... Autocompletion code generated
+
+Done! You can now compile ESP-IDF projects.
+Go to the project directory and run:
+
+  idf.py build
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.3.5, pluggy-1.7.0
+rootdir: /
+collected 1 item
+
+tests/bench/test_wdt.py F                                                [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_tc_wdt_01_24h_stability _________________________
+/usr/lib/python3.12/urllib/request.py:1344: in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+/usr/lib/python3.12/http/client.py:1365: in request
+    self._send_request(method, url, body, headers, encode_chunked)
+/usr/lib/python3.12/http/client.py:1411: in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+/usr/lib/python3.12/http/client.py:1360: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+/usr/lib/python3.12/http/client.py:1120: in _send_output
+    self.send(msg)
+/usr/lib/python3.12/http/client.py:1064: in send
+    self.connect()
+/usr/lib/python3.12/http/client.py:1030: in connect
+    self.sock = self._create_connection(
+/usr/lib/python3.12/socket.py:852: in create_connection
+    raise exceptions[0]
+/usr/lib/python3.12/socket.py:837: in create_connection
+    sock.connect(sa)
+E   OSError: [Errno 101] Network is unreachable
+
+During handling of the above exception, another exception occurred:
+/opt/bench-venv/lib/python3.12/site-packages/testbench_driver.py:130: in _api_get
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+tests/bench/reintento.py:53: in urlopen
+    return abrir(req, *a, **k)
+/usr/lib/python3.12/urllib/request.py:215: in urlopen
+    return opener.open(url, data, timeout)
+/usr/lib/python3.12/urllib/request.py:515: in open
+    response = self._open(req, data)
+/usr/lib/python3.12/urllib/request.py:532: in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+/usr/lib/python3.12/urllib/request.py:492: in _call_chain
+    result = func(*args)
+/usr/lib/python3.12/urllib/request.py:1373: in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+/usr/lib/python3.12/urllib/request.py:1347: in do_open
+    raise URLError(err)
+E   urllib.error.URLError: <urlopen error [Errno 101] Network is unreachable>
+
+During handling of the above exception, another exception occurred:
+tests/bench/test_wdt.py:102: in test_tc_wdt_01_24h_stability
+    reg.leer()
+tests/bench/benchlib.py:369: in leer
+    out = self.tb.serial_output(self.slot, lines=500, since=max(0.0, self.desde - 2.0))
+/opt/bench-venv/lib/python3.12/site-packages/testbench_driver.py:498: in serial_output
+    return self._api_get(
+/opt/bench-venv/lib/python3.12/site-packages/testbench_driver.py:140: in _api_get
+    raise CommandTimeout(f"GET {path}: {e}")
+E   testbench_driver.CommandTimeout: GET /api/serial/output?slot=SLOT1&lines=500&since=1795935591.1775165: <urlopen error [Errno 101] Network is unreachable>
+----------------------------- Captured stderr call -----------------------------
+[reintento] GET http://<banco>:8080/api/serial/output intento 1: URLError: <urlopen error [Errno 101] Network is unreachable>; nuevo intento en 5 s
+[reintento] GET http://<banco>:8080/api/serial/output intento 2: URLError: <urlopen error [Errno 101] Network is unreachable>; nuevo intento en 5 s
+[reintento] GET http://<banco>:8080/api/serial/output intento 3: URLError: <urlopen error [Errno 101] Network is unreachable>; nuevo intento en 5 s
+[reintento] GET http://<banco>:8080/api/serial/output intento 4: URLError: <urlopen error [Errno 101] Network is unreachable>; nuevo intento en 5 s
+[reintento] GET http://<banco>:8080/api/serial/output intento 5: URLError: <urlopen error [Errno 101] Network is unreachable>; nuevo intento en 5 s
+[reintento] GET http://<banco>:8080/api/serial/output intento 6: URLError: <urlopen error [Errno 101] Network is unreachable>; nuevo intento en 5 s
+[reintento] GET http://<banco>:8080/api/serial/output intento 7: URLError: <urlopen error [Errno 101] Network is unreachable>; nuevo intento en 5 s
+[reintento] GET http://<banco>:8080/api/serial/output intento 8: URLError: <urlopen error [Errno 101] Network is unreachable>; nuevo intento en 5 s
+[reintento] GET http://<banco>:8080/api/serial/output intento 9: URLError: <urlopen error [Errno 101] Network is unreachable>; nuevo intento en 5 s
+[reintento] GET http://<banco>:8080/api/serial/output intento 10: URLError: <urlopen error [Errno 101] Network is unreachable>; nuevo intento en 5 s
+[reintento] GET http://<banco>:8080/api/serial/output intento 11: URLError: <urlopen error [Errno 101] Network is unreachable>; nuevo intento en 5 s
+[reintento] POST http://<banco>:8080/api/wifi/ap_stop intento 1: URLError: <urlopen error [Errno 101] Network is unreachable>; nuevo intento en 5 s
+[reintento] POST http://<banco>:8080/api/wifi/ap_stop intento 2: URLError: <urlopen error [Errno 101] Network is unreachable>; nuevo intento en 5 s
+[reintento] POST http://<banco>:8080/api/wifi/ap_stop intento 3: URLError: <urlopen error [Errno 101] Network is unreachable>; nuevo intento en 5 s
+[reintento] POST http://<banco>:8080/api/wifi/ap_stop intento 4: URLError: <urlopen error [Errno 101] Network is unreachable>; nuevo intento en 5 s
+[reintento] POST http://<banco>:8080/api/wifi/ap_stop intento 5: URLError: <urlopen error [Errno 101] Network is unreachable>; nuevo intento en 5 s
+[reintento] POST http://<banco>:8080/api/wifi/ap_stop intento 6: URLError: <urlopen error [Errno 101] Network is unreachable>; nuevo intento en 5 s
+[reintento] POST http://<banco>:8080/api/wifi/ap_stop intento 7: URLError: <urlopen error [Errno 101] Network is unreachable>; nuevo intento en 5 s
+[reintento] POST http://<banco>:8080/api/wifi/ap_stop intento 8: URLError: <urlopen error [Errno 101] Network is unreachable>; nuevo intento en 5 s
+[reintento] POST http://<banco>:8080/api/wifi/ap_stop intento 9: URLError: <urlopen error [Errno 101] Network is unreachable>; nuevo intento en 5 s
+[reintento] POST http://<banco>:8080/api/wifi/ap_stop intento 10: URLError: <urlopen error [Errno 101] Network is unreachable>; nuevo intento en 5 s
+[reintento] POST http://<banco>:8080/api/wifi/ap_stop intento 11: URLError: <urlopen error [Errno 101] Network is unreachable>; nuevo intento en 5 s
+[reintento] POST http://<banco>:8080/api/wifi/ap_stop intento 1: URLError: <urlopen error [Errno 101] Network is unreachable>; nuevo intento en 5 s
+[reintento] POST http://<banco>:8080/api/wifi/ap_stop intento 2: URLError: <urlopen error [Errno 101] Network is unreachable>; nuevo intento en 5 s
+=========================== short test summary info ============================
+FAILED tests/bench/test_wdt.py::test_tc_wdt_01_24h_stability - testbench_driv...
+======================= 1 failed in 50292.11s (13:58:12) =======================
