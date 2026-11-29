@@ -37,7 +37,7 @@ class Reloj:
 
 
 def envolver(abrir, reloj):
-    return reintento.con_reintento(abrir, reintento_s=60, espera_s=5, dormir=reloj.dormir, reloj=reloj)
+    return reintento.con_reintento(abrir, reintento_s=60, reintento_get_s=600, espera_s=5, dormir=reloj.dormir, reloj=reloj)
 
 
 GET = urllib.request.Request("http://banco.invalid/api/wifi/ap_status")
@@ -53,12 +53,32 @@ class TestReintento(unittest.TestCase):
         self.assertEqual(e["llamadas"], 4)
         self.assertEqual(r.t, 15)
 
-    def test_sin_red_mas_de_un_minuto_falla(self):
+    def test_sin_red_mas_de_un_minuto_falla_en_post(self):
         r = Reloj()
         abrir, e = falla_n(99, SIN_RED)
         with self.assertRaises(urllib.error.URLError):
-            envolver(abrir, r)(GET)
+            envolver(abrir, r)(POST)
         self.assertLessEqual(r.t, 60)
+
+    def test_get_aguanta_hasta_10_min(self):
+        # 2026-11-29: la laptop estuvo ~3 min sin ruta y la 24 h cayó en un GET; las lecturas
+        # (GET) aguantan hasta 10 min (decisión del propietario); el resto sigue en 60 s
+        r = Reloj()
+        abrir, e = falla_n(108, SIN_RED)          # 108 × 5 s = 9 min sin red
+        self.assertEqual(envolver(abrir, r)(GET), "ok")
+        self.assertEqual(r.t, 540)
+
+    def test_get_mas_de_10_min_falla(self):
+        r = Reloj()
+        abrir, e = falla_n(999, SIN_RED)
+        with self.assertRaises(urllib.error.URLError):
+            envolver(abrir, r)(GET)
+        self.assertLessEqual(r.t, 600)
+        self.assertGreater(r.t, 60)
+
+    def test_valores_por_defecto(self):
+        self.assertEqual(reintento.REINTENTO_S, 60)
+        self.assertEqual(reintento.REINTENTO_GET_S, 600)
 
     def test_rechazo_y_sin_ruta_al_host(self):
         for n in (errno.ECONNREFUSED, errno.EHOSTUNREACH):

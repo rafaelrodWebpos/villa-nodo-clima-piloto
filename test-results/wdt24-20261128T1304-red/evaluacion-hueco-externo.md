@@ -14,3 +14,5 @@
 **Propuesta para el propietario:** reclasificar este FAIL como «no es fallo del nodo». No equivale a pasar la prueba: solo se cubrieron ~14 h de 24 y 3 de 5 cortes.
 
 Ficheros: `pytest.log` (dirección del banco y token redactados), `red-laptop.log`, `serie-slot1-ultimas-1000.log`, y el registro de la prueba en `../20261128T170427Z-43e43f4/TC-WDT-01.md`.
+
+**Decisión del propietario (2026-11-29):** aprobada la reclasificación — este FAIL **no es fallo del nodo**. La 24 h se repite el mismo día con los reintentos de lectura (GET) ampliados a 10 min (no es cambio de montaje).

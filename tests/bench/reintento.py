@@ -5,8 +5,9 @@ dmesg). Una llamada al banco que cae en ese momento falla con «Network is unrea
 banco esté bien. El 2026-11-21 eso tumbó TC-LOG-08 y dejó su AP encendido, y en la 24 h de AGUA
 dio «Connection reset by peer» (upstream #89).
 
-`instalar()` hace que TestbenchDriver reintente durante REINTENTO_S, cada ESPERA_S, solo cuando es
-seguro:
+`instalar()` hace que TestbenchDriver reintente cada ESPERA_S, durante REINTENTO_GET_S (10 min) las
+lecturas GET y durante REINTENTO_S (60 s) el resto, solo cuando es seguro (los 10 min en GET, por
+decisión del propietario del 2026-11-29: la laptop estuvo ~3 min sin ruta y la 24 h cayó en un GET):
 - errores de conexión en los que la petición no salió de la laptop o el banco no la aceptó
   (ENETUNREACH 101, EHOSTUNREACH 113, ECONNREFUSED 111), en cualquier método;
 - un corte a mitad de la respuesta (ConnectionResetError, RemoteDisconnected), solo en GET: un
@@ -24,6 +25,7 @@ import urllib.error
 import urllib.request
 
 REINTENTO_S = 60
+REINTENTO_GET_S = 600
 ESPERA_S = 5
 SIN_RUTA = {errno.ENETUNREACH, errno.EHOSTUNREACH, errno.ECONNREFUSED}
 
@@ -42,10 +44,11 @@ def reintentable(exc, metodo):
     return metodo == "GET" and isinstance(razon, (ConnectionResetError, http.client.RemoteDisconnected))
 
 
-def con_reintento(abrir, reintento_s=REINTENTO_S, espera_s=ESPERA_S, dormir=time.sleep, reloj=time.monotonic):
+def con_reintento(abrir, reintento_s=REINTENTO_S, espera_s=ESPERA_S, dormir=time.sleep, reloj=time.monotonic,
+                  reintento_get_s=REINTENTO_GET_S):
     """Envuelve una función con la firma de urllib.request.urlopen."""
     def urlopen(req, *a, **k):
-        limite = reloj() + reintento_s
+        limite = reloj() + (reintento_get_s if _metodo(req) == "GET" else reintento_s)
         intento = 0
         while True:
             intento += 1
