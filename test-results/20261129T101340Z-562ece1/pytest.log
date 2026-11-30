@@ -1,0 +1,27 @@
+Checking "python3" ...
+Python 3.12.3
+"python3" has been detected
+Activating ESP-IDF 6.0
+Setting IDF_PATH to '/opt/esp/idf'.
+* Checking python version ... 3.12.3
+* Checking python dependencies ... OK
+* Deactivating the current ESP-IDF environment (if any) ... OK
+* Establishing a new ESP-IDF environment ... OK
+* Identifying shell ... bash
+* Detecting outdated tools in system ... OK - no outdated tools found
+* Shell completion ... Autocompletion code generated
+Done! You can now compile ESP-IDF projects.
+Go to the project directory and run:
+  idf.py build
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.3.5, pluggy-1.7.0
+rootdir: /
+collected 1 item
+tests/bench/test_wdt.py .                                                [100%]
+==================================== PASSES ====================================
+_________________________ test_tc_wdt_01_24h_stability _________________________
+----------------------------- Captured stderr call -----------------------------
+[reintento] GET http://<banco>:8080/api/serial/output intento 1: ConnectionResetError: [Errno 104] Connection reset by peer; nuevo intento en 5 s
+=========================== short test summary info ============================
+PASSED tests/bench/test_wdt.py::test_tc_wdt_01_24h_stability
+==================== 1 passed in 86528.67s (1 day, 0:02:08) ====================
