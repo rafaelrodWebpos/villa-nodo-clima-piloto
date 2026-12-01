@@ -43,6 +43,7 @@
 #include "medicion.h"
 #include "sht41.h"
 #include "conectividad_sta.h"
+#include "conectividad_vigia.h"
 #include "ota_descarga.h"
 #include "ota_diag.h"
 #include "ota_politica.h"
@@ -75,6 +76,8 @@ static esp_timer_handle_t s_t_reinicio;        /* T05: reinicio tras responder *
 static esp_timer_handle_t s_t_reintento;       /* T04: reintento de la unión dentro de los 20 s */
 static esp_timer_handle_t s_t_backoff;         /* T09/T10: backoff de Wi-Fi (FR-CON-02) */
 static con_backoff_t s_backoff_wifi;
+static con_vigia_t s_vigia;                   /* FR-CON-08/09 (§6.5); bajo s_lock */
+static esp_timer_handle_t s_t_vigia;           /* tic de 1 s del vigía */
 static esp_timer_handle_t s_t_backoff_mqtt;    /* T12/T13/T15: backoff MQTT (FR-CON-02) */
 static esp_timer_handle_t s_t_primer_mqtt;     /* T08: primer intento MQTT, después de su línea E0 */
 static con_backoff_t s_backoff_mqtt;
@@ -128,6 +131,7 @@ static con_transicion_t transicion(con_evento_t ev, con_guardas_t g)
     con_transicion_t t = con_transicion(origen, ev, g);
     if (t.fila) {
         s_estado = t.siguiente;   /* antes de la acción: un evento de la acción ya ve el estado nuevo */
+        con_vigia_entrar(&s_vigia, t.siguiente, (uint32_t)(esp_timer_get_time() / 1000));
         ejecutar(origen, ev, t);
     }
     xSemaphoreGiveRecursive(s_lock);
@@ -226,17 +230,40 @@ static portal_resp_t al_enviar(const char *const v[PORTAL_N_CAMPOS], bool valido
  * vencer la ventana. Así sobrevive a un AP que tarda en aparecer (el banco,
  * de un solo radio, lo levanta después del envío) o a un rechazo puntual.
  * Interpretación aprobada por el propietario (H-41); el FSD no cambia. */
+static void vigia_sin_ip(bool sin_ip)
+{
+    xSemaphoreTakeRecursive(s_lock, portMAX_DELAY);
+    con_vigia_asociado_sin_ip(&s_vigia, sin_ip, (uint32_t)(esp_timer_get_time() / 1000));
+    xSemaphoreGiveRecursive(s_lock);
+}
+
+/* FR-CON-08: desasociar y escribir E15; el WIFI_EVENT_STA_DISCONNECTED que produce
+ * esp_wifi_disconnect() aplica la fila de wifi_down del estado (T09, T14, T16 o T22). */
+static void vigia_desasociar(const char *motivo)
+{
+    ESP_LOGW(TAG, "wifi: sin ip (%s)", motivo);                 /* E15 */
+    esp_wifi_disconnect();
+}
+
 static void al_evento(void *arg, esp_event_base_t base, int32_t id, void *datos)
 {
     if (base == WIFI_EVENT && id == WIFI_EVENT_STA_DISCONNECTED) {
+        vigia_sin_ip(false);
         xSemaphoreTakeRecursive(s_lock, portMAX_DELAY);
         bool validando = s_estado == CON_VALIDANDO;
         xSemaphoreGiveRecursive(s_lock);
         if (validando) esp_timer_start_once(s_t_reintento, REINTENTO_US);
         else transicion(CON_EV_WIFI_DOWN, (con_guardas_t){0});
+    } else if (base == WIFI_EVENT && id == WIFI_EVENT_STA_CONNECTED) {
+        vigia_sin_ip(true);                                     /* FR-CON-08: empieza la cuenta de 60 s */
     } else if (base == IP_EVENT && id == IP_EVENT_STA_GOT_IP) {
+        vigia_sin_ip(false);
         s_intento = 0;
         transicion(CON_EV_WIFI_UP, (con_guardas_t){0});
+    } else if (base == IP_EVENT && id == IP_EVENT_STA_LOST_IP) {
+        xSemaphoreTakeRecursive(s_lock, portMAX_DELAY);         /* solo con IP (FSD 0.9.13) */
+        if (con_vigia_ip_lost(&s_vigia) == VIG_IP_PERDIDA) vigia_desasociar("perdida");
+        xSemaphoreGiveRecursive(s_lock);
     }
 }
 
@@ -401,6 +428,21 @@ static void programar_reintento(void)
     esp_timer_start_once(s_t_backoff, (uint64_t)ms * 1000u);
 }
 
+/* Tic de 1 s del vigía (FR-CON-08: 60 s asociado sin IP; FR-CON-09: 600 s en
+ * CONECTANDO_BROKER). broker_ausente va por la cola a la tarea «gestor», como los
+ * eventos MQTT, porque T27 detiene el cliente MQTT. */
+static void al_tic_vigia(void *arg)
+{
+    xSemaphoreTakeRecursive(s_lock, portMAX_DELAY);
+    con_vigia_ev_t v = con_vigia_tic(&s_vigia, (uint32_t)(esp_timer_get_time() / 1000));
+    if (v == VIG_SIN_IP_60S) vigia_desasociar("60s");
+    xSemaphoreGiveRecursive(s_lock);
+    if (v == VIG_BROKER_AUSENTE) {
+        evento_mqtt_t ev = {.ev = CON_EV_BROKER_AUSENTE, .motivo = OTA_OK};
+        xQueueSend(s_eventos_mqtt, &ev, 0);
+    }
+}
+
 static void al_vencer_backoff(void *arg)
 {
     transicion(CON_EV_BACKOFF, (con_guardas_t){0});      /* T10 */
@@ -526,6 +568,22 @@ static void red_caida(void)
     esp_timer_stop(s_t_sntp);                       /* sin IP no hay peticiones SNTP (FR-TIME-06) */
     esp_sntp_stop();
     programar_reintento();
+}
+
+/* T27 (FR-CON-09): detener MQTT y SNTP, desasociar el STA y un intento de unión a 1 s
+ * (backoff reiniciado). El STA_DISCONNECTED que sigue aplica T09 en CONECTANDO_WIFI, que
+ * encuentra el reintento ya armado y no cuenta otro fallo. */
+static void reasociar(void)
+{
+    esp_timer_stop(s_t_backoff_mqtt);
+    esp_timer_stop(s_t_primer_mqtt);
+    if (s_mqtt_activo) { esp_mqtt_client_stop(s_mqtt); s_mqtt_activo = false; }
+    esp_timer_stop(s_t_sntp);
+    esp_sntp_stop();
+    esp_timer_stop(s_t_backoff);
+    con_backoff_reiniciar(&s_backoff_wifi);
+    programar_reintento();                          /* 1 s */
+    esp_wifi_disconnect();
 }
 
 static ota_diag_t s_ota;        /* campo `ota` de status (§9.3, FR-MQTT-09); bajo s_lock */
@@ -737,6 +795,11 @@ static void wifi_iniciar(void)
     ESP_ERROR_CHECK(esp_wifi_init(&cfg));
     ESP_ERROR_CHECK(esp_event_handler_register(WIFI_EVENT, WIFI_EVENT_STA_DISCONNECTED, al_evento, NULL));
     ESP_ERROR_CHECK(esp_event_handler_register(IP_EVENT, IP_EVENT_STA_GOT_IP, al_evento, NULL));
+    ESP_ERROR_CHECK(esp_event_handler_register(WIFI_EVENT, WIFI_EVENT_STA_CONNECTED, al_evento, NULL));
+    ESP_ERROR_CHECK(esp_event_handler_register(IP_EVENT, IP_EVENT_STA_LOST_IP, al_evento, NULL));
+    const esp_timer_create_args_t tvg = {.callback = al_tic_vigia, .name = "vigia"};
+    ESP_ERROR_CHECK(esp_timer_create(&tvg, &s_t_vigia));
+    ESP_ERROR_CHECK(esp_timer_start_periodic(s_t_vigia, 1000 * 1000));
     const esp_timer_create_args_t tv = {.callback = al_vencer_validacion, .name = "validacion"};
     const esp_timer_create_args_t tr = {.callback = al_reiniciar, .name = "reinicio"};
     const esp_timer_create_args_t ti = {.callback = al_reintentar, .name = "reintento"};
@@ -839,7 +902,7 @@ static void ejecutar(con_estado_t origen, con_evento_t ev, con_transicion_t t)
         ESP_LOGW(TAG, "ota: rollback");                                                      /* E9 */
         esp_ota_mark_app_invalid_rollback_and_reboot();
         break;
-    case CON_ACC_REASOCIAR:            /* T27: el vigía aún no está conectado (ronda de firmware de §3.6) */ break;
+    case CON_ACC_REASOCIAR:            reasociar(); break;                                   /* T27 */
     case CON_ACC_NINGUNA:              break;
     }
     /* E0 (salvo T23, que es de la región de validación, §18) */
