@@ -2253,7 +2253,7 @@ tests:
       (wifi_down) en ≤ t0 + 30 s + 120 s + 1 s; cada unión sin IP acaba en E15 «wifi: sin ip
       (60s)» a 60 s (+ 1 s) de su «wifi: intento»; 5 min después vuelve el DHCP: wifi_up y una
       medida en ≤ 90 s; ninguna línea boot:
-    impl: null   # bloqueado: bench-dhcp-off en no (CR-TB-24); firmware en la ronda siguiente
+    impl: null   # bloqueado: bench-dhcp-off en no (CR-TB-24); firmware listo (main/main.c, 2026-12-01)
   - id: TC-CON-18
     shape: atomic
     kind: standard
@@ -2266,7 +2266,7 @@ tests:
       FSD 0.9.12: broker_ausente a 600 s de la entrada en CONECTANDO_BROKER (no a 599 s); tras
       T27 y T08, el siguiente a 600 s de la nueva entrada; salir del estado cancela el
       temporizador; T27 desasocia y lanza un intento de unión con el backoff a 1 s
-    impl: tests/host/test_vigia.c   # núcleo puro (conectividad_vigia + T27); la conexión al adaptador va en la ronda de firmware de §3.6
+    impl: tests/host/test_vigia.c   # núcleo puro (conectividad_vigia + T27); adaptador conectado en main/main.c (2026-12-01); el banco lo prueba TC-CON-19
   - id: TC-CON-19
     shape: atomic
     kind: standard
@@ -2280,7 +2280,7 @@ tests:
       con: CONECTANDO_BROKER -> CONECTANDO_WIFI (broker_ausente) dos veces, a 600 s (+ 5 s) de
       cada entrada en CONECTANDO_BROKER, cada una seguida de wifi_up; uptime_s monótono, sin
       boot:; con el broker de vuelta, una medida en ≤ 75 s
-    impl: null   # firmware en la ronda siguiente (§3.6)
+    impl: null   # firmware listo (main/main.c, 2026-12-01); falta escribir y correr la prueba de banco (banco ocupado)
   - id: TC-SEC-03
     shape: atomic
     kind: standard
