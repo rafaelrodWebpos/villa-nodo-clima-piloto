@@ -32,7 +32,7 @@ las puertas no cambian sin aprobación del propietario.
 | Sin salida a Internet | Nada directo. SNTP falla (`sntp:` reintenta) y la OTA da `error:red`/`tls` | Todo: medidas, `status` y HA (broker en la LAN) | Ninguna si ya tenía hora. Tras un reinicio sin Internet, `hora_valida = false` (solo si HA lo vigila) | Sí: SNTP reintenta (FR-TIME-06) y la hora vuelve sola | Sí: TC-TIME-05 y 06 (AP sin salida) |
 | DNS que falla (Internet arriba) | SNTP no resuelve el pool. **Si `mqtt_host` es un nombre, MQTT no conecta** | Con el broker por IP, todo menos SNTP y OTA. Con el broker por nombre, nada se publica | Con el broker por nombre: LWT offline → HA lo marca no disponible | Sí, cuando vuelve el DNS (backoff de MQTT ≤ 60 s) | **Parcial:** `dns_override` desvía un nombre; no hay «DNS que no contesta» |
 | Pérdida de paquetes o enlace intermitente | No lo mide. Desconexiones de MQTT por keepalive y `wifi_down` si cae la asociación | Lo que logra pasar. Las medidas QoS 0 perdidas no se reenvían | Si el silencio supera ~90 s: LWT offline y online otra vez (parpadeo en HA) | Sí: backoff y reconexión | **No** (hace falta inyectar pérdida o retardo) |
-| WhatsApp o la nube caídos con Internet arriba | Nada: el nodo no usa la nube | Todo en el nodo | **El aviso al teléfono no llega**, porque depende de HA y de la nube | Lo que haga HA | No aplica al nodo (es de HA) |
+| Telegram o la nube caídos con Internet arriba | Nada: el nodo no usa la nube | Todo en el nodo | **El aviso al teléfono no llega**, porque depende de HA y de la nube | Lo que haga HA | No aplica al nodo (es de HA) |
 
 ## (b) Red parcial
 
@@ -76,7 +76,7 @@ nueva del banco (fork; el número CR-TB lo da el propietario), **T** = prueba nu
 | H1 | El firmware no atiende `STA_LOST_IP` ni pone plazo a «asociado sin IP» | Nodo mudo sin causa visible hasta que vuelva el DHCP | Tratar `LOST_IP` como `wifi_down` (T08 inversa) y poner un plazo (por ejemplo 60 s sin IP → reasociar). Fila nueva en la tabla de estados | F | Alta |
 | H2 | Con el Wi-Fi arriba y el broker inalcanzable mucho tiempo, nunca se reasocia (satélite con el enlace roto) | Nodo caído hasta que alguien arregle el satélite, aunque haya otro punto del mesh | Tras N min sin broker con el Wi-Fi arriba (por ejemplo 10), reasociar el Wi-Fi una vez, sin reiniciar. Es compatible con FR-CON-01; FR-CON-04 necesita una aclaración | F | Media |
 | H3 | No hay un conjunto de alertas definido en HA | Casos parciales (sin hora, brownouts, señal débil, parpadeo) que nadie ve | Definir y probar en el HA de prueba: LWT offline > 2 min; sin medida > 3 min; `hora_valida = false` > 1 h; `reset` en {brownout, panic, task_wdt, int_wdt}; `uptime_s` que baja (reinicios); `rssi` < −80 dBm sostenido | HA | Alta |
-| H4 | El aviso al teléfono depende de la nube (WhatsApp, app) | Con Internet caído no llega ninguna alerta, justo cuando más falta hace | Una alerta local en HA (notificación persistente o tablero) y, si se quiere, una vía que no use Internet | HA | Media |
+| H4 | El aviso al teléfono depende de la nube (Telegram, app) | Con Internet caído no llega ninguna alerta, justo cuando más falta hace | Una alerta local en HA (notificación persistente o tablero) y, si se quiere, una vía que no use Internet | HA | Media |
 | H5 | `status` no cuenta reconexiones | El parpadeo y la pérdida de paquetes no se ven en los datos | Campos opcionales `reconexiones_wifi` y `reconexiones_mqtt` en §9.3 | F | Baja |
 | H6 | Broker por nombre: un DNS caído tumba el nodo | Todo el nodo depende del DNS | La guía de instalación ya recomienda IP (SEC-02); comprobarlo en la instalación (S2) | M | Media |
 | H7 | Un bucle de brownouts no tiene alerta ni prueba | Fuente floja que reinicia en bucle sin que nadie se entere | La alerta de H3 (`reset = brownout`). En el banco solo se puede con una fuente regulable; si no, queda como prueba de campo | HA / B | Baja |
@@ -114,5 +114,5 @@ nueva del banco (fork; el número CR-TB lo da el propietario), **T** = prueba nu
 
 - **Revisión del borrador de alertas** (propietario, 2026-11-21): A1 y A2 con gravedad baja y 15 min; las alertas
   del clima van a un resumen; sin Internet avisa el vigilante externo del hub (FR-VIG-01, H-93); el canal es
-  WhatsApp; y una plantilla (blueprint) por nodo. Queda pendiente de decisión el segundo canal por SMS con un
+  Telegram; y una plantilla (blueprint) por nodo. Queda pendiente de decisión el segundo canal por SMS con un
   módem 4G en la Pi.
