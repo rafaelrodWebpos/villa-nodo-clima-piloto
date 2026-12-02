@@ -510,3 +510,74 @@ def test_tc_con_15_return_order_after_outage(testbench, dut_slot, dut_mac, firmw
             f"el primer mensaje no es status online: {primero}"
         assert medida and medida["t"] - t_br <= 75, "sin medida en 75 s desde el broker (FR-CON-04)"
         c.passed(f"sin reinicios; Wi-Fi a {t08['ts'] - t_ap:.0f} s del AP; medida a {medida['t'] - t_br:.0f} s del broker")
+
+
+BROKER_AUSENTE_S = 600          # FR-CON-09
+BROKER_AUSENTE_MARGEN_S = 5
+CORTE_CON19_S = 25 * 60
+
+
+def test_tc_con_19_broker_absent_reassociates(testbench, dut_slot, dut_mac, firmware, run_dir, tmp_path):
+    """TC-CON-19 · FR-CON-09, T27 — en OPERATIVO se detiene el broker 25 min con el AP arriba:
+    «con: CONECTANDO_BROKER -> CONECTANDO_WIFI (broker_ausente)» dos veces, cada una a 600 s
+    (+ 5 s) de su entrada en CONECTANDO_BROKER y seguida de wifi_up; sin reinicio; con el
+    broker de vuelta, una medida en ≤ 75 s."""
+    tb = testbench
+    nodo = _nodo(dut_mac)
+    with case(tb, "TC-CON-19", "Broker ausente 10 min: reasociar", run_dir, spec="TC-CON villa-nodo-clima-piloto") as c, \
+            configurado(tb, dut_slot, dut_mac, firmware, c, tmp_path) as banco:
+        banco.broker_on()
+        with _suscribir(tb, nodo) as sub:
+            t0, reg = _a_operativo(tb, dut_slot, banco, c)
+            time.sleep(5)
+            c.step("Detener el broker 25 min con el AP arriba (dos broker_ausente esperados)")
+            t_stop = time.time()
+            banco.broker_off()
+            fin_corte = t_stop + CORTE_CON19_S
+            while time.time() < fin_corte:
+                # Leer la consola durante la espera: el banco da como mucho 500 líneas por
+                # petición y, sin leer en 25 min, se pierden las del principio (T15, 2026-12-01)
+                reg.leer()
+                time.sleep(min(30, max(0, fin_corte - time.time())))
+            c.step("Arrancar el broker; esperar T11 y una medida")
+            t_start = time.time()
+            banco.broker_on()
+            vuelta = reg.esperar(re.escape(T11), 150, desde_ts=t_start)
+            time.sleep(10)
+            msgs = sub.mensajes()
+        ent = _ultimo_arranque(reg)
+        _guardar(c, ent, msgs, t0)
+        textos = [e["text"] for e in ent]
+        i_t15 = next((i for i, t in enumerate(textos) if "con: OPERATIVO -> CONECTANDO_BROKER (mqtt_down)" in t), None)
+        assert i_t15 is not None, "sin T15 al parar el broker"
+        ventana = textos[i_t15:]
+        # Entradas en CONECTANDO_BROKER desde otro estado (las autotransiciones no rearman, FR-CON-09)
+        entradas = [t for t in ventana if re.search(r"con: (OPERATIVO|CONECTANDO_WIFI) -> CONECTANDO_BROKER", t)]
+        t27 = [i for i, t in enumerate(ventana) if "con: CONECTANDO_BROKER -> CONECTANDO_WIFI (broker_ausente)" in t]
+        deltas, wifi_up = [], []
+        for i in t27:
+            ent_previa = next(t for t in reversed(ventana[:i])
+                              if re.search(r"con: (OPERATIVO|CONECTANDO_WIFI) -> CONECTANDO_BROKER", t))
+            deltas.append(round((_ms(ventana[i]) - _ms(ent_previa)) / 1000, 2))
+            sig = next((t for t in ventana[i + 1:] if "con: CONECTANDO_WIFI -> CONECTANDO_BROKER (wifi_up)" in t), None)
+            wifi_up.append(round((_ms(sig) - _ms(ventana[i])) / 1000, 2) if sig else None)
+        sin_ip = [t for t in ventana if "wifi: sin ip" in t]
+        medida = next((m for m in _del_nodo(msgs, nodo, t_start) if m["topic"].rsplit("/", 1)[-1] in MEDIDAS), None)
+        c.note("", "## Resultado", "",
+               f"- entradas en CONECTANDO_BROKER: {len(entradas)}; T27 (broker_ausente): {len(t27)}",
+               *[f"- T27 {k + 1}: a {d} s de su entrada (esperado 600 s, + 5 s); wifi_up a {w} s"
+                 for k, (d, w) in enumerate(zip(deltas, wifi_up))],
+               f"- líneas «wifi: sin ip»: {len(sin_ip)}",
+               f"- broker de vuelta: T11 {'sí' if vuelta else 'no'}; primera medida a "
+               f"{(medida['t'] - t_start) if medida else float('nan'):+.1f} s (límite 75 s)")
+        assert len(t27) == 2, f"T27 aparece {len(t27)} veces (esperadas 2 en 25 min)"
+        for k, d in enumerate(deltas):
+            assert BROKER_AUSENTE_S <= d <= BROKER_AUSENTE_S + BROKER_AUSENTE_MARGEN_S, \
+                f"T27 {k + 1} a {d} s de su entrada (600 s, + 5 s)"
+        assert all(w is not None for w in wifi_up), f"un T27 sin wifi_up después: {wifi_up}"
+        assert not sin_ip, f"E15 con el AP y el DHCP arriba: {sin_ip[:2]}"
+        _sin_reinicio(ent)
+        assert vuelta, f"sin {T11} en 150 s tras arrancar el broker"
+        assert medida and medida["t"] - t_start <= 75, "ninguna medida en ≤ 75 s tras volver el broker (FR-CON-04)"
+        c.passed(f"2 T27 a {deltas} s de su entrada, wifi_up a {wifi_up} s; sin reinicio; "
+                 f"medida a {medida['t'] - t_start:.1f} s")

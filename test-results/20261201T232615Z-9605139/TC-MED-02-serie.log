@@ -1,0 +1,348 @@
+I (289) esp_image: segment 4: paddr=0011a158 vaddr=40374a14 size=1405ch ( 82012) load
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40056f6f
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x1534
+load:0x403c8700,len:0xda0
+load:0x403cb700,len:0x2fdc
+entry 0x403c8908
+I (24) boot: ESP-IDF v6.0.3 2nd stage bootloader
+I (24) boot: compile time Dec  1 2026 23:24:59
+I (25) boot: Multicore bootloader
+I (25) boot: chip revision: v0.2
+I (27) boot: efuse block revision: v1.4
+I (31) boot.esp32s3: Boot SPI Speed : 80MHz
+I (35) boot.esp32s3: SPI Mode       : DIO
+I (39) boot.esp32s3: SPI Flash Size : 8MB
+I (42) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (50) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (69) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (75) boot:  3 ota_0            OTA app          00 10 00020000 00300000
+I (82) boot:  4 ota_1            OTA app          00 11 00320000 00300000
+I (88) boot: End of partition table
+I (92) esp_image: segment 0: paddr=00020020 vaddr=3c0c0020 size=39418h (234520) map
+I (141) esp_image: segment 1: paddr=00059440 vaddr=3fc98b00 size=061bch ( 25020) load
+I (147) esp_image: segment 2: paddr=0005f604 vaddr=40374000 size=00a14h (  2580) load
+I (148) esp_image: segment 3: paddr=00060020 vaddr=42000020 size=ba130h (762160) map
+I (308) esp_image: segment 5: paddr=0012e1bc vaddr=50000000 size=00024h (    36) load
+I (318) boot: Loaded app from partition at offset 0x20000
+I (318) boot: Disabling RNG early entropy source...
+I (328) cpu_start: Multicore app
+I (336) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+I (337) cpu_start: Pro cpu start user code
+I (337) cpu_start: cpu freq: 160000000 Hz
+I (339) app_init: Application information:
+I (342) app_init: Project name:     nodo_clima
+I (347) app_init: App version:      0.0.0-9605139-bench
+I (351) app_init: Compile time:     Dec  1 2026 23:25:28
+I (356) app_init: ELF file SHA256:  9658df985...
+I (361) app_init: ESP-IDF:          v6.0.3
+I (365) efuse_init: Min chip rev:     v0.0
+I (368) efuse_init: Max chip rev:     v0.99
+I (372) efuse_init: Chip rev:         v0.2
+I (376) heap_init: Initializing. RAM available for dynamic allocation:
+I (383) heap_init: At 3FCA3D60 len 000459B0 (278 KiB): RAM
+I (388) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (393) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (398) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (404) spi_flash: detected chip: gd
+I (407) spi_flash: flash io: dio
+I (410) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (416) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (423) main_task: Started on CPU0
+I (423) main_task: Calling app_main()
+I (433) nodo: boot: clima-f3c6d4 fw=0.0.0-9605139-bench reset=usb part=ota_0 img=valida
+I (433) nodo: nodo_clima 0.0.0-9605139-bench
+I (443) nodo: NODO-BENCH-IMAGE
+I (483) nodo: cfg: sitio=sitio1 zona=zona1
+I (483) pp: pp rom version: e7ae62f
+I (483) net80211: net80211 rom version: e7ae62f
+I (493) wifi:wifi driver task: 3fcb16cc, prio:23, stack:6656, core=0
+I (503) wifi:wifi firmware version: da143fa
+I (503) wifi:wifi certification version: v7.0
+I (503) wifi:config NVS flash: enabled
+I (503) wifi:config nano formatting: disabled
+I (513) wifi:Init data frame dynamic rx buffer num: 32
+I (513) wifi:Init static rx mgmt buffer num: 5
+I (523) wifi:Init management short buffer num: 32
+I (523) wifi:Init dynamic tx buffer num: 32
+I (523) wifi:Init static tx FG buffer num: 2
+I (533) wifi:Init static rx buffer size: 1600
+I (533) wifi:Init static rx buffer num: 10
+I (543) wifi:Init dynamic rx buffer num: 32
+I (493) nodo: med: T=30.8 HR=69.4 Td=24.6
+I (543) wifi_init: rx ba win: 6
+I (553) wifi_init: accept mbox: 6
+I (553) wifi_init: tcpip mbox: 32
+I (553) wifi_init: udp mbox: 6
+I (553) wifi_init: tcp mbox: 6
+I (563) wifi_init: tcp tx win: 5760
+I (563) wifi_init: tcp rx win: 5760
+I (563) wifi_init: tcp mss: 1440
+I (573) wifi_init: WiFi IRAM OP enabled
+I (573) wifi_init: WiFi RX IRAM OP enabled
+I (583) phy_init: phy_version 712,87e8c20e,Apr 13 2026,18:51:10
+I (623) wifi:mode : sta (3c:0f:02:f3:c6:d4)
+I (623) wifi:enable tsf
+I (623) nodo: wifi: intento 1
+I (633) nodo: con: ARRANQUE -> CONECTANDO_WIFI (fin_arranque)
+I (633) nodo: Init complete
+I (633) main_task: Returned from app_main()
+I (3043) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (wifi_down)
+I (4043) nodo: wifi: intento 2
+I (4043) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (backoff)
+I (6453) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (wifi_dowI (8453) nodo: wifi: intento 3
+I (8453) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (backoff)
+I (10863) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (wifi_down)
+I (14863) nodo: wifi: intento 4
+I (14863) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (backoff)
+I (14873) wifi:state: init -> auth (0xb0)
+I (14893) wifi:state: auth -> assoc (0x0)
+I (14903) wifi:state: assoc -> run (0x10)
+I (14923) wifi:connected with <ssid-de-prueba>, aid = 1, channel 1, BW20, bssid = <mac>
+I (14923) wifi:security: WPA2-PSK, phy: bgn, rssi: -27, cipher(pairwise:0x3, group:0x3), pmf:0
+I (14933) wifi:pm start, type: 1
+I (14933) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us
+I (14943) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000
+I (14953) wifi:<ba-add>idx:0 (ifx:0, <mac>), tid:7, ssn:0, winSize:64
+I (14973) wifi:dp: 2, bi: 102400, li: 4, scale listen interval from 307200 us to 409600 us
+I (14973) wifi:AP's beacon interval = 102400 us, DTIM period = 2
+I (15963) nodo: UDP logging -> 192.168.4.1:5555
+I (15963) nodo: udplog: descartadas=0 reintentadas=0 cola_llena=0
+I (15963) esp_netif_handlers: sta ip: 192.168.4.11, mask: 255.255.255.0, gw: 192.168.4.1
+I (15963) wifi:<ba-add>idx:1 (ifx:0, <mac>), tid:0, ssn:2, winSize:64
+I (15973) nodo: con: CONECTANDO_WIFI -> CONECTANDO_BROKER (wifi_up)
+I (15983) nodo: mqtt: intento 1
+I (16043) nodo: con: CONECTANDO_BROKER -> OPERATIVO (mqtt_up)
+I (16473) nodo: sntp: inicio pool.ntp.org
+I (26473) nodo: sntp: inicio pool.ntp.org
+I (36473) nodo: sntp: inicio pool.ntp.org
+W (46473) nodo: sntp: fallo
+I (46473) nodo: sntp: inicio pool.ntp.org
+I (56483) nodo: sntp: inicio pool.ntp.org
+I (60493) nodo: med: T=30.8 HR=69.4 Td=24.5
+E (62903) mqtt_client: esp_mqtt_handle_transport_read_error: transport_read(): EOF
+E (62903) mqtt_client: esp_mqtt_handle_transport_read_error: transport_read() error: errno=128
+E (62913) mqtt_client: mqtt_process_receive: mqtt_message_receive() returned -2
+I (62923) nodo: con: OPERATIVO -> CONECTANDO_BROKER (mqtt_down)
+I (63923) nodo: mqtt: intento 1
+I (63923) mqtt_client: Client force reconnect requested
+I (63923) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (backoff)
+E (63973) esp-tls: [sock=55] delayed connect error: Connection reset by peer
+E (63973) transport_base: Failed to open a new connection: 32772
+E (63973) mqtt_client: Error transport connect
+I (63973) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (mqtt_down)
+I (65973) nodo: mqtt: intento 2
+I (65973) mqtt_client: Client force reconnect requested
+I (65973) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (backoff)
+E (65983) esp-tls: [sock=55] delayed connect error: Connection reset by peer
+E (65983) transport_base: Failed to open a new connection: 32772
+E (65993) mqtt_client: Error transport connect
+I (65993) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (mqtt_down)
+I (66483) nodo: sntp: inicio pool.ntp.org
+I (69993) nodo: mqtt: intento 3
+I (70003) mqtt_client: Client force reconnect requested
+I (70003) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (backoff)
+E (70013) esp-tls: [sock=55] delayed connect error: Connection reset by peer
+E (70013) transport_base: Failed to open a new connection: 32772
+E (70013) mqtt_client: Error transport connect
+I (70023) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (mqtt_down)
+W (76483) nodo: sntp: fallo
+I (76483) nodo: sntp: inicio pool.ntp.org
+I (78023) nodo: mqtt: intento 4
+I (78023) mqtt_client: Client force reconnect requested
+I (78023) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (backoff)
+E (78033) esp-tls: [sock=55] delayed connect error: Connection reset by peer
+E (78033) transport_base: Failed to open a new connection: 32772
+E (78033) mqtt_client: Error transport connect
+I (78043) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (mqtt_down)
+I (86483) nodo: sntp: inicio pool.ntp.org
+I (94043) nodo: mqtt: intento 5
+I (94043) mqtt_client: Client force reconnect requested
+I (94043) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (backoff)
+E (94053) esp-tls: [sock=55] delayed connect error: Connection reset by peer
+E (94053) transport_base: Failed to open a new connection: 32772
+E (94053) mqtt_client: Error transport connect
+I (94063) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (mqtt_down)
+I (96483) nodo: sntp: inicio pool.ntp.org
+W (106483) nodo: sntp: fallo
+I (106483) nodo: sntp: inicio pool.ntp.org
+I (116483) nodo: sntp: inicio pool.ntp.org
+I (120493) nodo: med: T=30.9 HR=69.3 Td=24.6
+I (126063) nodo: mqtt: intento 6
+I (126063) mqtt_client: Client force reconnect requested
+I (126063) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (backoff)
+E (126083) esp-tls: [sock=55] delayed connect error: Connection reset by peer
+E (126083) transport_base: Failed to open a new connection: 32772
+E (126083) mqtt_client: Error transport connect
+I (126093) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (mqtt_down)
+I (126483) nodo: sntp: inicio pool.ntp.org
+W (136483) nodo: sntp: fallo
+I (136483) nodo: sntp: inicio pool.ntp.org
+I (146483) nodo: sntp: inicio pool.ntp.org
+I (156483) nodo: sntp: inicio pool.ntp.org
+W (166483) nodo: sntp: fallo
+I (166483) nodo: sntp: inicio pool.ntp.org
+I (176483) nodo: sntp: inicio pool.ntp.org
+I (180493) nodo: med: T=30.8 HR=69.4 Td=24.6
+I (186093) nodo: mqtt: intento 7
+I (186093) mqtt_client: Client force reconnect requested
+I (186093) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (backoff)
+E (186103) esp-tls: [sock=55] delayed connect error: Connection reset by peer
+E (186103) transport_base: Failed to open a new connection: 32772
+E (186103) mqtt_client: Error transport connect
+I (186113) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (mqtt_down)
+I (186483) nodo: sntp: inicio pool.ntp.org
+W (196493) nodo: sntp: fallo
+I (196493) nodo: sntp: inicio pool.ntp.org
+I (206493) nodo: sntp: inicio pool.ntp.org
+I (216493) nodo: sntp: inicio pool.ntp.org
+W (226493) nodo: sntp: fallo
+I (226493) nodo: sntp: inicio pool.ntp.org
+I (236493) nodo: sntp: inicio pool.ntp.org
+I (240493) nodo: med: T=30.8 HR=69.6 Td=24.6
+I (246113) nodo: mqtt: intento 8
+I (246113) mqtt_client: Client force reconnect requested
+I (246113) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (backoff)
+E (246123) esp-tls: [sock=55] delayed connect error: Connection reset by peer
+E (246123) transport_base: Failed to open a new connection: 32772
+E (246133) mqtt_client: Error transport connect
+I (246133) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (mqtt_down)
+I (246493) nodo: sntp: inicio pool.ntp.org
+W (256493) nodo: sntp: fallo
+I (256493) nodo: sntp: inicio pool.ntp.org
+I (266493) nodo: sntp: inicio pool.ntp.org
+I (276493) nodo: sntp: inicio pool.ntp.org
+W (286493) nodo: sntp: fallo
+I (286493) nodo: sntp: inicio pool.ntp.org
+I (296493) nodo: sntp: inicio pool.ntp.org
+I (300493) nodo: med: T=30.8 HR=69.5 Td=24.6
+I (306133) nodo: mqtt: intento 9
+I (306133) mqtt_client: Client force reconnect requested
+I (306133) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (backoff)
+E (306143) esp-tls: [sock=55] delayed connect error: Connection reset by peer
+E (306143) transport_base: Failed to open a new connection: 32772
+E (306153) mqtt_client: Error transport connect
+I (306153) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (mqtt_down)
+I (306493) nodo: sntp: inicio pool.ntp.org
+W (316493) nodo: sntp: fallo
+I (316493) nodo: sntp: inicio pool.ntp.org
+I (326503) nodo: sntp: inicio pool.ntp.org
+I (336503) nodo: sntp: inicio pool.ntp.org
+W (346503) nodo: sntp: fallo
+I (346503) nodo: sntp: inicio pool.ntp.org
+I (356503) nodo: sntp: inicio pool.ntp.org
+I (360493) nodo: med: T=30.8 HR=69.5 Td=24.6
+I (366153) nodo: mqtt: intento 10
+I (366153) mqtt_client: Client force reconnect requested
+I (366153) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (backoff)
+E (366163) esp-tls: [sock=55] delayed connect error: Connection reset by peer
+E (366163) transport_base: Failed to open a new connection: 32772
+E (366173) mqtt_client: Error transport connect
+I (366173) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (mqtt_down)
+I (366503) nodo: sntp: inicio pool.ntp.org
+W (376503) nodo: sntp: fallo
+I (376503) nodo: sntp: inicio pool.ntp.org
+I (386503) nodo: sntp: inicio pool.ntp.org
+I (396503) nodo: sntp: inicio pool.ntp.org
+W (406503) nodo: sntp: fallo
+I (406503) nodo: sntp: inicio pool.ntp.org
+I (416503) nodo: sntp: inicio pool.ntp.org
+I (420493) nodo: med: T=30.7 HR=69.5 Td=24.5
+I (426173) nodo: mqtt: intento 11
+I (426173) mqtt_client: Client force reconnect requested
+I (426173) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (backoff)
+E (426183) esp-tls: [sock=55] delayed connect error: Connection reset by peer
+E (426183) transport_base: Failed to open a new connection: 32772
+E (426193) mqtt_client: Error transport connect
+I (426193) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (mqtt_down)
+I (426503) nodo: sntp: inicio pool.ntp.org
+W (436503) nodo: sntp: fallo
+I (436503) nodo: sntp: inicio pool.ntp.org
+I (446503) nodo: sntp: inicio pool.ntp.org
+I (456513) nodo: sntp: inicio pool.ntp.org
+W (466513) nodo: sntp: fallo
+I (466513) nodo: sntp: inicio pool.ntp.org
+I (476513) nodo: sntp: inicio pool.ntp.org
+I (480493) nodo: med: T=30.7 HR=69.6 Td=24.5
+I (486193) nodo: mqtt: intento 12
+I (486203) mqtt_client: Client force reconnect requested
+I (486203) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (backoff)
+E (486203) esp-tls: [sock=55] delayed connect error: Connection reset by peer
+E (486213) transport_base: Failed to open a new connection: 32772
+E (486213) mqtt_client: Error transport connect
+I (486223) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (mqtt_down)
+I (486513) nodo: sntp: inicio pool.ntp.org
+W (496513) nodo: sntp: fallo
+I (496513) nodo: sntp: inicio pool.ntp.org
+I (506513) nodo: sntp: inicio pool.ntp.org
+I (516513) nodo: sntp: inicio pool.ntp.org
+W (526513) nodo: sntp: fallo
+I (526513) nodo: sntp: inicio pool.ntp.org
+I (536513) nodo: sntp: inicio pool.ntp.org
+I (540493) nodo: med: T=30.7 HR=69.7 Td=24.6
+I (546223) nodo: mqtt: intento 13
+I (546223) mqtt_client: Client force reconnect requested
+I (546223) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (backoff)
+E (546233) esp-tls: [sock=55] delayed connect error: Connection reset by peer
+E (546233) transport_base: Failed to open a new connection: 32772
+E (546233) mqtt_client: Error transport connect
+I (546243) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (mqtt_down)
+I (546513) nodo: sntp: inicio pool.ntp.org
+W (556513) nodo: sntp: fallo
+I (556513) nodo: sntp: inicio pool.ntp.org
+I (566513) nodo: sntp: inicio pool.ntp.org
+I (576513) nodo: sntp: inicio pool.ntp.org
+W (586513) nodo: sntp: fallo
+I (586523) nodo: sntp: inicio pool.ntp.org
+I (596523) nodo: sntp: inicio pool.ntp.org
+I (600493) nodo: med: T=30.7 HR=69.7 Td=24.5
+I (606243) nodo: mqtt: intento 14
+I (606243) mqtt_client: Client force reconnect requested
+I (606243) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (backoff)
+E (606253) esp-tls: [sock=55] delayed connect error: Connection reset by peer
+E (606253) transport_base: Failed to open a new connection: 32772
+E (606253) mqtt_client: Error transport connect
+I (606263) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (mqtt_down)
+I (606523) nodo: sntp: inicio pool.ntp.org
+W (616523) nodo: sntp: fallo
+I (616523) nodo: sntp: inicio pool.ntp.org
+I (626523) nodo: sntp: inicio pool.ntp.org
+I (636523) nodo: sntp: inicio pool.ntp.org
+W (646523) nodo: sntp: fallo
+I (646523) nodo: sntp: inicio pool.ntp.org
+I (656523) nodo: sntp: inicio pool.ntp.org
+I (660493) nodo: med: T=30.7 HR=69.8 Td=24.6
+I (666263) wifi:state: run -> init (0x0)
+I (666273) wifi:pm stop, total sleep time: 622903815 us / 651336332 us
+I (666273) wifi:<ba-del>idx:1, tid:0
+I (666273) wifi:<ba-del>idx:0, tid:7
+I (666273) nodo: con: CONECTANDO_BROKER -> CONECTANDO_WIFI (broker_ausente)
+I (666283) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (wifi_down)
+I (667263) nodo: wifi: intento 1
+I (667263) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (backoff)
+I (667263) wifi:state: init -> auth (0xb0)
+I (667273) wifi:state: auth -> assoc (0x0)
+I (667273) wifi:state: assoc -> run (0x10)
+I (667293) wifi:connected with <ssid-de-prueba>, aid = 1, channel 1, BW20, bssid = <mac>
+I (667293) wifi:security: WPA2-PSK, phy: bgn, rssi: -29, cipher(pairwise:0x3, group:0x3), pmf:0
+I (667303) wifi:pm start, type: 1
+I (667303) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us
+I (667313) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000
+I (667323) wifi:<ba-add>idx:0 (ifx:0, <mac>), tid:7, ssn:0, winSize:64
+I (667373) wifi:dp: 2, bi: 102400, li: 4, scale listen interval from 307200 us to 409600 us
+I (667373) wifi:AP's beacon interval = 102400 us, DTIM period = 2
+I (668333) nodo: UDP logging -> 192.168.4.1:5555
+I (668333) nodo: udplog: descartadas=1 reintentadas=0 cola_llena=0
+I (668333) esp_netif_handlers: sta ip: 192.168.4.11, mask: 255.255.255.0, gw: 192.168.4.1
+I (668333) nodo: con: CONECTANDO_WIFI -> CONECTANDO_BROKER (wifi_up)
+I (668343) wifi:<ba-add>idx:1 (ifx:0, <mac>), tid:0, ssn:2, winSize:64
+I (668353) nodo: mqtt: intento 1
+I (668403) nodo: con: CONECTANDO_BROKER -> OPERATIVO (mqtt_up)
+I (668833) nodo: sntp: inicio pool.ntp.org
