@@ -11,7 +11,12 @@ parase, «ningún boot:» no probaría nada).
 
 El banco no escanea con su AP encendido (CR-TB-14): en el caso A se escanea durante el corte
 (AP apagado); en el caso B, como en H-63, al final se apaga el AP un momento para escanear y
-se vuelve a encender."""
+se vuelve a encender.
+
+Vigía (FR-CON-08/09, FSD 0.9.13, ajuste del 2026-12-02): en el caso A el DUT nunca se asocia,
+así que el vigía no actúa (ninguna línea «wifi: sin ip» ni broker_ausente). En el caso B, con el
+Wi-Fi arriba, el DUT reasocia cada 600 s (+ 5 s) de su entrada en CONECTANDO_BROKER (T27, con
+wifi_up después): 5 o 6 T27 en los 60 min y ningún «wifi: sin ip»."""
 import json
 import re
 import time
@@ -19,7 +24,8 @@ import time
 import pytest
 
 from benchlib import case
-from test_mqtt import MEDIDAS, _a_operativo, _nodo, _suscribir, configurado
+from test_mqtt import (BROKER_AUSENTE_MARGEN_S, BROKER_AUSENTE_S, MEDIDAS, _a_operativo, _ms, _nodo,
+                       _suscribir, configurado)
 
 CORTE_S = 3600                 # 60 min (FR-CON-01)
 TRAS_S = 120                   # la ventana es corte + 120 s
@@ -27,6 +33,24 @@ ESCANEO_CADA_S = 600           # caso A: un escaneo cada 10 min con el AP apagad
 LECTURA_CADA_S = 60            # el buffer serie del banco se lee por tramos
 MED_MIN_POR_10MIN = 5          # control positivo: med: cada 60 s → ≥ 5 en cada tramo de 10 min
 BOOT = re.compile(r"\bboot: |rst:0x")
+T27 = "con: CONECTANDO_BROKER -> CONECTANDO_WIFI (broker_ausente)"
+ENTRADA_BROKER = re.compile(r"con: (OPERATIVO|CONECTANDO_WIFI) -> CONECTANDO_BROKER")
+
+
+def _vigia(ent, t_ini, t_fin):
+    """T27 de la ventana [t_ini, t_fin] (marca del banco): (deltas a su entrada en s, wifi_up tras
+    cada uno en s o None) y las líneas «wifi: sin ip». Las entradas se buscan en toda la consola."""
+    textos = [e.get("text", "") for e in ent]
+    deltas, wifi_up = [], []
+    for i, e in enumerate(ent):
+        if T27 not in textos[i] or not t_ini <= e.get("ts", 0) <= t_fin:
+            continue
+        previa = next((t for t in reversed(textos[:i]) if ENTRADA_BROKER.search(t)), None)
+        deltas.append(round((_ms(textos[i]) - _ms(previa)) / 1000, 2) if previa else None)
+        sig = next((t for t in textos[i + 1:] if "con: CONECTANDO_WIFI -> CONECTANDO_BROKER (wifi_up)" in t), None)
+        wifi_up.append(round((_ms(sig) - _ms(textos[i])) / 1000, 2) if sig else None)
+    sin_ip = [e.get("text", "") for e in ent if t_ini <= e.get("ts", 0) <= t_fin and "wifi: sin ip" in e.get("text", "")]
+    return deltas, wifi_up, sin_ip
 
 
 def _status_vivos(msgs, base, desde=0.0):
@@ -131,7 +155,10 @@ def _corte_largo(tb, dut_slot, dut_mac, firmware, run_dir, tmp_path, tid, nombre
         boots = [e["text"] for e in ent if t_corte <= e.get("ts", 0) <= t_fin_ventana + 5 and BOOT.search(e.get("text", ""))]
         n_med, huecos = _huecos_med(ent, t_corte, t_corte + CORTE_S)
         primero = despues[0][1] if despues else None
+        deltas, wifi_up, sin_ip = _vigia(ent, t_corte, t_vuelta)
         c.note("", "## Resultado", "",
+               f"- vigía: {len(deltas)} T27 (broker_ausente) a {deltas} s de su entrada; wifi_up a {wifi_up} s; "
+               f"{len(sin_ip)} líneas «wifi: sin ip»",
                f"- antes del corte: reset={reset_antes}, uptime_s={uptime_antes}",
                f"- primer status tras la vuelta: " + (f"a {despues[0][0]['t'] - t_vuelta:+.1f} s, reset={primero.get('reset')}, "
                                                       f"uptime_s={primero.get('uptime_s')}" if primero else "ninguno en 120 s"),
@@ -146,6 +173,14 @@ def _corte_largo(tb, dut_slot, dut_mac, firmware, run_dir, tmp_path, tid, nombre
             f"uptime_s={primero.get('uptime_s')} < {CORTE_S}: el nodo se reinició"
         assert primero.get("reset") == reset_antes, f"reset cambió: {reset_antes} → {primero.get('reset')}"
         assert all(not v for _, v, _ in escaneos if v is not None), f"AP del portal en un escaneo: {escaneos}"
+        assert not sin_ip, f"«wifi: sin ip» con el DHCP del banco arriba: {sin_ip[:2]}"
+        if caso == "A":
+            assert not deltas, f"broker_ausente sin asociación (caso A): {len(deltas)}"
+        else:
+            assert 5 <= len(deltas) <= 6, f"{len(deltas)} T27 en 60 min (esperados 5 o 6, FR-CON-09)"
+            assert all(d is not None and BROKER_AUSENTE_S <= d <= BROKER_AUSENTE_S + BROKER_AUSENTE_MARGEN_S
+                       for d in deltas), f"T27 fuera de 600 s (+ 5 s) de su entrada: {deltas}"
+            assert all(w is not None for w in wifi_up), f"un T27 sin wifi_up después: {wifi_up}"
         if huecos:
             pytest.skip(f"not done: la consola no capturó med: en algún tramo ({huecos}); «ningún boot:» no se puede afirmar")
         if not escaneos or any(v is None for _, v, _ in escaneos):
@@ -155,10 +190,12 @@ def _corte_largo(tb, dut_slot, dut_mac, firmware, run_dir, tmp_path, tid, nombre
 
 
 def test_tc_con_11_ap_off_60_min(testbench, dut_slot, dut_mac, firmware, run_dir, tmp_path):
-    """TC-CON-11 · FR-CON-01 caso A — AP del banco apagado 60 min: ningún reinicio, nunca el portal."""
+    """TC-CON-11 · FR-CON-01 caso A — AP del banco apagado 60 min: ningún reinicio, nunca el portal;
+    el vigía no actúa sin asociación."""
     _corte_largo(testbench, dut_slot, dut_mac, firmware, run_dir, tmp_path, "TC-CON-11", "AP apagado 60 min", "A")
 
 
 def test_tc_con_12_broker_off_60_min(testbench, dut_slot, dut_mac, firmware, run_dir, tmp_path):
-    """TC-CON-12 · FR-CON-01 caso B — broker parado 60 min con el Wi-Fi arriba: ningún reinicio."""
+    """TC-CON-12 · FR-CON-01 caso B y FR-CON-09 — broker parado 60 min con el Wi-Fi arriba: ningún
+    reinicio; reasociación (T27) cada 600 s de su entrada en CONECTANDO_BROKER."""
     _corte_largo(testbench, dut_slot, dut_mac, firmware, run_dir, tmp_path, "TC-CON-12", "Broker parado 60 min", "B")
