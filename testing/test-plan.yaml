@@ -2280,7 +2280,21 @@ tests:
       con: CONECTANDO_BROKER -> CONECTANDO_WIFI (broker_ausente) dos veces, a 600 s (+ 5 s) de
       cada entrada en CONECTANDO_BROKER, cada una seguida de wifi_up; uptime_s monótono, sin
       boot:; con el broker de vuelta, una medida en ≤ 75 s
-    impl: null   # firmware listo (main/main.c, 2026-12-01); falta escribir y correr la prueba de banco (banco ocupado)
+    impl: tests/bench/test_mqtt.py::test_tc_con_19_broker_absent_reassociates
+    status: successful
+    commit: 9605139
+    date: 2026-12-02
+    ci_run: 46769242295   # build.yml, workflow_dispatch variant=bench version=0.0.0-9605139
+    evidence: test-results/20261202T010817Z-9605139/
+    observed: >
+      2 T27 a 603,45 y 603,38 s de su entrada en CONECTANDO_BROKER (dentro de 600 + 5 s; el
+      retraso fijo de ~3,4 s queda anotado), wifi_up a 2,1 s de cada uno, 0 «wifi: sin ip»,
+      sin reinicio; medida a 14,5 s de volver el broker
+    history: >
+      2026-12-01, 1.ª corrida (test-results/20261201T232615Z-9605139/): FAIL por un defecto de la
+      prueba, no del firmware: no leía la consola durante los 25 min y el banco devuelve como
+      mucho 500 líneas por petición, así que se perdió la línea T15. Lo visible ya cumplía
+      (2.º T27 a 603,35 s, wifi_up a 2,6 s, sin reinicio). Arreglo: reg.leer() cada 30 s
   - id: TC-SEC-03
     shape: atomic
     kind: standard

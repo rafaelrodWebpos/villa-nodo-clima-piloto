@@ -1,0 +1,59 @@
+Checking "python3" ...
+Python 3.12.3
+"python3" has been detected
+Activating ESP-IDF 6.0
+Setting IDF_PATH to '/opt/esp/idf'.
+* Checking python version ... 3.12.3
+* Checking python dependencies ... OK
+* Deactivating the current ESP-IDF environment (if any) ... OK
+* Establishing a new ESP-IDF environment ... OK
+* Identifying shell ... bash
+* Detecting outdated tools in system ... OK - no outdated tools found
+* Shell completion ... Autocompletion code generated
+
+Done! You can now compile ESP-IDF projects.
+Go to the project directory and run:
+
+  idf.py build
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.3.5, pluggy-1.7.0
+rootdir: /
+collected 16 items
+
+tests/bench/test_jrn01.py .....                                          [ 31%]
+tests/bench/test_mqtt.py F                                               [ 37%]
+tests/bench/test_con.py ...                                              [ 56%]
+tests/bench/test_mqtt.py ..F..                                           [ 87%]
+tests/bench/test_med.py .                                                [ 93%]
+tests/bench/test_bench_plus.py .                                         [100%]
+
+=================================== FAILURES ===================================
+__________________ test_tc_con_19_broker_absent_reassociates ___________________
+tests/bench/test_mqtt.py:549: in test_tc_con_19_broker_absent_reassociates
+    assert i_t15 is not None, "sin T15 al parar el broker"
+E   AssertionError: sin T15 al parar el broker
+E   assert None is not None
+______________________ test_tc_con_10_wifi_loss_operativo ______________________
+tests/bench/test_mqtt.py:424: in test_tc_con_10_wifi_loss_operativo
+    assert medida and medida["t"] - t_on <= 90, "ninguna medida válida en ≤ 90 s tras volver el AP (FR-CON-03)"
+E   AssertionError: ninguna medida válida en ≤ 90 s tras volver el AP (FR-CON-03)
+E   assert ({'payload': '{"v":30.8,"u":"°C","ts":null}', 'qos': 0, 'retain': False, 't': 1796171819.0112448, ...} and (1796171819.0112448 - 1796171722.3259716) <= 90)
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/bench/test_jrn01.py::test_jrn_01_0_flash_ci_image
+PASSED tests/bench/test_jrn01.py::test_jrn_01_1_portal_without_config
+PASSED tests/bench/test_jrn01.py::test_jrn_01_2_provision
+PASSED tests/bench/test_jrn01.py::test_jrn_01_3_wifi_and_udp_log
+PASSED tests/bench/test_jrn01.py::test_jrn_01_4_broker_and_status
+PASSED tests/bench/test_con.py::test_tc_con_03_wifi_backoff
+PASSED tests/bench/test_con.py::test_tc_con_06_never_portal
+PASSED tests/bench/test_con.py::test_tc_con_07_busy_while_validating
+PASSED tests/bench/test_mqtt.py::test_tc_con_08_broker_outage
+PASSED tests/bench/test_mqtt.py::test_tc_con_09_wifi_loss_connecting_broker
+PASSED tests/bench/test_mqtt.py::test_tc_mqtt_03_connect_order_and_retain
+PASSED tests/bench/test_mqtt.py::test_tc_con_15_return_order_after_outage
+PASSED tests/bench/test_med.py::test_tc_med_02_cycle_without_broker
+PASSED tests/bench/test_bench_plus.py::test_tc_med_06_reconnect_publishes_latest_only
+FAILED tests/bench/test_mqtt.py::test_tc_con_19_broker_absent_reassociates - ...
+FAILED tests/bench/test_mqtt.py::test_tc_con_10_wifi_loss_operativo - Asserti...
+================== 2 failed, 14 passed in 6057.27s (1:40:57) ===================
