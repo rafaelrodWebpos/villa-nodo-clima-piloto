@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.3.5, pluggy-1.7.0
+rootdir: /
+collected 20 items
+
+tests/bench/test_banco_fork.py .                                         [  5%]
+tests/bench/test_jrn01.py .....s                                         [ 35%]
+tests/bench/test_bench_plus.py .                                         [ 40%]
+tests/bench/test_por.py .....                                            [ 65%]
+tests/bench/test_seguridad.py .                                          [ 70%]
+tests/bench/test_con.py .                                                [ 75%]
+tests/bench/test_seguridad.py .                                          [ 80%]
+tests/bench/test_hw.py ..                                                [ 90%]
+tests/bench/test_villa2.py ..                                            [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/bench/test_banco_fork.py::test_fork_01_defaults_and_reset
+PASSED tests/bench/test_jrn01.py::test_jrn_01_0_flash_ci_image
+PASSED tests/bench/test_jrn01.py::test_jrn_01_1_portal_without_config
+PASSED tests/bench/test_jrn01.py::test_jrn_01_2_provision
+PASSED tests/bench/test_jrn01.py::test_jrn_01_3_wifi_and_udp_log
+PASSED tests/bench/test_jrn01.py::test_jrn_01_4_broker_and_status
+PASSED tests/bench/test_bench_plus.py::test_jrn_01_6_sntp_and_measures
+PASSED tests/bench/test_por.py::test_tc_por_02_get_form
+PASSED tests/bench/test_por.py::test_tc_por_05_invalid_submit
+PASSED tests/bench/test_por.py::test_tc_por_07_captive_redirects
+PASSED tests/bench/test_por.py::test_tc_por_09_wrong_password
+PASSED tests/bench/test_por.py::test_tc_por_11_no_portal_when_configured
+PASSED tests/bench/test_seguridad.py::test_tc_por_12_portal_closes_after_10_min
+PASSED tests/bench/test_con.py::test_tc_con_07_busy_while_validating
+PASSED tests/bench/test_seguridad.py::test_tc_con_14_open_twin_rejected
+PASSED tests/bench/test_hw.py::test_tc_hw_02_chip_reading
+PASSED tests/bench/test_hw.py::test_tc_hw_03_boots_without_psram
+PASSED tests/bench/test_villa2.py::test_tc_mqtt_05_broker_authentication
+PASSED tests/bench/test_villa2.py::test_tc_log_08_udp_log_unicast_only
+SKIPPED [1] tests/bench/ha_cliente.py:23: not done: no hay Home Assistant de prueba (scripts/ha/ha_prueba.py up)
+================== 19 passed, 1 skipped in 2563.94s (0:42:43) ==================

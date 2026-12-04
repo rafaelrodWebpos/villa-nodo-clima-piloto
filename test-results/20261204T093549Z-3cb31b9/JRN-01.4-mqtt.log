@@ -1,0 +1,5 @@
++20.25 s retain=False qos=1 sitio1/zona1/clima-f3c6d4/status {"estado":"online","fw":"0.0.0-9605139-bench","rssi":-26,"reset":"usb","uptime_s":15,"lecturas":1,"err_sensor":0,"ota":"ninguno","hora_valida":false}
++20.28 s retain=False qos=0 sitio1/zona1/clima-f3c6d4/temperatura {"v":29.7,"u":"°C","ts":null}
++20.33 s retain=False qos=0 sitio1/zona1/clima-f3c6d4/humedad {"v":67.0,"u":"%","ts":null}
++20.33 s retain=False qos=0 sitio1/zona1/clima-f3c6d4/punto_rocio {"v":22.9,"u":"°C","ts":null}
++31.44 s retain=True qos=1 sitio1/zona1/clima-f3c6d4/status {"estado":"online","fw":"0.0.0-9605139-bench","rssi":-26,"reset":"usb","uptime_s":15,"lecturas":1,"err_sensor":0,"ota":"ninguno","hora_valida":false}
