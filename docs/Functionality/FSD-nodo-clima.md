@@ -168,8 +168,8 @@ change_history:
     0.8.2). En los demás estados se ignora. Contrato host ampliado. Sin otros cambios.
   - 0.9.14 (2026-12-05): faltas G2 y G6 (origen: FSD del tablero 0.9.0 §26.6, decisión del
     propietario de abrirlas en los FSD de agua, seguridad y clima). (1) G2: `status` suma
-    `caidas_red`, `caidas_broker` y `ultima_caida` (tipo, hora de inicio, uptime de inicio y
-    duración) (FR-MQTT-10, FR-MQTT-11; §9.3, D18). Los contadores viven en RAM y vuelven a 0
+    `caidas_red`, `caidas_broker` y `ultima_caida` (tipo, inicio, inicio_uptime_s y duracion_s)
+    (FR-MQTT-10, FR-MQTT-11; §9.3, D18), con los mismos nombres y criterio que seguridad 0.7.6. Los contadores viven en RAM y vuelven a 0
     solo al reiniciar; los campos de antes no cambian. (2) G6: el servidor SNTP principal sale
     de la configuración del nodo: `sntp_host` si no está vacío y, si lo está, `mqtt_host`, que es
     la Pi del broker y de HA (C-CAJ-01 del tablero); `pool.ntp.org` queda como respaldo
@@ -1118,7 +1118,7 @@ El firmware no contiene ningún prefijo de tópico fijo (C-CFG-01).
 {"estado":"online","fw":"0.3.0","rssi":-61,"reset":"poweron",
  "uptime_s":3600,"lecturas":60,"err_sensor":0,"ota":"ninguno","hora_valida":true,
  "caidas_red":2,"caidas_broker":1,
- "ultima_caida":{"tipo":"red","inicio":1791719500,"inicio_uptime_s":3100,"dur_s":42}}
+ "ultima_caida":{"tipo":"red","inicio":1791719500,"inicio_uptime_s":3100,"duracion_s":42}}
 ```
 
 | Campo | Tipo | Valores |
@@ -1134,7 +1134,7 @@ El firmware no contiene ningún prefijo de tópico fijo (C-CFG-01).
 | `hora_valida` | booleano | `true` si la hora es válida según FR-TIME-02 |
 | `caidas_red` | entero ≥ 0 | Caídas de la red desde el arranque (FR-MQTT-10) [user] (0.9.14) |
 | `caidas_broker` | entero ≥ 0 | Caídas del broker desde el arranque (FR-MQTT-10) [user] (0.9.14) |
-| `ultima_caida` | objeto o `null` | La última caída terminada desde el arranque: `tipo` (`red` o `broker`), `inicio` (segundos Unix UTC, o `null` sin hora válida), `inicio_uptime_s` (entero) y `dur_s` (entero); `null` si no ha habido ninguna (FR-MQTT-11) [user] (0.9.14) |
+| `ultima_caida` | objeto o `null` | La última caída terminada desde el arranque: `tipo` (`red` o `broker`), `inicio` (segundos Unix UTC, o `null` sin hora válida), `inicio_uptime_s` (entero) y `duracion_s` (entero); `null` si no ha habido ninguna (FR-MQTT-11) [user] (0.9.14) |
 
 Los tres campos de 0.9.14 van al final y no cambian el nombre, el tipo ni el orden de los
 nueve anteriores: un consumidor que ignora las claves que no conoce sigue igual. Discovery
@@ -1167,21 +1167,23 @@ nueve anteriores: un consumidor que ignora las claves que no conoce sigue igual.
   (p. ej., T22), el cambio deberá ir en el primer `status` al volver a
   OPERATIVO (T11) [user].
 - **FR-MQTT-10** [Must] [user] (G2, 2026-12-05): el nodo deberá contar en `status` sus caídas
-  sin reinicio. `caidas_red` sube 1 en cada `wifi_down` que saca al nodo de un estado con IP
-  (T14, T16 o T22 por `wifi_down`, incluidos los casos de FR-CON-08). `caidas_broker` sube 1 en
-  cada `mqtt_down` que saca al nodo de OPERATIVO u OTA_DESCARGA (T15 o T22 por `mqtt_down`). No
-  cuentan los intentos fallidos (T09, T12), la reasociación de FR-CON-09 (T27) ni la prueba de
-  unión del portal (T06). Los dos contadores viven en RAM: empiezan en 0 en cada arranque, sea
-  cual sea su causa (también tras T19), y no bajan nunca mientras el nodo no se reinicie.
-- **FR-MQTT-11** [Must] [user] (G2, 2026-12-05): una **caída** empieza con el primer evento que
-  cuenta FR-MQTT-10 sin otra caída abierta y termina en la siguiente T11; los eventos que cuentan
-  mientras está abierta suben su contador, pero no abren otra. Al terminar, `ultima_caida` deberá
-  pasar a esa caída: `tipo` = `red` o `broker` según el evento que la abrió, `inicio_uptime_s` =
-  el uptime al abrirla, `dur_s` = segundos enteros del reloj monótono entre abrirla y la T11, e
-  `inicio` = hora de publicación − (uptime actual − `inicio_uptime_s`) si la hora es válida al
-  publicar (FR-TIME-02), o `null` si no lo es. Como `status` solo sale en OPERATIVO, lo que se
-  publica es siempre una caída terminada. Antes de la primera caída del arranque,
+  sin reinicio. Una **caída** empieza cuando el nodo sale de OPERATIVO o de OTA_DESCARGA por una
+  pérdida que él no provocó, y termina en la siguiente T11. Es **de red** si sale por `wifi_down`
+  (incluidos los casos de FR-CON-08): T16, o T22 por `wifi_down`. Es **del broker** si sale por
+  `mqtt_down`: T15, o T22 por `mqtt_down`. Cada caída suma 1 a `caidas_red` o a `caidas_broker`,
+  solo al de su tipo, en el momento en que empieza. No suman: lo que pasa dentro de una caída ya
+  empezada (T09, T12, T14, T27), los intentos antes de la primera OPERATIVO desde el arranque, la
+  prueba de unión del portal (T06) ni un reinicio (tampoco T19). Los contadores viven en RAM:
+  valen 0 solo tras un arranque, sea cual sea su causa; sin reinicio no bajan nunca ni vuelven a 0,
+  y al llegar a 2³² − 1 se quedan ahí. (Mismo criterio que seguridad FR-RED-S2/S3, FSD 0.7.6.)
+- **FR-MQTT-11** [Must] [user] (G2, 2026-12-05): al terminar una caída (T11), `ultima_caida`
+  deberá pasar a esa caída: `tipo` = `red` o `broker`; `inicio_uptime_s` = el `uptime_s` al
+  empezar; `duracion_s` = segundos enteros (por truncamiento) del reloj monótono entre el inicio y
+  la T11; e `inicio` = hora de publicación − (`uptime_s` actual − `inicio_uptime_s`) si la hora es
+  válida al publicar (FR-TIME-02), o `null` si no lo es. El `status` que publica esa T11 deberá
+  llevar ya los contadores y `ultima_caida` de esa caída. Antes de la primera caída del arranque,
   `ultima_caida` = `null`. Ningún `inicio` deberá ser anterior a la fecha de build (FR-TIME-03).
+  (Mismo formato que seguridad FR-RED-S4.)
 
 ### 9.5 Contratos de verificación
 
@@ -1198,9 +1200,9 @@ nueve anteriores: un consumidor que ignora las claves que no conoce sigue igual.
 | FR-MQTT-08 | Serializador de `status` con `ultima_caida` nula; con una caída con hora; con una sin hora | Los 12 campos en el orden de §9.3; `"ultima_caida":null`; el objeto con sus 4 claves; `"inicio":null` sin hora | Claves ausentes o adicionales; `inicio` = 0; `null` entre comillas | host |
 | FR-MQTT-09 | Publicar un comando OTA con `http://` | `status` con `ota` = `rechazado:host` en ≤ 2 s | Esperar al ciclo siguiente | bench |
 | FR-MQTT-09 | Descarga en curso; apagar el AP del banco hasta que el log muestre `ota: estado error:red`; encenderlo | El primer `status` tras `con: CONECTANDO_BROKER -> OPERATIVO (mqtt_up)` lleva `ota` = `error:red` | Un `status` posterior a la reconexión con `ota` = `en_curso`; perder el cambio | bench⁺ |
-| FR-MQTT-10 | Núcleo de caídas (lógica pura): arranque hasta OPERATIVO (T01, T08, T11); T16; T09 ×3; T08; T14; T08; T11; T15; T12 ×2; T11; T17; T22 por `mqtt_down`; T27; T08; T11; reinicio | `caidas_red` 0 → 1 (T16) → 2 (T14); `caidas_broker` 0 → 1 (T15) → 2 (T22); T09, T12 y T27 no cuentan; tras el reinicio los dos valen 0 | Contar un intento fallido o T27; un contador que baja sin reinicio | host |
-| FR-MQTT-11 | Mismo núcleo con reloj simulado: T16 en uptime 100 s, T08 en 120 s, T14 en 130 s, T08 y T11 en 190 s; luego T15 en 300 s y T11 en 310 s; hora válida desde 200 s | Tras la primera T11: `tipo` `red`, `inicio_uptime_s` 100, `dur_s` 90 y una sola caída; tras la segunda: `broker`, 300, 10, e `inicio` = hora de publicación − (uptime − 300); sin hora válida, `inicio` = `null`; antes de la primera caída, `ultima_caida` = `null` | Dos caídas por T16 + T14; `dur_s` contado desde T14; un `inicio` sin hora válida | host |
-| FR-MQTT-11 | Contrato de FR-MQTT-10 (bench⁺) con el suscriptor sincronizado por NTP | Primer `status` tras cada vuelta: `ultima_caida.tipo` `red` y luego `broker`; `dur_s` entre 110 y 210 (red) y entre 110 y 195 (broker); \|`inicio` − instante del corte en el suscriptor\| ≤ 15 s | `ultima_caida` = `null` tras un corte; `tipo` cambiado; `inicio` anterior a la fecha de build | bench⁺ |
+| FR-MQTT-10 | Núcleo de caídas (lógica pura): arranque; T09 ×2; T08; T14; T08; T11 (primera OPERATIVO); T16; T09 ×3; T08; T14; T08; T11; T15; T12 ×2; T11; T17; T22 por `mqtt_down`; T27; T08; T11; reinicio. Aparte, `caidas_red` cargado en 2³² − 1 y una caída de red más | `caidas_red` 0 → 1 (T16); `caidas_broker` 0 → 1 (T15) → 2 (T22); lo de antes de la primera OPERATIVO, T09, T12, el T14 dentro de la caída y T27 no suman; tras el reinicio los dos valen 0; el cargado se queda en 2³² − 1 | Contar un intento fallido, el T14 de dentro o T27; un contador que baja o vuelve a 0 sin reinicio | host |
+| FR-MQTT-11 | Mismo núcleo con reloj simulado: T16 en uptime 100 s, T08 en 120 s, T14 en 130 s, T08 y T11 en 190 s; luego T15 en 300 s y T11 en 310 s; hora válida desde 200 s | Tras la primera T11: `tipo` `red`, `inicio_uptime_s` 100, `duracion_s` 90, `caidas_red` 1 y una sola caída; tras la segunda: `broker`, 300, 10, e `inicio` = hora de publicación − (uptime − 300); sin hora válida, `inicio` = `null`; antes de la primera caída, `ultima_caida` = `null` | Dos caídas por T16 + T14; `duracion_s` contado desde T14; un `inicio` sin hora válida | host |
+| FR-MQTT-11 | Contrato de FR-MQTT-10 (bench⁺) con el suscriptor sincronizado por NTP | Primer `status` tras cada vuelta: `ultima_caida.tipo` `red` y luego `broker`; `duracion_s` entre 110 y 210 (red) y entre 110 y 195 (broker); \|`inicio` − instante del corte en el suscriptor\| ≤ 15 s | `ultima_caida` = `null` tras un corte; `tipo` cambiado; `inicio` anterior a la fecha de build | bench⁺ |
 
 ```yaml
 id: FR-MQTT-10
@@ -1220,7 +1222,7 @@ verification:
   tolerance: un ciclo de medición
   prohibited_outcomes:
     - Un contador que baja sin una línea `boot:` (reinicio).
-    - Sumar más de 1 por un solo corte (contar los reintentos T09 o T12).
+    - Sumar más de 1 por un solo corte (contar T09, T12 o T14 dentro de la caída), o sumar en el otro contador.
     - Una línea `boot:` durante los cortes (viola FR-CON-01).
   tier: bench⁺
   evidence: [todos los `status` de la ventana, instantes de corte y vuelta, log serie]
@@ -1752,11 +1754,11 @@ HA (las alertas son de HA, 0.9.0). «Caja negra» es el historial de HA del tabl
 | 2 | Corte breve o parpadeo, y vuelta en bucle | Igual que el 1; en bucle, varios `poweron` seguidos con `uptime_s` corto | Cada arranque pone los contadores en 0 (no se pueden sumar a través de reinicios: los suma HA) | HA: varios reinicios seguidos; parpadeos de 1–5 s sin alerta inmediata (tablero) | Solo | Cada reinicio con su `reset`; los contadores en 0 no borran lo ya guardado | FR-MQTT-10 · TC-DIAG-02 |
 | 3 | Corte parcial: el nodo vive, pero cae la red, el AP, el broker o la Pi | `wifi_down` (incluida la pérdida de IP, FR-CON-08) o `mqtt_down`; sin hora: los intentos SNTP fallan | Sigue midiendo; reintenta con backoff; sube `caidas_red` o `caidas_broker`; si cae la Pi, la hora pasa al respaldo (FR-TIME-08) | HA ve `offline` si cayó el broker o la red; al volver, `ultima_caida` con tipo, inicio y duración | Solo (T08, T11; FR-CON-09 si el broker falta 10 min) | La caída con su tipo, inicio y duración, aunque no hubo reinicio (eso es G2) | FR-CON-08, FR-CON-09, FR-MQTT-10, FR-MQTT-11 · TC-MQTT-07, TC-DIAG-02 |
 | 4 | Batería o fuente baja; batería agotada en un corte largo | `reset` = `brownout` al volver; si se agota, como el 1 | Igual que el 1 | HA: reinicio con `brownout` | Solo al volver la alimentación | El reinicio con `brownout` | FR-MQTT-08 · TC-DIAG-01 |
-| 5 | Pérdida de Wi-Fi o de IP; reconexión | `wifi_down` (desasociación, `IP_LOST` en estados con IP o 60 s sin IP) | T14/T16/T22; `caidas_red` + 1 solo en la salida del estado con IP, no en cada reintento; la caída queda abierta hasta T11 | Al volver, el primer `status` lleva `caidas_red` y `ultima_caida` (`red`) | Solo, ≤ 90 s tras volver el AP (FR-CON-03) | Inicio y duración de la caída de red | FR-MQTT-10, FR-MQTT-11 · TC-DIAG-02, TC-MQTT-07 |
+| 5 | Pérdida de Wi-Fi o de IP; reconexión | `wifi_down` (desasociación, `IP_LOST` en estados con IP o 60 s sin IP) | T16/T22 (o T14 si ya estaba en una caída); `caidas_red` + 1 solo al salir de OPERATIVO u OTA_DESCARGA, no en cada reintento ni en el T14 de dentro; la caída queda abierta hasta T11 | Al volver, el primer `status` lleva `caidas_red` y `ultima_caida` (`red`) | Solo, ≤ 90 s tras volver el AP (FR-CON-03) | Inicio y duración de la caída de red | FR-MQTT-10, FR-MQTT-11 · TC-DIAG-02, TC-MQTT-07 |
 | 6 | Broker caído o lento; mensajes acumulados | `mqtt_down` en OPERATIVO u OTA_DESCARGA | T15/T22; `caidas_broker` + 1; no se acumulan medidas (fuera de alcance, §4.3); los contadores no se pierden porque viven en RAM, no en el broker | Al volver, `status` con `caidas_broker` y `ultima_caida` (`broker`) | Solo, ≤ 75 s (FR-CON-04) | Inicio y duración de la caída del broker | FR-MQTT-10, FR-MQTT-11 · TC-DIAG-02, TC-MQTT-07 |
 | 7 | Pi o HA caído | Como el 6 si cae el broker; para la hora, el principal no contesta | Sigue midiendo; la hora pasa al respaldo si hay internet; con hora ya válida, la conserva (FR-TIME-04) | HA no puede avisar mientras está caído; al volver ve las caídas del nodo con su hora | Solo, al volver la Pi | La caída del broker vista desde el nodo, con su hora | FR-TIME-04, FR-TIME-08, FR-MQTT-11 · TC-TIME-09, TC-TIME-10 |
 | 8 | Internet caído; Telegram no disponible | El respaldo SNTP no contesta | Nada distinto: con G6 la hora sale de la Pi, que no necesita internet (C-CAJ-01) | Nada desde el nodo; Telegram es de HA | No hace falta | Nada nuevo desde el nodo | FR-TIME-07 · TC-TIME-11, TC-TIME-12 |
-| 9 | Sin hora (SNTP no responde), reloj que salta o zona horaria mal puesta | `hora_valida` = false; FR-TIME-02 rechaza un reloj anterior a la fecha de build | Mide y publica igual con `ts` = null (FR-TIME-03/05); alterna principal y respaldo cada 30 s (FR-TIME-08); `ultima_caida.inicio` = null, pero `inicio_uptime_s` y `dur_s` siguen; la zona horaria no aplica (todo en UTC) | `status` con `hora_valida` = false; HA lo ve | Solo, cuando contesta cualquiera de los dos | `inicio_uptime_s`, para que HA ubique la caída con el `uptime_s` y la hora de llegada | FR-TIME-03, FR-TIME-08, FR-MQTT-11 · TC-TIME-09, TC-MQTT-06 |
+| 9 | Sin hora (SNTP no responde), reloj que salta o zona horaria mal puesta | `hora_valida` = false; FR-TIME-02 rechaza un reloj anterior a la fecha de build | Mide y publica igual con `ts` = null (FR-TIME-03/05); alterna principal y respaldo cada 30 s (FR-TIME-08); `ultima_caida.inicio` = null, pero `inicio_uptime_s` y `duracion_s` siguen; la zona horaria no aplica (todo en UTC) | `status` con `hora_valida` = false; HA lo ve | Solo, cuando contesta cualquiera de los dos | `inicio_uptime_s`, para que HA ubique la caída con el `uptime_s` y la hora de llegada | FR-TIME-03, FR-TIME-08, FR-MQTT-11 · TC-TIME-09, TC-MQTT-06 |
 | 10 | NVS vacía, corrupta o llena; configuración inválida o faltante | Configuración no válida al leer la NVS (T02) | PORTAL (y ESPERA a los 10 min); los contadores no usan la NVS, así que no la llenan ni dependen de ella; un `sntp_host` inválido no se puede guardar (FR-POR-04) y, vacío, vale `mqtt_host` | HA: el nodo no aparece | Reaprovisionar por el portal (o borrar la NVS por USB) | El `offline` del nodo | FR-POR-04, FR-TIME-07 · TC-POR-15 |
 | 11 | Reinicio por watchdog, en bucle, o arranque tras un corte a mitad de escritura | `reset` = `task_wdt` u otro; la escritura de la NVS es atómica (T05) | Los contadores vuelven a 0 por diseño (FR-MQTT-10): el reinicio ya lo informa `reset`. Una caída abierta se pierde y no se publica | HA: reinicio con su `reset`; la caída abierta la reconstruye HA con el `offline` y el `online` | Solo | El reinicio; la duración del hueco la da HA (`offline` → `online`) | NFR-WDT-01, FR-MQTT-10 · TC-DIAG-02 |
 | 12 | Sensor desconectado, fuera de rango, atascado o con ruido | No aplica a G2 ni a G6: lo cubren FR-SEN-02 y `err_sensor` (sin cambios) | — | — | — | — | FR-SEN-02 |
