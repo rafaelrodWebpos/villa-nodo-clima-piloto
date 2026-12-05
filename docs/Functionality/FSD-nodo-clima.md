@@ -2,15 +2,16 @@
 
 ```yaml
 document_status: vigente — Load defined
-fsd_version: 0.9.13
+fsd_version: 0.9.14
 repository: villa-nodo-clima-piloto (público)
 baseline_commit: (commit que introduce este documento)
 applicable_firmware_version: ninguna todavía
 author: Rafael Rodriguez
 reviewers: []
-approval_status: decisiones D1–D22 y FR-OTA-11 aceptadas por el propietario (2026-10-11); D23 aceptada por el propietario (2026-11-02)
+approval_status: decisiones D1–D22 y FR-OTA-11 aceptadas por el propietario (2026-10-11); D23 aceptada por el propietario (2026-11-02); faltas G2 y G6 abiertas por el propietario
+  (2026-12-05, FSD del tablero 0.9.0 §26.6)
 created: 2026-10-11
-last_updated: 2026-11-28
+last_updated: 2026-12-05
 change_history:
   - 0.1.0 (2026-10-11): versión inicial; incluye sincronización SNTP (FR-TIME-*) y lista OTA
     verificada contra la cadena de redirección real de GitHub Releases.
@@ -165,6 +166,17 @@ change_history:
     6.0.3 emite `IP_EVENT_STA_LOST_IP` unos 120 s después de cada desconexión aunque el nodo nunca
     haya tenido IP; en nodo-agua eso soltaba la asociación cada 120 s (su TC-CON-06, FSD de agua
     0.8.2). En los demás estados se ignora. Contrato host ampliado. Sin otros cambios.
+  - 0.9.14 (2026-12-05): faltas G2 y G6 (origen: FSD del tablero 0.9.0 §26.6, decisión del
+    propietario de abrirlas en los FSD de agua, seguridad y clima). (1) G2: `status` suma
+    `caidas_red`, `caidas_broker` y `ultima_caida` (tipo, hora de inicio, uptime de inicio y
+    duración) (FR-MQTT-10, FR-MQTT-11; §9.3, D18). Los contadores viven en RAM y vuelven a 0
+    solo al reiniciar; los campos de antes no cambian. (2) G6: el servidor SNTP principal sale
+    de la configuración del nodo: `sntp_host` si no está vacío y, si lo está, `mqtt_host`, que es
+    la Pi del broker y de HA (C-CAJ-01 del tablero); `pool.ntp.org` queda como respaldo
+    (FR-TIME-01, FR-TIME-07, FR-TIME-08; D6). Nuevo campo opcional `sntp_host` en el portal
+    (§17, FR-POR-03 pasa a 9 campos; C-CFG-01 a 8 campos de cadena). Nada fijo de una casa en
+    el firmware. (3) §3.7, ronda de la caja negra. (4) §23, modos de falla de esta ronda (regla
+    del propietario). El firmware va en la ronda siguiente. Sin otros cambios.
 superseded_requirements: []
 open_decisions: []
 related_test_baseline: ninguna todavía (testing/test-plan.yaml, propiedad de /build)
@@ -475,6 +487,24 @@ reservados ni tópicos de comando definidos para él.
   bloqueada por el banco y se declara como salvedad; las filas host y la de FR-CON-09 no
   dependen de ella.
 
+### 3.7 Ronda de la caja negra: caídas sin reinicio y hora local (G2, G6)
+
+- **Origen.** FSD del tablero 0.9.0 §26.6 (faltas G2 y G6), abiertas en este FSD por decisión del
+  propietario (2026-12-05) [user]. HA guarda la causa de cada falla (A-32, «caja negra»).
+- **Alcance.** FR-MQTT-10, FR-MQTT-11 y los 3 campos nuevos de §9.3; FR-TIME-01 enmendado,
+  FR-TIME-07 y FR-TIME-08; el campo `sntp_host` (§17) con FR-POR-03, FR-POR-04 y C-CFG-01.
+- **Nivel por riesgo.** IMPORTANTE (caja negra A-32): CI y prueba corta de banco. No pide 24 h
+  (no cambia ESP-IDF, Wi-Fi, MQTT ni el watchdog; del reloj solo cambia el servidor al que se
+  pide la hora). Si el propietario lo cuenta como cambio del reloj, se añade la 24 h.
+- **Criterios de salida.** Pasan las filas host y bench⁺ de FR-MQTT-10 y FR-MQTT-11, las host,
+  other y bench⁺ de FR-TIME-07 y FR-TIME-08, y las de FR-POR-03 (9 campos), FR-POR-04 y C-CFG-01 (8 campos de cadena);
+  más la regresión corta de banco de hora y conectividad (TC-TIME-03…06, TC-CON-19) sobre el
+  mismo firmware.
+- **Dependencias.** La fila bench de FR-TIME-07 necesita un servidor NTP en la red del AP del
+  banco (`bench-ntp-lan`, petición al banco CR-TB-?? pendiente de número). Hasta que exista,
+  esa fila queda bloqueada y se declara como salvedad; la cubre la fila field (casa sin
+  internet, FR-CAJ-T3 del tablero).
+
 ---
 
 ## 4. Riesgos, supuestos y dependencias
@@ -489,7 +519,7 @@ reservados ni tópicos de comando definidos para él.
 | Una cuenta de GitHub comprometida publica un firmware malicioso | Baja | Alto | Riesgo aceptado: no hay firma de imagen (§19) |
 | Un atacante en la LAN lee las credenciales MQTT o falsea medidas | Media | Bajo | Riesgo aceptado: MQTT sin TLS en la LAN [user] |
 | Una configuración de broker errónea deja el nodo reintentando para siempre | Media | Medio | El diagnóstico del broker lo muestra ausente; se reaprovisiona borrando la NVS por USB (manual) |
-| Sin acceso a Internet no hay SNTP | Baja | Bajo | Se publica con `ts: null` y `hora_valida: false` (FR-TIME-03, §9.3); la medición y la publicación no se detienen (FR-TIME-05) |
+| Sin acceso a Internet no hay SNTP | Baja | Bajo | Desde 0.9.14 la hora la da la Pi del broker (FR-TIME-07) y `pool.ntp.org` es solo el respaldo. Si no contesta ninguno, se publica con `ts: null` y `hora_valida: false` (FR-TIME-03, §9.3); la medición y la publicación no se detienen (FR-TIME-05) |
 | Tras una OTA con el Wi-Fi caído, una imagen buena se revierte por no validarse a tiempo | Baja | Bajo | Se reintenta la OTA cuando vuelva el Wi-Fi |
 
 ### 4.2 Supuestos
@@ -500,8 +530,9 @@ reservados ni tópicos de comando definidos para él.
   por defecto de HA).
 - El router Wi-Fi es de 2,4 GHz, WPA2-PSK o abierto [user] (el ESP32-S3 no
   soporta 5 GHz).
-- La LAN tiene salida a Internet para SNTP y para descargar desde GitHub
-  [user].
+- La LAN tiene salida a Internet para descargar desde GitHub [user]. Para la hora
+  no hace falta: la da la Pi del broker (FR-TIME-07, C-CAJ-01 del tablero) y
+  `pool.ntp.org` solo es el respaldo (0.9.14).
 
 ### 4.3 Explícitamente fuera de alcance
 
@@ -528,7 +559,7 @@ decisiones abiertas.
 | D3 | Tolerancia del periodo: 60 s ± 1 s | FR-MED-01 |
 | D4 | Redondeo a 1 decimal en las tres medidas | FR-MED-05 |
 | D5 | Nombres de medida `temperatura`, `humedad`, `punto_rocio`; unidades `°C`, `%`, `°C` | FR-MQTT-01, FR-MQTT-02 |
-| D6 | `ts` en segundos Unix UTC del instante de medida; servidor `pool.ntp.org`; primera sincronización ≤ 30 s; resincronización cada 1 h. La regla de `null` y la prohibición de 1970 son [user] | FR-MQTT-03, FR-TIME-01, FR-TIME-04 |
+| D6 | `ts` en segundos Unix UTC del instante de medida; servidor principal `sntp_host` o, vacío, `mqtt_host`, y respaldo `pool.ntp.org` (G6, propietario 2026-12-05); primera sincronización ≤ 30 s con el principal y ≤ 75 s si solo contesta el respaldo; resincronización cada 1 h. La regla de `null` y la prohibición de 1970 son [user] | FR-MQTT-03, FR-TIME-01, FR-TIME-04, FR-TIME-07, FR-TIME-08 |
 | D7 | Medidas retained con QoS 0; `status` retained con QoS 1; keepalive 60 s | FR-MQTT-04, FR-MQTT-05 |
 | D8 | Backoff 1 s ×2 hasta un techo de 60 s | FR-CON-02 |
 | D9 | Plazos: arranque → 1.ª publicación ≤ 30 s; vuelta del Wi-Fi → ≤ 90 s; vuelta del broker → ≤ 75 s | FR-CON-03, -04, -05 |
@@ -541,7 +572,7 @@ decisiones abiertas.
 | D15 | Validación de imagen nueva ≤ 300 s; versión nueva visible ≤ 120 s | FR-OTA-06, FR-OTA-07 |
 | D16 | Timeout del watchdog de tareas: 30 s | NFR-WDT-01 |
 | D17 | Exactitud frente a referencia: ± 0,5 °C y ± 3 %HR | NFR-SEN-01 |
-| D18 | Campos y periodo del diagnóstico en `status` (§9.3) | FR-MQTT-08 |
+| D18 | Campos y periodo del diagnóstico en `status` (§9.3); desde 0.9.14, también `caidas_red`, `caidas_broker` y `ultima_caida` (G2, propietario 2026-12-05) | FR-MQTT-08, FR-MQTT-10, FR-MQTT-11 |
 | D20 | `ota_repo` = `rafaelrodWebpos/villa-nodo-clima-piloto`. Es público y no identifica el lugar de instalación | FR-OTA-11 |
 | D21 | Límites de T01 (configuración → STA en ≤ 2 s) y de T02 (sin configuración → AP en ≤ 10 s) | T01, T02 |
 | D22 | El firmware no requiere PSRAM (permite usar la variante N8) | C-HW-03 |
@@ -1085,7 +1116,9 @@ El firmware no contiene ningún prefijo de tópico fijo (C-CFG-01).
 
 ```json
 {"estado":"online","fw":"0.3.0","rssi":-61,"reset":"poweron",
- "uptime_s":3600,"lecturas":60,"err_sensor":0,"ota":"ninguno","hora_valida":true}
+ "uptime_s":3600,"lecturas":60,"err_sensor":0,"ota":"ninguno","hora_valida":true,
+ "caidas_red":2,"caidas_broker":1,
+ "ultima_caida":{"tipo":"red","inicio":1791719500,"inicio_uptime_s":3100,"dur_s":42}}
 ```
 
 | Campo | Tipo | Valores |
@@ -1099,6 +1132,13 @@ El firmware no contiene ningún prefijo de tópico fijo (C-CFG-01).
 | `err_sensor` | entero | Lecturas inválidas desde el arranque |
 | `ota` | string | `ninguno`, `en_curso`, `ok`, `rechazado:<payload\|host\|ruta\|misma_version\|version_anterior\|ocupado>` o `error:<redirecciones\|tls\|imagen\|http\|red>`: último evento OTA (decisión o resultado) desde el arranque [user] |
 | `hora_valida` | booleano | `true` si la hora es válida según FR-TIME-02 |
+| `caidas_red` | entero ≥ 0 | Caídas de la red desde el arranque (FR-MQTT-10) [user] (0.9.14) |
+| `caidas_broker` | entero ≥ 0 | Caídas del broker desde el arranque (FR-MQTT-10) [user] (0.9.14) |
+| `ultima_caida` | objeto o `null` | La última caída terminada desde el arranque: `tipo` (`red` o `broker`), `inicio` (segundos Unix UTC, o `null` sin hora válida), `inicio_uptime_s` (entero) y `dur_s` (entero); `null` si no ha habido ninguna (FR-MQTT-11) [user] (0.9.14) |
+
+Los tres campos de 0.9.14 van al final y no cambian el nombre, el tipo ni el orden de los
+nueve anteriores: un consumidor que ignora las claves que no conoce sigue igual. Discovery
+(§10) no cambia; HA lee estos campos del `status` (A-32 del tablero).
 
 ### 9.4 Requisitos
 
@@ -1126,6 +1166,22 @@ El firmware no contiene ningún prefijo de tópico fijo (C-CFG-01).
   tras cualquier cambio del campo `ota` si hay conexión MQTT; si no la hay
   (p. ej., T22), el cambio deberá ir en el primer `status` al volver a
   OPERATIVO (T11) [user].
+- **FR-MQTT-10** [Must] [user] (G2, 2026-12-05): el nodo deberá contar en `status` sus caídas
+  sin reinicio. `caidas_red` sube 1 en cada `wifi_down` que saca al nodo de un estado con IP
+  (T14, T16 o T22 por `wifi_down`, incluidos los casos de FR-CON-08). `caidas_broker` sube 1 en
+  cada `mqtt_down` que saca al nodo de OPERATIVO u OTA_DESCARGA (T15 o T22 por `mqtt_down`). No
+  cuentan los intentos fallidos (T09, T12), la reasociación de FR-CON-09 (T27) ni la prueba de
+  unión del portal (T06). Los dos contadores viven en RAM: empiezan en 0 en cada arranque, sea
+  cual sea su causa (también tras T19), y no bajan nunca mientras el nodo no se reinicie.
+- **FR-MQTT-11** [Must] [user] (G2, 2026-12-05): una **caída** empieza con el primer evento que
+  cuenta FR-MQTT-10 sin otra caída abierta y termina en la siguiente T11; los eventos que cuentan
+  mientras está abierta suben su contador, pero no abren otra. Al terminar, `ultima_caida` deberá
+  pasar a esa caída: `tipo` = `red` o `broker` según el evento que la abrió, `inicio_uptime_s` =
+  el uptime al abrirla, `dur_s` = segundos enteros del reloj monótono entre abrirla y la T11, e
+  `inicio` = hora de publicación − (uptime actual − `inicio_uptime_s`) si la hora es válida al
+  publicar (FR-TIME-02), o `null` si no lo es. Como `status` solo sale en OPERATIVO, lo que se
+  publica es siempre una caída terminada. Antes de la primera caída del arranque,
+  `ultima_caida` = `null`. Ningún `inicio` deberá ser anterior a la fecha de build (FR-TIME-03).
 
 ### 9.5 Contratos de verificación
 
@@ -1138,9 +1194,38 @@ El firmware no contiene ningún prefijo de tópico fijo (C-CFG-01).
 | FR-MQTT-05 | OPERATIVO; cortar la alimentación del DUT | `{"estado":"offline"}` retained en ≤ 100 s | Que el último `status` retained siga diciendo online pasado ese tiempo | bench |
 | FR-MQTT-06 | Capturar los primeros mensajes tras una reconexión | El primero es `status` online | Medidas antes que `status` | bench |
 | FR-MQTT-07 | Broker con autenticación; DUT con credenciales erróneas, y después correctas | Con las erróneas: CONECTANDO_BROKER con backoff; con las correctas: OPERATIVO | Reinicio; bucle de conexión sin backoff | bench |
-| FR-MQTT-08 | 3 ciclos tras conectar | Un `status` al conectar y uno por ciclo, todos con los 9 campos y sus tipos | Campos ausentes o con otro tipo | bench |
+| FR-MQTT-08 | 3 ciclos tras conectar | Un `status` al conectar y uno por ciclo, todos con los 12 campos y sus tipos (§9.3; 9 antes de 0.9.14) | Campos ausentes o con otro tipo; un campo de antes con otro nombre, tipo u orden | bench |
+| FR-MQTT-08 | Serializador de `status` con `ultima_caida` nula; con una caída con hora; con una sin hora | Los 12 campos en el orden de §9.3; `"ultima_caida":null`; el objeto con sus 4 claves; `"inicio":null` sin hora | Claves ausentes o adicionales; `inicio` = 0; `null` entre comillas | host |
 | FR-MQTT-09 | Publicar un comando OTA con `http://` | `status` con `ota` = `rechazado:host` en ≤ 2 s | Esperar al ciclo siguiente | bench |
 | FR-MQTT-09 | Descarga en curso; apagar el AP del banco hasta que el log muestre `ota: estado error:red`; encenderlo | El primer `status` tras `con: CONECTANDO_BROKER -> OPERATIVO (mqtt_up)` lleva `ota` = `error:red` | Un `status` posterior a la reconexión con `ota` = `en_curso`; perder el cambio | bench⁺ |
+| FR-MQTT-10 | Núcleo de caídas (lógica pura): arranque hasta OPERATIVO (T01, T08, T11); T16; T09 ×3; T08; T14; T08; T11; T15; T12 ×2; T11; T17; T22 por `mqtt_down`; T27; T08; T11; reinicio | `caidas_red` 0 → 1 (T16) → 2 (T14); `caidas_broker` 0 → 1 (T15) → 2 (T22); T09, T12 y T27 no cuentan; tras el reinicio los dos valen 0 | Contar un intento fallido o T27; un contador que baja sin reinicio | host |
+| FR-MQTT-11 | Mismo núcleo con reloj simulado: T16 en uptime 100 s, T08 en 120 s, T14 en 130 s, T08 y T11 en 190 s; luego T15 en 300 s y T11 en 310 s; hora válida desde 200 s | Tras la primera T11: `tipo` `red`, `inicio_uptime_s` 100, `dur_s` 90 y una sola caída; tras la segunda: `broker`, 300, 10, e `inicio` = hora de publicación − (uptime − 300); sin hora válida, `inicio` = `null`; antes de la primera caída, `ultima_caida` = `null` | Dos caídas por T16 + T14; `dur_s` contado desde T14; un `inicio` sin hora válida | host |
+| FR-MQTT-11 | Contrato de FR-MQTT-10 (bench⁺) con el suscriptor sincronizado por NTP | Primer `status` tras cada vuelta: `ultima_caida.tipo` `red` y luego `broker`; `dur_s` entre 110 y 210 (red) y entre 110 y 195 (broker); \|`inicio` − instante del corte en el suscriptor\| ≤ 15 s | `ultima_caida` = `null` tras un corte; `tipo` cambiado; `inicio` anterior a la fecha de build | bench⁺ |
+
+```yaml
+id: FR-MQTT-10
+verification:
+  preconditions:
+    - DUT en OPERATIVO con hora válida (AP del banco con salida a Internet), suscriptor a `status` conectado; se anotan `caidas_red`, `caidas_broker` y `uptime_s` del último `status`.
+  stimulus:
+    - Apagar el AP del banco 120 s y encenderlo; esperar el primer `status` en vivo.
+    - Parar el broker del banco 120 s y arrancarlo; esperar el primer `status` en vivo.
+    - Reset posterior (§22.0); esperar el primer `status` en vivo.
+  expected_observations:
+    - Tras el corte del AP, `caidas_red` = anotado + 1 y `caidas_broker` sin cambio.
+    - Tras el corte del broker, `caidas_broker` = anotado + 1 y `caidas_red` sin cambio respecto al paso anterior.
+    - En cada `status` entre cortes, los dos contadores son iguales al anterior o mayores, y `uptime_s` es monótono.
+    - Tras el reset, `caidas_red` = 0, `caidas_broker` = 0 y `ultima_caida` = null.
+  timing: primer `status` ≤ 90 s tras encender el AP (FR-CON-03) y ≤ 75 s tras arrancar el broker (FR-CON-04)
+  tolerance: un ciclo de medición
+  prohibited_outcomes:
+    - Un contador que baja sin una línea `boot:` (reinicio).
+    - Sumar más de 1 por un solo corte (contar los reintentos T09 o T12).
+    - Una línea `boot:` durante los cortes (viola FR-CON-01).
+  tier: bench⁺
+  evidence: [todos los `status` de la ventana, instantes de corte y vuelta, log serie]
+  cleanup: [AP y broker del banco arriba]
+```
 
 ## 10. Discovery de Home Assistant
 
@@ -1204,7 +1289,8 @@ consulta A.
   `http://192.168.4.1/`, y el DNS deberá resolver cualquier nombre a
   `192.168.4.1`.
 - **FR-POR-03** [Must] [user]: `GET /` deberá servir un formulario con los
-  ocho campos de §17 que se configuran por el portal.
+  nueve campos de §17 que se configuran por el portal (ocho antes de 0.9.14; el
+  noveno, `sntp_host`, es opcional y puede ir vacío).
 - **FR-POR-04** [Must] [derived]: un envío con algún campo fuera de las reglas
   de validación de §17 deberá responderse con el error del
   campo y no deberá modificar la NVS.
@@ -1246,8 +1332,8 @@ consulta A.
 | FR-POR-01 | NVS borrada; arrancar | SSID `clima-xxxxxx` abierto en el escaneo en ≤ 10 s | AP con contraseña; SSID con la zona o el sitio | bench |
 | FR-POR-02 | `GET /generate_204` y `GET /hotspot-detect.html` | host: 302 a `http://192.168.4.1/` en los dos; bench, unido al AP y por el relé del banco (que sigue la redirección): el formulario de §17 servido por el portal; esta fila no distingue un 302 de un 200 con el formulario, el 302 lo prueba la fila host | 204 o 200 sin pasar por el portal; una respuesta que no venga del portal | host + bench |
 | FR-POR-02 | Unido al AP, un cliente del portal que resuelve con el DNS del nodo: `GET http://example.com/` | 302 a `http://192.168.4.1/` o el formulario de §17 | Una respuesta que no venga del portal | bench (`bench-portal-dns`) · alt. manual |
-| FR-POR-03 | `GET /` | HTML con los 8 campos nombrados en §17 | Campos rellenos con secretos | bench |
-| FR-POR-04 | Validador con cada caso límite de §17 (longitud 0, máximo y máximo + 1; `zona` y `sitio` con `/`, `+`, `#`, mayúsculas o espacio) | Rechazo con el campo nombrado; en el DUT, tras el envío por el portal, un reset muestra `con: ARRANQUE -> PORTAL (fin_arranque)` y ninguna `nvs: config escrita` (§18) | Aceptar un valor inválido; escribir en la NVS (una línea `nvs: config escrita`) | host + bench |
+| FR-POR-03 | `GET /` | HTML con los 9 campos nombrados en §17 | Campos rellenos con secretos | bench |
+| FR-POR-04 | Validador con cada caso límite de §17 (longitud 0, máximo y máximo + 1; `zona` y `sitio` con `/`, `+`, `#`, mayúsculas o espacio; `sntp_host` vacío, válido, de 64 caracteres, con `_` o espacio y con una IPv4 mala) | Rechazo con el campo nombrado; en el DUT, tras el envío por el portal, un reset muestra `con: ARRANQUE -> PORTAL (fin_arranque)` y ninguna `nvs: config escrita` (§18) | Aceptar un valor inválido; escribir en la NVS (una línea `nvs: config escrita`) | host + bench |
 | FR-POR-05 | Envío con una contraseña Wi-Fi errónea | «no se pudo conectar» en ≤ 20 s (+ 5 s de tolerancia por el cambio de canal); el AP sigue visible; tras el caso, un reset muestra `con: ARRANQUE -> PORTAL (fin_arranque)` y ninguna `nvs: config escrita` | Persistir; reiniciar | bench |
 | FR-POR-06 | Envío con datos correctos | El AP desaparece en ≤ 5 s desde `con: VALIDANDO -> ARRANQUE (wifi_up)`; el log serie muestra, en orden, `boot:`, `cfg: sitio=<sitio enviado> zona=<zona enviada>`, `con: ARRANQUE -> CONECTANDO_WIFI (fin_arranque)` y `con: CONECTANDO_WIFI -> CONECTANDO_BROKER (wifi_up)` (§18) | Volver a PORTAL tras reiniciar | bench |
 | FR-POR-07 | DUT configurado (CONECTANDO_WIFI o posterior); escaneo y `GET http://<ip-dut>/` | Ningún SSID `clima-*`; conexión rechazada | Respuesta HTTP | bench |
@@ -1296,8 +1382,9 @@ se prueba en host.
 ### 13.1 Requisitos de hora
 
 - **FR-TIME-01** [Must] [user]: tras cada `wifi_up` (T08), el nodo deberá
-  sincronizar el reloj por SNTP con **`pool.ntp.org`** y, si el
-  servidor es alcanzable, tener hora válida en ≤ **30 s**.
+  sincronizar el reloj por SNTP con los servidores de FR-TIME-07 y tener hora
+  válida en ≤ **30 s** si el principal es alcanzable, o en ≤ **75 s** si solo lo
+  es el respaldo (FR-TIME-08). (Hasta 0.9.13: `pool.ntp.org` y 30 s.)
 - **FR-TIME-02** [Must] [user]: la hora deberá considerarse válida solo si se
   completó una sincronización SNTP desde el último arranque **y** el reloj
   resultante no es anterior a la fecha de build del firmware. En cualquier
@@ -1313,10 +1400,22 @@ se prueba en host.
   impedir la medición ni la publicación.
 - **FR-TIME-06** [Must] [user]: mientras tenga IP y no tenga hora válida, el
   nodo deberá enviar una petición SNTP al menos cada **15 s**.
+- **FR-TIME-07** [Must] [user] (G6, 2026-12-05): el servidor SNTP **principal** deberá ser
+  `sntp_host` si no está vacío y, si lo está, `mqtt_host`: la Pi del broker, que también es la
+  de HA y da la hora a la casa sin internet (C-CAJ-01 del tablero). El **respaldo** deberá ser
+  `pool.ntp.org`. Ninguna dirección de una casa deberá ir compilada en el firmware: el
+  principal sale siempre de la configuración del nodo (§17, C-CFG-01), y el repo solo trae
+  ejemplos genéricos.
+- **FR-TIME-08** [Must] [user] (G6, 2026-12-05): cada intento de sincronización deberá ir
+  a un solo servidor. El primero tras `wifi_up` y el primero de cada resincronización van al
+  principal; tras un intento fallido (FR-TIME-04), el siguiente va al otro servidor, y así
+  alternando hasta sincronizar. La línea E6 `sntp: inicio <srv>` nombra el servidor de cada
+  petición. Si no contesta ninguno, el nodo sigue alternando sin parar (FR-TIME-06), publica sin
+  hora (FR-TIME-03, FR-TIME-05) y no se reinicia ni cambia de estado por eso.
 
-> **Nota [user] (no normativa en esta versión):** en la instalación definitiva,
-> el servidor NTP será el hub local. Esta versión usa `pool.ntp.org`
-> (FR-TIME-01). El cambio se hará con un delta del FSD cuando el hub exista.
+> **Nota (0.9.14):** la nota de 0.1.0 («el servidor NTP será el hub local») queda cumplida por
+> FR-TIME-07 (G6). Seguridad: SNTP sin autenticación en la LAN, igual que antes con
+> `pool.ntp.org`; FR-TIME-02 sigue rechazando una hora anterior a la fecha de build.
 
 ### 13.2 Contratos de verificación
 
@@ -1349,6 +1448,12 @@ verification:
 | FR-TIME-04 | Hora válida; bloquear SNTP 2 h | `hora_valida` sigue en true; el log registra `sntp: fallo` (§18) en el intento de resincronización | Pasar a `ts` = null | bench⁺ |
 | FR-TIME-05 | AP del banco sin salida a Internet (SNTP inalcanzable) desde el arranque | Primera medida en vivo ≤ 30 s después del encendido estimado como en FR-CON-05, con `ts` = null | Esperar a la hora para publicar | bench (sin salida a Internet) |
 | FR-TIME-06 | AP del banco sin salida a Internet (SNTP inalcanzable); DUT con IP durante 5 min | Intervalos entre líneas `sntp: inicio <srv>` (§18) consecutivas ≤ 15 s | Un intervalo > 15 s; dejar de intentar tras un `sntp: fallo` | bench (sin salida a Internet) |
+| FR-TIME-07 | Función de elección con (`sntp_host` vacío, `mqtt_host` = `broker.example`), (`ntp.example`, `broker.example`) y (`192.0.2.10`, `broker.example`) | Principal `broker.example`, `ntp.example` y `192.0.2.10`; respaldo siempre `pool.ntp.org` | Principal vacío; el respaldo como principal con `mqtt_host` puesto | host |
+| FR-TIME-07 | Revisión del código, Kconfig y `sdkconfig*.defaults` (con C-CFG-01) | El único servidor compilado es `pool.ntp.org`; el principal se lee de la NVS | Un nombre o una IP de una casa o del banco compilados como servidor | other (revisión + CI) |
+| FR-TIME-07 | Banco con servidor NTP en la red de su AP (`bench-ntp-lan`) y sin salida a Internet; `sntp_host` vacío; reset posterior | `sntp: inicio <mqtt_host>` y `sntp: sincronizado` en ≤ 30 s desde `wifi_up`; `hora_valida` = true | Ninguna petición al principal; `ts` = null pasado el plazo | bench (bloqueada hasta `bench-ntp-lan`) |
+| FR-TIME-07 | Casa sin internet; la Pi con su NTP local (C-CAJ-01); reiniciar el nodo | `hora_valida` = true y `ts` real en el primer `status` tras sincronizar, en ≤ 30 s desde `wifi_up` | `ts` = null más allá del plazo; hora de 1970 | field |
+| FR-TIME-08 | Planificador SNTP (lógica pura) con el principal sin respuesta y el respaldo con ella; luego los dos sin respuesta 5 min; luego hora válida y resincronización | Intentos a principal, respaldo, principal…; sincroniza en el primer intento al respaldo; sin ninguno, alterna cada 30 s y pide cada ≤ 15 s; la resincronización empieza por el principal | Dos intentos seguidos al mismo servidor tras un fallo; dejar de pedir | host |
+| FR-TIME-08 | AP del banco con salida a Internet; el broker del banco sin servidor NTP (el banco de hoy); `sntp_host` vacío; reset posterior | Primera `sntp: inicio <mqtt_host>`; tras su `sntp: fallo`, `sntp: inicio pool.ntp.org` y `sntp: sincronizado` en ≤ 75 s desde `wifi_up`; `hora_valida` = true | Quedarse solo en el principal; un reinicio; una medida perdida por esperar la hora | bench⁺ |
 
 ## 14. Cliente MQTT y HTTPS OTA
 
@@ -1399,8 +1504,9 @@ través de §7, §9 y §12.
 | `mqtt_pass` | string | vacío | 0–64 bytes | NVS | **secreto** | portal | reinicio | se borra con la NVS |
 | `zona` | string | ninguno | `^[a-z0-9_-]{1,32}$` | NVS | operativa (puede identificar la vivienda) | portal | reinicio | se borra con la NVS |
 | `sitio` | string | ninguno | `^[a-z0-9_-]{1,32}$` (D23) | NVS | operativa (identifica la propiedad) | portal | reinicio | se borra con la NVS |
+| `sntp_host` | string | vacío (= usar `mqtt_host`, FR-TIME-07) | vacío, o la regla de `mqtt_host`: 1–63 caracteres `[A-Za-z0-9.-]`, nombre de host o IPv4 decimal | NVS | operativa | portal | reinicio | se borra con la NVS |
 | Hosts OTA permitidos | lista | §7 | — | firmware | pública | build | nueva imagen | — |
-| Servidor SNTP | string | `pool.ntp.org` | — | firmware | pública | build | nueva imagen | — |
+| Servidor SNTP de respaldo | string | `pool.ntp.org` | — | firmware | pública | build | nueva imagen | — |
 | `ota_repo` | string | `rafaelrodWebpos/villa-nodo-clima-piloto` | `owner/repo` de GitHub | firmware | pública | build | nueva imagen | — |
 | `CONFIG_NODO_UDP_LOG`, `_HOST`, `_PORT` | bool / IPv4 / entero | `n` / `192.168.4.1` / `5555` | §18.1 | firmware | operativa | build (Kconfig) | nueva imagen | — |
 | `CONFIG_NODO_BENCH_BUILD` | bool | `n` | `y` solo en la imagen de banco; habilita los comandos serie de §18 (E13, C-LOG-02) | firmware | pública | build (Kconfig) | nueva imagen | — |
@@ -1416,7 +1522,7 @@ través de §7, §9 y §12.
 |---|---|---|---|---|
 | FR-CFG-01 | Nodo configurado; 5 cortes de alimentación (Fase 2; la consola del banco no captura el arranque tras un corte, CR-TB-10) | Suscriptor conectado desde antes de cada corte; tras cada corte, el primer `status` en vivo (retain = 0) llega con `reset` = `poweron`, publicado bajo `<sitio>/<zona>/<nodo>/status` con el sitio y la zona configurados. En este banco el EN no está cableado al DUT (2026-11-06), así que `poweron` solo puede venir del corte. | Abrir el portal; un `status` con otro sitio o zona | bench |
 | FR-CFG-01 | Nodo configurado; OTA A → B (Fase 3) | B publica en los mismos tópicos `<sitio>/<zona>/…` | Abrir el portal | bench⁺ · alt. field |
-| C-CFG-01 | Revisar `sdkconfig.defaults`, Kconfig y el código fuente | Los 7 campos de cadena de §17 (`wifi_ssid`, `wifi_pass`, `mqtt_host`, `mqtt_user`, `mqtt_pass`, `zona`, `sitio`) arrancan en «ninguno» o en cadena vacía, y los tópicos se construyen solo a partir de `sitio`, `zona` y el identificador del nodo | Un literal no vacío como valor inicial de cualquiera de ellos (SSID, IP, host, usuario, clave, zona o sitio) en `sdkconfig.defaults`, Kconfig o el código; un prefijo de tópico literal (p. ej., `villa/`) | other (revisión + CI) |
+| C-CFG-01 | Revisar `sdkconfig.defaults`, Kconfig y el código fuente | Los 8 campos de cadena de §17 (`wifi_ssid`, `wifi_pass`, `mqtt_host`, `mqtt_user`, `mqtt_pass`, `zona`, `sitio`, `sntp_host`; 7 antes de 0.9.14) arrancan en «ninguno» o en cadena vacía, y los tópicos se construyen solo a partir de `sitio`, `zona` y el identificador del nodo | Un literal no vacío como valor inicial de cualquiera de ellos (SSID, IP, host, usuario, clave, zona o sitio) en `sdkconfig.defaults`, Kconfig o el código; un prefijo de tópico literal (p. ej., `villa/`) | other (revisión + CI) |
 
 ## 18. Observabilidad
 
@@ -1437,7 +1543,7 @@ operativos, no secretos (§17).
 | E3 | `med: T=<t> HR=<h> Td=<td\|->` · `med: invalida (<nack\|timeout\|crc>)` | En cada ciclo de medición, en cualquier estado; `Td=-` cuando no se calcula (FR-MED-04) |
 | E4 | `wifi: intento <n>` | Al lanzar cada intento de unión STA; `<n>` vuelve a 1 tras cada conexión lograda |
 | E5 | `mqtt: intento <n>` | Al lanzar cada intento de conexión MQTT; `<n>` vuelve a 1 tras cada conexión lograda |
-| E6 | `sntp: inicio <srv>` · `sntp: sincronizado ts=<epoch>` · `sntp: fallo` | Al enviar cada petición SNTP · al sincronizar · al fallar un intento (FR-TIME-04) |
+| E6 | `sntp: inicio <srv>` · `sntp: sincronizado ts=<epoch>` · `sntp: fallo` | Al enviar cada petición SNTP, con el servidor al que va (principal o respaldo, FR-TIME-08) · al sincronizar · al fallar un intento (FR-TIME-04) |
 | E7 | `ota: estado <valor>` | En cada cambio del campo `ota` de `status` (§9.3), con su nuevo valor |
 | E8 | `ota: ignorado retained` | Al ignorar un comando OTA retained (FR-OTA-04) |
 | E9 | `ota: imagen validada` · `ota: rollback` | Al marcar VÁLIDA la imagen (T11) · al reiniciar por T23 |
@@ -1583,7 +1689,7 @@ borrando la NVS para reaprovisionar (§19.1). Los pasos concretos están en
 | host | PC, compilador nativo, sin ESP-IDF | Validez de la hora, punto de rocío, redondeo, conversión y CRC del SHT41, serialización JSON, generador de Discovery, validación de §17, política OTA, parser de comandos, backoff, lógica de la tabla de transiciones, identificador |
 | target | ESP32-S3 real | Lectura I²C, NVS, servidor HTTP del portal, watchdog |
 | bench | DUT + AP Wi-Fi + broker + HA + operador | Recuperación, LWT, OTA y rollback, portal de extremo a extremo, ausencia de reinicios, exactitud |
-| bench⁺ | bench cuyo AP da salida a Internet | SNTP con `pool.ntp.org` (FR-TIME-01…04, FR-MQTT-03, FR-MED-06; Fase 2) y OTA contra releases reales de GitHub del repo (Fase 3) |
+| bench⁺ | bench cuyo AP da salida a Internet | SNTP con `pool.ntp.org`, que desde 0.9.14 es el respaldo (FR-TIME-01…04, FR-TIME-08, FR-MQTT-03, FR-MED-06; Fase 2), las caídas con hora (FR-MQTT-10, FR-MQTT-11) y OTA contra releases reales de GitHub del repo (Fase 3) |
 | field | El nodo instalado en la vivienda, con su router, su broker y su HA | Alternativa a bench⁺ solo en los contratos marcados «alt. field» (OTA); solo se manda y se observa |
 | other | CI / revisión | Secretos en el repo y en las releases, C-CFG-01, C-LOG-01 |
 | manual | Un teléfono real unido al AP del nodo, con fecha, commit y pasos anotados | Solo como alternativa declarada en un contrato («alt. manual»: la fila de `http://example.com/` de FR-POR-02 mientras CR-TB-09 siga abierta). Vale solo para el commit anotado: si cambia el código del portal o de su DNS (`components/portal` o lo que sirva FR-POR-02), la prueba se repite antes de cerrar una fase o de publicar un release, y el plan la marca como vencida hasta entonces [user] |
@@ -1632,6 +1738,39 @@ cobertura en este FSD.
 
 ---
 
+## 23. Modos de falla (ronda 0.9.14: G2 y G6)
+
+Regla del propietario (2026-12-05): cada ronda del FSD de un nodo recorre la lista completa de
+la plantilla de modos de falla. Esta tabla la aplica a lo que cambia en 0.9.14: los contadores de
+caídas (G2) y el servidor de hora (G6). El nodo de clima es CONFORT; G2 y G6 alimentan la caja
+negra (A-32), que es IMPORTANTE. El nodo no tiene actuadores ni avisos propios: los avisos los da
+HA (las alertas son de HA, 0.9.0). «Caja negra» es el historial de HA del tablero (FR-CAJ-T1).
+
+| # | Modo | Cómo lo detecta | Qué hace solo (estado seguro) | Qué avisa y a quién | Cómo se recupera | Qué guarda la caja negra (A-32) | FR / TC que lo cubren |
+|---|---|---|---|---|---|---|---|
+| 1 | Corte de luz total, largo | El nodo no lo ve: se apaga. Al volver, `reset` = `poweron` | Arranca de cero: contadores en 0 y `ultima_caida` = `null`; con G6 toma la hora de la Pi aunque no haya internet | HA: `offline` del LWT (≤ 100 s, G3 del tablero) y vuelta con `reset`; el resumen lo manda HA | Solo al volver la luz: T01 → OPERATIVO | `offline`, el reinicio con `reset` y `uptime_s`, y la hora de arranque = hora − `uptime_s` (FR-CAJ-T7) | FR-MQTT-05, FR-MQTT-10, FR-TIME-07 · TC-MQTT-07, TC-TIME-12 |
+| 2 | Corte breve o parpadeo, y vuelta en bucle | Igual que el 1; en bucle, varios `poweron` seguidos con `uptime_s` corto | Cada arranque pone los contadores en 0 (no se pueden sumar a través de reinicios: los suma HA) | HA: varios reinicios seguidos; parpadeos de 1–5 s sin alerta inmediata (tablero) | Solo | Cada reinicio con su `reset`; los contadores en 0 no borran lo ya guardado | FR-MQTT-10 · TC-DIAG-02 |
+| 3 | Corte parcial: el nodo vive, pero cae la red, el AP, el broker o la Pi | `wifi_down` (incluida la pérdida de IP, FR-CON-08) o `mqtt_down`; sin hora: los intentos SNTP fallan | Sigue midiendo; reintenta con backoff; sube `caidas_red` o `caidas_broker`; si cae la Pi, la hora pasa al respaldo (FR-TIME-08) | HA ve `offline` si cayó el broker o la red; al volver, `ultima_caida` con tipo, inicio y duración | Solo (T08, T11; FR-CON-09 si el broker falta 10 min) | La caída con su tipo, inicio y duración, aunque no hubo reinicio (eso es G2) | FR-CON-08, FR-CON-09, FR-MQTT-10, FR-MQTT-11 · TC-MQTT-07, TC-DIAG-02 |
+| 4 | Batería o fuente baja; batería agotada en un corte largo | `reset` = `brownout` al volver; si se agota, como el 1 | Igual que el 1 | HA: reinicio con `brownout` | Solo al volver la alimentación | El reinicio con `brownout` | FR-MQTT-08 · TC-DIAG-01 |
+| 5 | Pérdida de Wi-Fi o de IP; reconexión | `wifi_down` (desasociación, `IP_LOST` en estados con IP o 60 s sin IP) | T14/T16/T22; `caidas_red` + 1 solo en la salida del estado con IP, no en cada reintento; la caída queda abierta hasta T11 | Al volver, el primer `status` lleva `caidas_red` y `ultima_caida` (`red`) | Solo, ≤ 90 s tras volver el AP (FR-CON-03) | Inicio y duración de la caída de red | FR-MQTT-10, FR-MQTT-11 · TC-DIAG-02, TC-MQTT-07 |
+| 6 | Broker caído o lento; mensajes acumulados | `mqtt_down` en OPERATIVO u OTA_DESCARGA | T15/T22; `caidas_broker` + 1; no se acumulan medidas (fuera de alcance, §4.3); los contadores no se pierden porque viven en RAM, no en el broker | Al volver, `status` con `caidas_broker` y `ultima_caida` (`broker`) | Solo, ≤ 75 s (FR-CON-04) | Inicio y duración de la caída del broker | FR-MQTT-10, FR-MQTT-11 · TC-DIAG-02, TC-MQTT-07 |
+| 7 | Pi o HA caído | Como el 6 si cae el broker; para la hora, el principal no contesta | Sigue midiendo; la hora pasa al respaldo si hay internet; con hora ya válida, la conserva (FR-TIME-04) | HA no puede avisar mientras está caído; al volver ve las caídas del nodo con su hora | Solo, al volver la Pi | La caída del broker vista desde el nodo, con su hora | FR-TIME-04, FR-TIME-08, FR-MQTT-11 · TC-TIME-09, TC-TIME-10 |
+| 8 | Internet caído; Telegram no disponible | El respaldo SNTP no contesta | Nada distinto: con G6 la hora sale de la Pi, que no necesita internet (C-CAJ-01) | Nada desde el nodo; Telegram es de HA | No hace falta | Nada nuevo desde el nodo | FR-TIME-07 · TC-TIME-11, TC-TIME-12 |
+| 9 | Sin hora (SNTP no responde), reloj que salta o zona horaria mal puesta | `hora_valida` = false; FR-TIME-02 rechaza un reloj anterior a la fecha de build | Mide y publica igual con `ts` = null (FR-TIME-03/05); alterna principal y respaldo cada 30 s (FR-TIME-08); `ultima_caida.inicio` = null, pero `inicio_uptime_s` y `dur_s` siguen; la zona horaria no aplica (todo en UTC) | `status` con `hora_valida` = false; HA lo ve | Solo, cuando contesta cualquiera de los dos | `inicio_uptime_s`, para que HA ubique la caída con el `uptime_s` y la hora de llegada | FR-TIME-03, FR-TIME-08, FR-MQTT-11 · TC-TIME-09, TC-MQTT-06 |
+| 10 | NVS vacía, corrupta o llena; configuración inválida o faltante | Configuración no válida al leer la NVS (T02) | PORTAL (y ESPERA a los 10 min); los contadores no usan la NVS, así que no la llenan ni dependen de ella; un `sntp_host` inválido no se puede guardar (FR-POR-04) y, vacío, vale `mqtt_host` | HA: el nodo no aparece | Reaprovisionar por el portal (o borrar la NVS por USB) | El `offline` del nodo | FR-POR-04, FR-TIME-07 · TC-POR-15 |
+| 11 | Reinicio por watchdog, en bucle, o arranque tras un corte a mitad de escritura | `reset` = `task_wdt` u otro; la escritura de la NVS es atómica (T05) | Los contadores vuelven a 0 por diseño (FR-MQTT-10): el reinicio ya lo informa `reset`. Una caída abierta se pierde y no se publica | HA: reinicio con su `reset`; la caída abierta la reconstruye HA con el `offline` y el `online` | Solo | El reinicio; la duración del hueco la da HA (`offline` → `online`) | NFR-WDT-01, FR-MQTT-10 · TC-DIAG-02 |
+| 12 | Sensor desconectado, fuera de rango, atascado o con ruido | No aplica a G2 ni a G6: lo cubren FR-SEN-02 y `err_sensor` (sin cambios) | — | — | — | — | FR-SEN-02 |
+| 13 | Actuador que no responde | No aplica: el nodo de clima no tiene actuadores (el emisor IR es fase futura, §3.4) | — | — | — | — | — |
+| 14 | Contradicción entre dos fuentes | Aplica a la hora: el principal y el respaldo pueden dar horas distintas. El nodo usa la primera sincronización válida (FR-TIME-02) y no compara | No se mezclan dentro de un intento (FR-TIME-08) | No avisa; la deriva entre la Pi y `pool.ntp.org` la vigila la Pi (FR-CAJ-T3 del tablero) | La resincronización de cada hora vuelve al principal | Nada nuevo | FR-TIME-08 |
+| 15 | Orden remota duplicada, vieja o fuera de ventana | No aplica a G2 ni a G6: no añaden órdenes. La única orden es OTA (FR-OTA-04 ignora las retained) | — | — | — | — | FR-OTA-04 |
+| 16 | Evento crítico que se pierde (cola llena, sin red), nunca en silencio | Una caída es justo un tiempo sin red: el nodo la guarda en RAM y la publica en el primer `status` al volver | No hay cola: los contadores no se pierden aunque haya varias caídas, y `ultima_caida` guarda la última. Las anteriores se ven por el contador | HA compara el contador con lo que ya guardó; si subió más de 1, sabe que hubo caídas que no vio | Solo | Cada subida del contador; la última con su detalle | FR-MQTT-10, FR-MQTT-11 · TC-MQTT-07 |
+| 17 | Dos automatizaciones que se pisan | No aplica: el nodo no tiene automatizaciones; las de HA no cambian en esta ronda | — | — | — | — | — |
+| 18 | OTA interrumpida o imagen mala | Como hoy (T20, T22, T23); T22 por red o broker cuenta como caída | Conserva la imagen; la caída se cuenta; tras T19 o T23 los contadores vuelven a 0 | `status` con `ota` = `error:red` y la caída | Solo (rollback del bootloader) | La caída y el resultado OTA | FR-OTA-12, FR-MQTT-10 · TC-DIAG-02 |
+| 19 | Degradación lenta por salitre, humedad o calor | Para G2: más caídas de red con los meses (antena o placa): el contador lo muestra. Para G6 no aplica | Nada | HA puede comparar los contadores de los nodos semana a semana (no se pide en esta ronda) | Revisión física | Las caídas con su hora | FR-MQTT-10 |
+| 20 | Casa cerrada 4 días: nadie ve el fallo en persona | Las caídas cortas sin reinicio ya no pasan en silencio (G2); la hora no depende de internet (G6) | Sigue midiendo y contando | HA manda el resumen por Telegram (tablero); el nodo no manda nada por sí mismo | Solo, o en la siguiente visita | Todo lo anterior, con hora local de la Pi | FR-MQTT-10, FR-MQTT-11, FR-TIME-07 |
+
+---
+
 ## Apéndice A — Constantes
 
 | Constante | Valor | Requisito |
@@ -1648,7 +1787,8 @@ cobertura en este FSD.
 | Magnus b / c | 17,62 / 243,12 °C | FR-MED-03 |
 | Dirección del SHT41 / comando | 0x44 / 0xFD | §8.1 |
 | IP del portal | 192.168.4.1 | §11 |
-| Servidor SNTP / plazo / resincronización | `pool.ntp.org` / 30 s / 1 h | FR-TIME-01, FR-TIME-04 |
+| Servidor SNTP principal / respaldo | `sntp_host` o, vacío, `mqtt_host` / `pool.ntp.org` | FR-TIME-07 |
+| Plazo SNTP (principal / solo respaldo) / resincronización | 30 s / 75 s / 1 h | FR-TIME-01, FR-TIME-04, FR-TIME-08 |
 | Fallo de un intento SNTP / reintento sin hora válida | 30 s sin respuesta / ≤ 15 s | FR-TIME-04, FR-TIME-06 |
 | Hosts OTA / redirecciones máx. | `github.com`, `release-assets.githubusercontent.com` / 3 | FR-OTA-02 |
 
