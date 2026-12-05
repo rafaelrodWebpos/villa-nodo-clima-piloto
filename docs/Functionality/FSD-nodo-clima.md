@@ -501,7 +501,7 @@ reservados ni tópicos de comando definidos para él.
   más la regresión corta de banco de hora y conectividad (TC-TIME-03…06, TC-CON-19) sobre el
   mismo firmware.
 - **Dependencias.** La fila bench de FR-TIME-07 necesita un servidor NTP en la red del AP del
-  banco (`bench-ntp-lan`, petición al banco CR-TB-?? pendiente de número). Hasta que exista,
+  banco (`bench-ntp-lan`, petición al banco CR-TB-33). Hasta que exista,
   esa fila queda bloqueada y se declara como salvedad; la cubre la fila field (casa sin
   internet, FR-CAJ-T3 del tablero).
 
@@ -1660,6 +1660,7 @@ Hallazgos de `testing/auditoria-seguridad-fase-2.md` que no llevan código (H-82
 | SEC-12 — imagen de banco: comandos serie, log UDP en claro, 512 B de pila por tarea en el gancho del log | Mitigado por la CI (marcador de variante, E13 solo en banco, un tag construye producción) | Que la imagen del tag sea de producción (lo comprueba la CI) |
 | SEC-13 — volcado de pánico por la consola | Riesgo aceptado (exige acceso físico, SEC-03) | Ninguna |
 | SEC-14 — huella: MAC parcial en el SSID, versión en `status` y Discovery | Riesgo aceptado | Ninguna |
+| Campo `sntp_host` del portal (G6, FSD 0.9.14) | Decisión del propietario 2026-12-05: se queda, validado con la misma regla que `mqtt_host` | Entra en la próxima auditoría del portal (S1): que el validador sea el de `mqtt_host` y que C-CFG-01 lo revise |
 | SEC-15 — CVE y avisos de ESP-IDF 6.0.x y `espressif/mqtt` 1.1.0 | Revisión | Leer los «Espressif Security Advisories» de ESP-IDF 6.0.x y el changelog de `espressif/mqtt` posterior a la versión del `dependencies.lock` |
 | SEC-08 — publicación de la release con `gh release create` | Implementado; el job solo corre con un tag `v*` | En el primer tag, comprobar que la release lleva el `.bin` y el `.elf` del build verificado |
 | SEC-10 — anti-rollback por eFuse | No adoptado (queman eFuses); el rollback de aplicación es C-BLD-04 | Ninguna |

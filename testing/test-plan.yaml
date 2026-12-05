@@ -243,7 +243,7 @@ capabilities:
       DUT alcance sin salida a Internet, para la fila bench de FR-TIME-07 (FSD 0.9.14, G6)
     available: no
     reason: >
-      el banco no lo reporta; petición al banco CR-TB-?? (pendiente de número del propietario).
+      el banco no lo reporta; petición al banco CR-TB-33.
       Mientras tanto la fila bench de FR-TIME-07 queda bloqueada y la cubre la fila field
       (TC-TIME-12)
   bench-driver:
@@ -3056,7 +3056,7 @@ tests:
       FSD 0.9.14: servidor NTP en la red del AP del banco y sin salida a Internet; sntp_host
       vacío; reset del banco: «sntp: inicio <mqtt_host>» y «sntp: sincronizado» en ≤ 30 s desde
       wifi_up; hora_valida true
-    impl: null   # bloqueado: bench-ntp-lan en no (CR-TB-?? pendiente de número); sin firmware
+    impl: null   # bloqueado: bench-ntp-lan en no (CR-TB-33); sin firmware
   - id: TC-TIME-12
     shape: atomic
     kind: standard
