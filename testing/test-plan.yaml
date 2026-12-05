@@ -7,7 +7,7 @@
 
 project: villa-nodo-clima-piloto
 fsd: docs/Functionality/FSD-nodo-clima.md
-fsd_version: 0.9.12
+fsd_version: 0.9.14   # 0.9.13 (2026-11-28) no subió este campo; 0.9.14 = G2 y G6
 testing_standard: docs/Method/standards/testing.md
 debugging_agenda: testing/debugging-agenda.md
 gates_dir: testing/gates/
@@ -237,6 +237,15 @@ capabilities:
     reason: >
       el banco no lo ofrece; pedido como CR-TB-24 (H-94) para la próxima ronda del
       fork. Necesario para la fila bench de FR-CON-08 (FSD 0.9.12)
+  bench-ntp-lan:
+    what: >
+      un servidor NTP en la red del AP del banco (p. ej., chrony en el Pi del banco) que el
+      DUT alcance sin salida a Internet, para la fila bench de FR-TIME-07 (FSD 0.9.14, G6)
+    available: no
+    reason: >
+      el banco no lo reporta; petición al banco CR-TB-33.
+      Mientras tanto la fila bench de FR-TIME-07 queda bloqueada y la cubre la fila field
+      (TC-TIME-12)
   bench-driver:
     what: TestbenchDriver instalado en el devcontainer (nivel bench)
     available: yes
@@ -2959,6 +2968,137 @@ tests:
     date: 2026-10-11
     evidence: "runs 38164183233 (producción, push) y 38164188670 (banco, workflow_dispatch) en el mismo commit"
 
+  # --- FSD 0.9.14 (G2 y G6, tablero §26.6, propietario 2026-12-05): §3.7, fase 5 ---
+  # Sin firmware todavía (ronda siguiente): impl null, como TC-CON-16 a 18 en 0.9.12.
+  - id: TC-DIAG-02
+    shape: atomic
+    kind: standard
+    wave: 1
+    phase: 5
+    tier: host
+    verifies: [FR-MQTT-10, FR-MQTT-11]
+    needs: [hosted-ci]
+    expect: >
+      FSD 0.9.14 (G2): núcleo de caídas con la secuencia de los contratos host de FR-MQTT-10 y
+      FR-MQTT-11: una caída suma 1 al salir de OPERATIVO u OTA_DESCARGA (red: T16, T22 por
+      wifi_down; broker: T15, T22 por mqtt_down); no suman T09, T12, T14 y T27 dentro de la
+      caída, lo de antes de la primera OPERATIVO ni T06; saturación en 2³² − 1; tipo,
+      inicio_uptime_s y duracion_s (desde el evento que la abrió hasta T11); inicio null sin hora
+      válida; un reinicio pone todo en 0 y ultima_caida en null
+    impl: null   # sin firmware: ronda siguiente (§3.7)
+  - id: TC-MQTT-06
+    shape: atomic
+    kind: standard
+    wave: 1
+    phase: 5
+    tier: host
+    verifies: [FR-MQTT-08, FR-MQTT-11]
+    needs: [hosted-ci]
+    expect: >
+      FSD 0.9.14: el serializador de status da los 12 campos de §9.3 en su orden (los 9 de
+      antes sin cambio y caidas_red, caidas_broker, ultima_caida al final); "ultima_caida":null
+      antes de la primera caída; el objeto con tipo, inicio, inicio_uptime_s y duracion_s; "inicio":null
+      sin hora válida; nunca inicio = 0. Sustituye a TC-MQTT-02 (9 campos) cuando llegue el firmware
+    impl: null   # sin firmware: ronda siguiente (§3.7)
+  - id: TC-MQTT-07
+    shape: atomic
+    kind: standard
+    wave: 1
+    phase: 5
+    tier: bench+
+    verifies: [FR-MQTT-10, FR-MQTT-11]
+    needs: [bench-driver, bench-flash, bench-wifi-ap, bench-wifi-ap-outage, bench-ap-internet, bench-mqtt-broker, bench-broker-outage, bench-serial-monitor, dut-board]
+    expect: >
+      FSD 0.9.14 (contrato YAML de FR-MQTT-10 y fila bench⁺ de FR-MQTT-11): OPERATIVO con hora
+      válida; AP del banco 120 s apagado → caidas_red +1, tipo red, duracion_s 110–210; broker 120 s
+      parado → caidas_broker +1, tipo broker, duracion_s 110–195; |inicio − corte| ≤ 15 s; contadores
+      nunca bajan sin boot:; reset del banco → 0, 0 y ultima_caida null; ninguna línea boot:
+      durante los cortes
+    impl: null   # sin firmware: ronda siguiente (§3.7)
+  - id: TC-TIME-09
+    shape: atomic
+    kind: standard
+    wave: 1
+    phase: 5
+    tier: host
+    verifies: [FR-TIME-07, FR-TIME-08]
+    needs: [hosted-ci]
+    expect: >
+      FSD 0.9.14 (G6): elección del servidor (sntp_host vacío → mqtt_host; puesto → sntp_host;
+      respaldo siempre pool.ntp.org; nunca vacío) con nombres genéricos de ejemplo
+      (broker.example, ntp.example, 192.0.2.10); planificador: el primer intento al principal,
+      alterna tras cada fallo de 30 s, sigue pidiendo cada ≤ 15 s sin ninguno, y la
+      resincronización empieza por el principal. Amplía TC-TIME-07
+    impl: null   # sin firmware: ronda siguiente (§3.7)
+  - id: TC-TIME-10
+    shape: atomic
+    kind: standard
+    wave: 1
+    phase: 5
+    tier: bench+
+    verifies: [FR-TIME-01, FR-TIME-08]
+    needs: [bench-driver, bench-flash, bench-wifi-ap, bench-ap-internet, bench-mqtt-broker, bench-serial-monitor, dut-board]
+    expect: >
+      FSD 0.9.14: AP con salida a Internet; el broker del banco sin NTP (el banco de hoy);
+      sntp_host vacío; reset del banco: primera «sntp: inicio <mqtt_host>», tras su «sntp: fallo»
+      «sntp: inicio pool.ntp.org» y «sntp: sincronizado» en ≤ 75 s desde wifi_up; hora_valida
+      true; ninguna línea boot: ni medida perdida
+    impl: null   # sin firmware: ronda siguiente (§3.7)
+  - id: TC-TIME-11
+    shape: atomic
+    kind: standard
+    wave: 1
+    phase: 5
+    tier: bench
+    verifies: [FR-TIME-01, FR-TIME-07]
+    needs: [bench-driver, bench-flash, bench-wifi-ap, bench-ntp-lan, bench-mqtt-broker, bench-serial-monitor, dut-board]
+    expect: >
+      FSD 0.9.14: servidor NTP en la red del AP del banco y sin salida a Internet; sntp_host
+      vacío; reset del banco: «sntp: inicio <mqtt_host>» y «sntp: sincronizado» en ≤ 30 s desde
+      wifi_up; hora_valida true
+    impl: null   # bloqueado: bench-ntp-lan en no (CR-TB-33); sin firmware
+  - id: TC-TIME-12
+    shape: atomic
+    kind: standard
+    wave: 1
+    phase: 5
+    tier: field
+    verifies: [FR-TIME-07]
+    needs: [field-site]
+    expect: >
+      FSD 0.9.14: casa sin internet y la Pi con su NTP local (C-CAJ-01 del tablero); reiniciar
+      el nodo: hora_valida true y ts real en ≤ 30 s desde wifi_up. Se hace junto con FR-CAJ-T3
+      del tablero, al instalar
+    impl: null   # field: al instalar
+  - id: TC-TIME-13
+    shape: atomic
+    kind: standard
+    wave: 1
+    phase: 5
+    tier: other
+    verifies: [FR-TIME-07, C-CFG-01]
+    needs: [hosted-ci]
+    expect: >
+      FSD 0.9.14: revisión y CI del código, Kconfig y sdkconfig*.defaults: el único servidor
+      SNTP compilado es pool.ntp.org; el principal se lee de la NVS; sntp_host arranca vacío (el
+      octavo campo de cadena de C-CFG-01). scripts/ci/c_cfg_01.py suma el campo en la ronda de
+      firmware
+    impl: null   # sin firmware: ronda siguiente (§3.7)
+  - id: TC-POR-15
+    shape: atomic
+    kind: standard
+    wave: 1
+    phase: 5
+    tier: host
+    verifies: [FR-POR-03, FR-POR-04]
+    needs: [hosted-ci]
+    expect: >
+      FSD 0.9.14: el formulario tiene 9 campos (sntp_host opcional); el validador acepta
+      sntp_host vacío o con la regla de mqtt_host (1–63 [A-Za-z0-9.-], IPv4 decimal válida si
+      solo tiene cifras y puntos) y rechaza, nombrando solo ese campo, 64 caracteres, «_»,
+      espacio o una IPv4 mala. Amplía TC-POR-03 y TC-POR-04
+    impl: null   # sin firmware: ronda siguiente (§3.7)
+
 # El journey en el job verify (build.yml) corre sobre la imagen de PRODUCCIÓN
 # del tag (opción a, propietario, 2026-11-02). Pasos que usan algo que solo
 # tiene la imagen de banco, y cómo se tratan allí. Revisar antes del primer tag.
@@ -3085,6 +3225,18 @@ fsd_pending:   # no bloqueantes del checker de la puerta 01 sobre cf744e1 (FSD 0
       devuelve la respuesta tras un USB remove/add, que es lo que hacen los cortes
       de la Fase 2 (revisar al empezar esos tests)
 fsd_applied:
+  - applied_in: 0.9.14
+    id: G2-G6
+    origin: >
+      FSD del tablero 0.9.0 §26.6, faltas G2 y G6; el propietario decidió abrirlas en los FSD
+      de agua, seguridad y clima (2026-12-05). No estaban en fsd_pending
+    text: >
+      G2: status con caidas_red, caidas_broker y ultima_caida (FR-MQTT-10, FR-MQTT-11). G6:
+      servidor SNTP principal sntp_host o, vacío, mqtt_host (la Pi del broker y de HA), y
+      pool.ntp.org de respaldo (FR-TIME-07, FR-TIME-08); campo sntp_host en el portal. Filas ya
+      verdes que cambian de número de campos con el firmware de esta ronda y se repiten
+      entonces: TC-MQTT-02 (9 → 12 campos, la sustituye TC-MQTT-06), TC-POR-01/02 (8 → 9
+      campos), TC-POR-03 (validador, lo amplía TC-POR-15), TC-CFG-01 (7 → 8 campos de cadena)
   - applied_in: 0.9.11
     id: FR-POR-10-PKTINFO
     origin: visita física 2026-11-15 (H-83); arreglo aprobado por el propietario el mismo día
