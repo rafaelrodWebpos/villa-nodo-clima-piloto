@@ -3,7 +3,7 @@ I (11357) wifi:station: <mac> join, AID=1, bgn, 20
 I (11477) wifi:<ba-add>idx:2 (ifx:1, <mac>), tid:7, ssn:0, winSize:64
 I (12047) wifi:<ba-add>idx:3 (ifx:1, <mac>), tid:0, ssn:0, winSize:64
 I (12087) esp_netif_lwip: DHCP server assigned IP to a client, IP is: 192.168.4.2
-I (18497) wifi:mode : sta (3c:0f:02:f3:c6:d4) + softAP (3c:0f:02:f3:c6:d5)
+I (18497) wifi:mode : sta (XX:XX:XX:XX:XX:XX) + softAP (XX:XX:XX:XX:XX:XX)
 I (18497) wifi:enable tsf
 I (18517) nodo: wifi: intento 1
 I (18517) nodo: con: PORTAL -> VALIDANDO (envío)
@@ -30,7 +30,7 @@ I (22807) wifi:state: run -> init (0x0)
 I (22807) wifi:pm stop, total sleep time: 2090810 us / 2522652 us
 I (22817) wifi:<ba-del>idx:0, tid:7
 I (22817) wifi:new:<1,0>, old:<1,1>, ap:<1,1>, sta:<1,0>, prof:1, snd_ch_cfg:0x0
-I (22827) wifi:mode : softAP (3c:0f:02:f3:c6:d5)
+I (22827) wifi:mode : softAP (XX:XX:XX:XX:XX:XX)
 I (22837) nodo: con: VALIDANDO -> ARRANQUE (wifi_up)
 I (26837) wifi:flush txq
 I (26837) wifi:stop sw txq
@@ -124,7 +124,7 @@ I (556) wifi_init: tcp mss: 1440
 I (556) wifi_init: WiFi IRAM OP enabled
 I (566) wifi_init: WiFi RX IRAM OP enabled
 I (576) phy_init: phy_version 712,87e8c20e,Apr 13 2026,18:51:10
-I (616) wifi:mode : sta (3c:0f:02:f3:c6:d4)
+I (616) wifi:mode : sta (XX:XX:XX:XX:XX:XX)
 I (616) wifi:enable tsf
 I (616) nodo: wifi: intento 1
 I (616) nodo: con: ARRANQUE -> CONECTANDO_WIFI (fin_arranque)

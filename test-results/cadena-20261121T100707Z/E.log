@@ -11,7 +11,7 @@ tests/bench/test_bench_plus.py F                                         [100%]
 ___________________ test_tc_con_15_return_order_after_outage ___________________
 
 testbench = <testbench_driver.TestbenchDriver object at 0x7d95a4b06900>
-dut_slot = 'SLOT1', dut_mac = '3c:0f:02:f3:c6:d4'
+dut_slot = 'SLOT1', dut_mac = 'XX:XX:XX:XX:XX:XX'
 firmware = {'ci_run': None, 'commit': None, 'dir': PosixPath('/tmp/cadena-fw-9e80669/banco'), 'variant': 'bench', ...}
 run_dir = PosixPath('/home/rafael_rodriguez/villa/villa-nodo-clima-piloto/test-results/20261121T115929Z-5334375')
 tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-4/test_tc_con_15_return_order_af0')
@@ -56,7 +56,7 @@ tests/bench/benchlib.py:243: AssertionError
 _________________________ test_tc_con_11_ap_off_60_min _________________________
 
 testbench = <testbench_driver.TestbenchDriver object at 0x7d95a4b06900>
-dut_slot = 'SLOT1', dut_mac = '3c:0f:02:f3:c6:d4'
+dut_slot = 'SLOT1', dut_mac = 'XX:XX:XX:XX:XX:XX'
 firmware = {'ci_run': None, 'commit': None, 'dir': PosixPath('/tmp/cadena-fw-9e80669/banco'), 'variant': 'bench', ...}
 run_dir = PosixPath('/home/rafael_rodriguez/villa/villa-nodo-clima-piloto/test-results/20261121T115929Z-5334375')
 tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-4/test_tc_con_11_ap_off_60_min0')
@@ -95,7 +95,7 @@ tests/bench/benchlib.py:243: AssertionError
 _______________________ test_tc_con_12_broker_off_60_min _______________________
 
 testbench = <testbench_driver.TestbenchDriver object at 0x7d95a4b06900>
-dut_slot = 'SLOT1', dut_mac = '3c:0f:02:f3:c6:d4'
+dut_slot = 'SLOT1', dut_mac = 'XX:XX:XX:XX:XX:XX'
 firmware = {'ci_run': None, 'commit': None, 'dir': PosixPath('/tmp/cadena-fw-9e80669/banco'), 'variant': 'bench', ...}
 run_dir = PosixPath('/home/rafael_rodriguez/villa/villa-nodo-clima-piloto/test-results/20261121T115929Z-5334375')
 tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-4/test_tc_con_12_broker_off_60_m0')
@@ -134,7 +134,7 @@ tests/bench/benchlib.py:243: AssertionError
 __________________ test_tc_time_04_resync_failure_keeps_time ___________________
 
 testbench = <testbench_driver.TestbenchDriver object at 0x7d95a4b06900>
-dut_slot = 'SLOT1', dut_mac = '3c:0f:02:f3:c6:d4'
+dut_slot = 'SLOT1', dut_mac = 'XX:XX:XX:XX:XX:XX'
 firmware = {'ci_run': None, 'commit': None, 'dir': PosixPath('/tmp/cadena-fw-9e80669/banco'), 'variant': 'bench', ...}
 run_dir = PosixPath('/home/rafael_rodriguez/villa/villa-nodo-clima-piloto/test-results/20261121T115929Z-5334375')
 tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-4/test_tc_time_04_resync_failure0')

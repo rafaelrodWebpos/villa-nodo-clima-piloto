@@ -9,7 +9,7 @@ tests/bench/test_jrn01.py .FssssF                                        [100%]
 _____________________ test_jrn_01_1_portal_without_config ______________________
 
 testbench = <testbench_driver.TestbenchDriver object at 0x7b91a1216ff0>
-dut_slot = 'SLOT1', dut_mac = '3c:0f:02:f3:c6:d4'
+dut_slot = 'SLOT1', dut_mac = 'XX:XX:XX:XX:XX:XX'
 run_dir = PosixPath('/home/rafael_rodriguez/villa/villa-nodo-clima-piloto/test-results/20261121T120029Z-5334375')
 
     def test_jrn_01_1_portal_without_config(testbench, dut_slot, dut_mac, run_dir):
@@ -33,7 +33,7 @@ tests/bench/test_jrn01.py:111: AssertionError
 ___________________________ test_jrn_01_7_power_cut ____________________________
 
 testbench = <testbench_driver.TestbenchDriver object at 0x7b91a1216ff0>
-dut_slot = 'SLOT1', dut_mac = '3c:0f:02:f3:c6:d4'
+dut_slot = 'SLOT1', dut_mac = 'XX:XX:XX:XX:XX:XX'
 firmware = {'ci_run': None, 'commit': None, 'dir': PosixPath('/tmp/cadena-fw-9e80669/prod'), 'variant': 'production', ...}
 run_dir = PosixPath('/home/rafael_rodriguez/villa/villa-nodo-clima-piloto/test-results/20261121T120029Z-5334375')
 tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-5/test_jrn_01_7_power_cut0')

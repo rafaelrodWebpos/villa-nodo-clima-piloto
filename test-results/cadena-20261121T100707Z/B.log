@@ -15,7 +15,7 @@ tests/bench/test_villa2.py F                                             [100%]
 _________________________ test_tc_con_03_wifi_backoff __________________________
 
 testbench = <testbench_driver.TestbenchDriver object at 0x729715987ec0>
-dut_slot = 'SLOT1', dut_mac = '3c:0f:02:f3:c6:d4'
+dut_slot = 'SLOT1', dut_mac = 'XX:XX:XX:XX:XX:XX'
 firmware = {'ci_run': None, 'commit': None, 'dir': PosixPath('/tmp/cadena-fw-9e80669/banco'), 'variant': 'bench', ...}
 run_dir = PosixPath('/home/rafael_rodriguez/villa/villa-nodo-clima-piloto/test-results/20261121T104022Z-0f1e85c')
 tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-1/test_tc_con_03_wifi_backoff0')
@@ -217,7 +217,7 @@ E               urllib.error.URLError: <urlopen error [Errno 101] Network is unr
 During handling of the above exception, another exception occurred:
 
 testbench = <testbench_driver.TestbenchDriver object at 0x729715987ec0>
-dut_slot = 'SLOT1', dut_mac = '3c:0f:02:f3:c6:d4'
+dut_slot = 'SLOT1', dut_mac = 'XX:XX:XX:XX:XX:XX'
 firmware = {'ci_run': None, 'commit': None, 'dir': PosixPath('/tmp/cadena-fw-9e80669/banco'), 'variant': 'bench', ...}
 run_dir = PosixPath('/home/rafael_rodriguez/villa/villa-nodo-clima-piloto/test-results/20261121T104022Z-0f1e85c')
 tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-1/test_tc_log_08_udp_log_unicast0')
@@ -459,7 +459,7 @@ E               urllib.error.URLError: <urlopen error [Errno 101] Network is unr
 During handling of the above exception, another exception occurred:
 
 testbench = <testbench_driver.TestbenchDriver object at 0x729715987ec0>
-dut_slot = 'SLOT1', dut_mac = '3c:0f:02:f3:c6:d4'
+dut_slot = 'SLOT1', dut_mac = 'XX:XX:XX:XX:XX:XX'
 firmware = {'ci_run': None, 'commit': None, 'dir': PosixPath('/tmp/cadena-fw-9e80669/banco'), 'variant': 'bench', ...}
 run_dir = PosixPath('/home/rafael_rodriguez/villa/villa-nodo-clima-piloto/test-results/20261121T104022Z-0f1e85c')
 tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-1/test_tc_log_08_udp_log_unicast0')
@@ -706,7 +706,7 @@ E               urllib.error.URLError: <urlopen error [Errno 101] Network is unr
 During handling of the above exception, another exception occurred:
 
 testbench = <testbench_driver.TestbenchDriver object at 0x729715987ec0>
-dut_slot = 'SLOT1', dut_mac = '3c:0f:02:f3:c6:d4'
+dut_slot = 'SLOT1', dut_mac = 'XX:XX:XX:XX:XX:XX'
 firmware = {'ci_run': None, 'commit': None, 'dir': PosixPath('/tmp/cadena-fw-9e80669/banco'), 'variant': 'bench', ...}
 run_dir = PosixPath('/home/rafael_rodriguez/villa/villa-nodo-clima-piloto/test-results/20261121T104022Z-0f1e85c')
 tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-1/test_tc_log_08_udp_log_unicast0')

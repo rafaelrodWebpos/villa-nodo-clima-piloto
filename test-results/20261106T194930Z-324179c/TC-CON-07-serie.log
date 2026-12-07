@@ -25,7 +25,7 @@ I (569) wifi_init: tcp mss: 1440
 I (569) wifi_init: WiFi IRAM OP enabled
 I (579) wifi_init: WiFi RX IRAM OP enabled
 I (589) phy_init: phy_version 712,87e8c20e,Apr 13 2026,18:51:10
-I (629) wifi:mode : softAP (3c:0f:02:f3:c6:d5)
+I (629) wifi:mode : softAP (XX:XX:XX:XX:XX:XX)
 I (629) wifi:Total power save buffer number: 16
 I (629) wifi:Init max length of beacon: 752/752
 I (639) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1
@@ -37,7 +37,7 @@ I (5569) wifi:station: <mac> join, AID=1, bgn, 20
 I (5679) wifi:<ba-add>idx:2 (ifx:1, <mac>), tid:7, ssn:0, winSize:64
 I (6199) wifi:<ba-add>idx:3 (ifx:1, <mac>), tid:0, ssn:0, winSize:64
 I (7949) esp_netif_lwip: DHCP server assigned IP to a client, IP is: 192.168.4.2
-I (13899) wifi:mode : sta (3c:0f:02:f3:c6:d4) + softAP (3c:0f:02:f3:c6:d5)
+I (13899) wifi:mode : sta (XX:XX:XX:XX:XX:XX) + softAP (XX:XX:XX:XX:XX:XX)
 I (13899) wifi:enable tsf
 W (13899) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2
 I (13929) nodo: wifi: intento 1
@@ -55,5 +55,5 @@ I (21639) nodo: wifi: intento 3
 I (25479) nodo: wifi: intento 4
 I (29329) nodo: wifi: intento 5
 I (33179) nodo: wifi: intento 6
-I (33929) wifi:mode : softAP (3c:0f:02:f3:c6:d5)
+I (33929) wifi:mode : softAP (XX:XX:XX:XX:XX:XX)
 I (33939) nodo: con: VALIDANDO -> PORTAL (wifi_down)

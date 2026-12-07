@@ -4,7 +4,7 @@ I (26116) wifi:state: run -> init (0x0)
 I (26116) wifi:pm stop, total sleep time: 801357 us / 1022644 us
 I (26126) wifi:<ba-del>idx:0, tid:7
 I (26126) wifi:new:<1,0>, old:<1,1>, ap:<1,1>, sta:<1,0>, prof:1, snd_ch_cfg:0x0
-I (26136) wifi:mode : softAP (3c:0f:02:f3:c6:d5)
+I (26136) wifi:mode : softAP (XX:XX:XX:XX:XX:XX)
 I (26146) nodo: con: VALIDANDO -> ARRANQUE (wifi_up)
 I (286) esp_image: segment 4: paddr=00117360 vaddr=40376b0c size=11478h ( 70776) load
 ESP-ROM:esp32s3-20210327
@@ -95,7 +95,7 @@ I (546) wifi_init: tcp mss: 1440
 I (546) wifi_init: WiFi IRAM OP enabled
 I (556) wifi_init: WiFi RX IRAM OP enabled
 I (566) phy_init: phy_version 712,87e8c20e,Apr 13 2026,18:51:10
-I (606) wifi:mode : sta (3c:0f:02:f3:c6:d4)
+I (606) wifi:mode : sta (XX:XX:XX:XX:XX:XX)
 I (606) wifi:enable tsf
 I (606) nodo: wifi: intento 1
 I (606) nodo: con: ARRANQUE -> CONECTANDO_WIFI (fin_arranque)

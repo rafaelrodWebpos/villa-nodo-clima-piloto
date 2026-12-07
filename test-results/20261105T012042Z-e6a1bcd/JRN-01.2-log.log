@@ -21,7 +21,7 @@ I (549) wifi_init: tcp mss: 1440
 I (559) wifi_init: WiFi IRAM OP enabled
 I (559) wifi_init: WiFi RX IRAM OP enabled
 I (569) phy_init: phy_version 712,87e8c20e,Apr 13 2026,18:51:10
-I (609) wifi:mode : softAP (3c:0f:02:f3:c6:d5)
+I (609) wifi:mode : softAP (XX:XX:XX:XX:XX:XX)
 I (609) wifi:Total power save buffer number: 16
 I (609) wifi:Init max length of beacon: 752/752
 I (619) wifi:Init max length of beacon: 752/752
@@ -34,7 +34,7 @@ I (3969) wifi:station: <mac> join, AID=1, bgn, 20
 I (4019) wifi:<ba-add>idx:2 (ifx:1, <mac>), tid:7, ssn:0, winSize:64
 I (4469) wifi:<ba-add>idx:3 (ifx:1, <mac>), tid:0, ssn:0, winSize:64
 I (5059) esp_netif_lwip: DHCP server assigned IP to a client, IP is: 192.168.4.2
-I (10809) wifi:mode : sta (3c:0f:02:f3:c6:d4) + softAP (3c:0f:02:f3:c6:d5)
+I (10809) wifi:mode : sta (XX:XX:XX:XX:XX:XX) + softAP (XX:XX:XX:XX:XX:XX)
 I (10809) wifi:enable tsf
 W (10809) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2
 I (10839) nodo: con: PORTAL -> VALIDANDO (envío)
@@ -62,7 +62,7 @@ I (17889) wifi:pm stop, total sleep time: 4800060 us / 5565035 us
 I (17889) wifi:<ba-del>idx:1, tid:0
 I (17889) wifi:<ba-del>idx:0, tid:7
 I (17889) wifi:new:<1,0>, old:<1,1>, ap:<1,1>, sta:<1,0>, prof:1, snd_ch_cfg:0x0
-I (17899) wifi:mode : softAP (3c:0f:02:f3:c6:d5)
+I (17899) wifi:mode : softAP (XX:XX:XX:XX:XX:XX)
 I (17919) nodo: con: VALIDANDO -> ARRANQUE (wifi_up)
 I (20919) wifi:flush txq
 I (20919) wifi:stop sw txq
