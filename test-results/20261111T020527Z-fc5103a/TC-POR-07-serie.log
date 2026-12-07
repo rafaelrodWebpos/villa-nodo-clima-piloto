@@ -87,7 +87,7 @@
 02:07:46.099 I (605) wifi_init: WiFi IRAM OP enabled
 02:07:46.099 I (615) wifi_init: WiFi RX IRAM OP enabled
 02:07:46.099 I (625) phy_init: phy_version 712,87e8c20e,Apr 13 2026,18:51:10
-02:07:46.099 I (665) wifi:mode : softAP (3c:0f:02:f3:c6:d5)
+02:07:46.099 I (665) wifi:mode : softAP (XX:XX:XX:XX:XX:XX)
 02:07:46.099 I (665) wifi:Total power save buffer number: 16
 02:07:46.099 I (665) wifi:Init max length of beacon: 752/752
 02:07:46.099 I (665) wifi:Init max length of beacon: 752/752
@@ -122,7 +122,7 @@
 02:07:48.894 I (605) wifi_init: WiFi IRAM OP enabled
 02:07:48.898 I (615) wifi_init: WiFi RX IRAM OP enabled
 02:07:48.906 I (625) phy_init: phy_version 712,87e8c20e,Apr 13 2026,18:51:10
-02:07:48.947 I (665) wifi:mode : softAP (3c:0f:02:f3:c6:d5)
+02:07:48.947 I (665) wifi:mode : softAP (XX:XX:XX:XX:XX:XX)
 02:07:48.948 I (665) wifi:Total power save buffer number: 16
 02:07:48.949 I (665) wifi:Init max length of beacon: 752/752
 02:07:48.953 I (665) wifi:Init max length of beacon: 752/752

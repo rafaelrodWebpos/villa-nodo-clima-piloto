@@ -1,4 +1,4 @@
-I (658) wifi:mode : softAP (3c:0f:02:f3:c6:d5)
+I (658) wifi:mode : softAP (XX:XX:XX:XX:XX:XX)
 I (658) wifi:Total power save buffer number: 16
 I (658) wifi:Init max length of beacon: 752/752
 I (658) wifi:Init max length of beacon: 752/752
@@ -11,7 +11,7 @@ I (4038) wifi:station: <mac> join, AID=1, bgn, 20
 I (4058) wifi:<ba-add>idx:2 (ifx:1, <mac>), tid:7, ssn:0, winSize:64
 I (4738) wifi:<ba-add>idx:3 (ifx:1, <mac>), tid:0, ssn:0, winSize:64
 I (6338) esp_netif_lwip: DHCP server assigned IP to a client, IP is: 192.168.4.2
-I (12378) wifi:mode : sta (3c:0f:02:f3:c6:d4) + softAP (3c:0f:02:f3:c6:d5)
+I (12378) wifi:mode : sta (XX:XX:XX:XX:XX:XX) + softAP (XX:XX:XX:XX:XX:XX)
 I (12388) wifi:enable tsf
 W (12388) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2
 I (12418) nodo: wifi: intento 1
@@ -42,7 +42,7 @@ I (16058) wifi:pm stop, total sleep time: 806588 us / 1069258 us
 I (16058) wifi:<ba-del>idx:1, tid:0
 I (16058) wifi:<ba-del>idx:0, tid:7
 I (16058) wifi:new:<1,0>, old:<1,1>, ap:<1,1>, sta:<1,0>, prof:1, snd_ch_cfg:0x0
-I (16068) wifi:mode : softAP (3c:0f:02:f3:c6:d5)
+I (16068) wifi:mode : softAP (XX:XX:XX:XX:XX:XX)
 I (16088) nodo: con: VALIDANDO -> ARRANQUE (wifi_up)
 I (20088) wifi:flush txq
 I (20088) wifi:stop sw txq

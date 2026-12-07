@@ -1491,7 +1491,7 @@ través de §7, §9 y §12.
 
 | ID | Precondición · estímulo | Observación esperada | No debe ocurrir | Nivel |
 |---|---|---|---|---|
-| FR-ID-01 | Función con la MAC `24:0A:C4:A1:B2:C3` | `clima-a1b2c3` | Mayúsculas; otro prefijo | host |
+| FR-ID-01 | Función con la MAC `AA:BB:CC:DD:EE:FF` | `clima-ddeeff` | Mayúsculas; otro prefijo | host |
 | FR-ID-01 | Comparar el `<nodo>` de la línea `boot:` (§18) (y el SSID del portal) a lo largo de 3 reinicios por la línea de reset del banco, no por corte de alimentación (CR-TB-10) | Idéntico | Cambio del id | bench |
 
 ## 17. Catálogo de configuración

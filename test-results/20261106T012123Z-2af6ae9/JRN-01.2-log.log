@@ -3,7 +3,7 @@ I (3989) wifi:station: <mac> join, AID=1, bgn, 20
 I (4039) wifi:<ba-add>idx:2 (ifx:1, <mac>), tid:7, ssn:0, winSize:64
 I (4399) wifi:<ba-add>idx:3 (ifx:1, <mac>), tid:0, ssn:0, winSize:64
 I (4929) esp_netif_lwip: DHCP server assigned IP to a client, IP is: 192.168.4.2
-I (10649) wifi:mode : sta (3c:0f:02:f3:c6:d4) + softAP (3c:0f:02:f3:c6:d5)
+I (10649) wifi:mode : sta (XX:XX:XX:XX:XX:XX) + softAP (XX:XX:XX:XX:XX:XX)
 I (10649) wifi:enable tsf
 W (10649) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2
 I (10679) nodo: wifi: intento 1
@@ -34,7 +34,7 @@ I (14709) wifi:pm stop, total sleep time: 2073342 us / 2545393 us
 I (14709) wifi:<ba-del>idx:1, tid:0
 I (14709) wifi:<ba-del>idx:0, tid:7
 I (14709) wifi:new:<1,0>, old:<1,1>, ap:<1,1>, sta:<1,0>, prof:1, snd_ch_cfg:0x0
-I (14719) wifi:mode : softAP (3c:0f:02:f3:c6:d5)
+I (14719) wifi:mode : softAP (XX:XX:XX:XX:XX:XX)
 I (14719) nodo: con: VALIDANDO -> ARRANQUE (wifi_up)
 I (18729) wifi:flush txq
 I (18729) wifi:stop sw txq
@@ -130,7 +130,7 @@ I (589) wifi_init: WiFi IRAM OP enabled
 I (589) wifi_init: WiFi RX IRAM OP enabled
 W (609) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2
 I (609) phy_init: phy_version 712,87e8c20e,Apr 13 2026,18:51:10
-I (649) wifi:mode : sta (3c:0f:02:f3:c6:d4)
+I (649) wifi:mode : sta (XX:XX:XX:XX:XX:XX)
 I (649) wifi:enable tsf
 I (649) nodo: wifi: intento 1
 I (659) nodo: con: ARRANQUE -> CONECTANDO_WIFI (fin_arranque)

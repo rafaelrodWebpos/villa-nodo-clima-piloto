@@ -8,7 +8,7 @@ I (17726) wifi:pm stop, total sleep time: 1976182 us / 2534717 us
 I (17726) wifi:<ba-del>idx:1, tid:0
 I (17726) wifi:<ba-del>idx:0, tid:7
 I (17726) wifi:new:<1,0>, old:<1,1>, ap:<1,1>, sta:<1,0>, prof:1, snd_ch_cfg:0x0
-I (17736) wifi:mode : softAP (3c:0f:02:f3:c6:d5)
+I (17736) wifi:mode : softAP (XX:XX:XX:XX:XX:XX)
 I (17756) nodo: con: VALIDANDO -> ARRANQUE (wifi_up)
 ESP-ROM:esp32s3-20210327
 Build:Mar 27 2021
@@ -101,7 +101,7 @@ I (636) wifi_init: WiFi IRAM OP enabled
 I (636) wifi_init: WiFi RX IRAM OP enabled
 W (646) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2
 I (656) phy_init: phy_version 712,87e8c20e,Apr 13 2026,18:51:10
-I (696) wifi:mode : sta (3c:0f:02:f3:c6:d4)
+I (696) wifi:mode : sta (XX:XX:XX:XX:XX:XX)
 I (696) wifi:enable tsf
 I (706) nodo: wifi: intento 1
 I (706) nodo: con: ARRANQUE -> CONECTANDO_WIFI (fin_arranque)
@@ -168,7 +168,7 @@ I (636) wifi_init: WiFi IRAM OP enabled
 I (636) wifi_init: WiFi RX IRAM OP enabled
 W (646) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2
 I (656) phy_init: phy_version 712,87e8c20e,Apr 13 2026,18:51:10
-I (696) wifi:mode : sta (3c:0f:02:f3:c6:d4)
+I (696) wifi:mode : sta (XX:XX:XX:XX:XX:XX)
 I (696) wifi:enable tsf
 I (706) nodo: wifi: intento 1
 I (706) nodo: con: ARRANQUE -> CONECTANDO_WIFI (fin_arranque)

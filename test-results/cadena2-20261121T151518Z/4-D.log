@@ -11,7 +11,7 @@ tests/bench/test_jrn02.py ....F                                          [100%]
 _____________ test_tc_ota_17_abort_slow_download_then_new_command ______________
 
 testbench = <testbench_driver.TestbenchDriver object at 0x77c8d3237b60>
-dut_slot = 'SLOT1', dut_mac = '3c:0f:02:f3:c6:d4'
+dut_slot = 'SLOT1', dut_mac = 'XX:XX:XX:XX:XX:XX'
 firmware = {'ci_run': None, 'commit': None, 'dir': PosixPath('/tmp/cadena-fw-9e80669/banco'), 'variant': 'bench', ...}
 run_dir = PosixPath('/home/rafael_rodriguez/villa/villa-nodo-clima-piloto/test-results/20261121T154507Z-9c25407')
 tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-3/test_tc_ota_17_abort_slow_down0')

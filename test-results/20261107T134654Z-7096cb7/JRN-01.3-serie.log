@@ -89,7 +89,7 @@ I (620) wifi_init: WiFi IRAM OP enabled
 I (620) wifi_init: WiFi RX IRAM OP enabled
 W (630) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2
 I (640) phy_init: phy_version 712,87e8c20e,Apr 13 2026,18:51:10
-I (680) wifi:mode : sta (3c:0f:02:f3:c6:d4)
+I (680) wifi:mode : sta (XX:XX:XX:XX:XX:XX)
 I (680) wifi:enable tsf
 I (690) nodo: wifi: intento 1
 I (690) nodo: con: ARRANQUE -> CONECTANDO_WIFI (fin_arranque)
@@ -163,7 +163,7 @@ I (620) wifi_init: WiFi IRAM OP enabled
 I (620) wifi_init: WiFi RX IRAM OP enabled
 W (630) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2
 I (640) phy_init: phy_version 712,87e8c20e,Apr 13 2026,18:51:10
-I (690) wifi:mode : sta (3c:0f:02:f3:c6:d4)
+I (690) wifi:mode : sta (XX:XX:XX:XX:XX:XX)
 I (690) wifi:enable tsf
 I (690) nodo: wifi: intento 1
 I (690) nodo: con: ARRANQUE -> CONECTANDO_WIFI (fin_arranque)

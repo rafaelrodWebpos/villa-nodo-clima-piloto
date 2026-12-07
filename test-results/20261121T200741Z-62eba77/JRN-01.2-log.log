@@ -3,7 +3,7 @@ I (11403) wifi:station: <mac> join, AID=1, bgn, 20
 I (11493) wifi:<ba-add>idx:2 (ifx:1, <mac>), tid:7, ssn:0, winSize:64
 I (12253) wifi:<ba-add>idx:3 (ifx:1, <mac>), tid:0, ssn:0, winSize:64
 I (12863) esp_netif_lwip: DHCP server assigned IP to a client, IP is: 192.168.4.2
-I (18963) wifi:mode : sta (3c:0f:02:f3:c6:d4) + softAP (3c:0f:02:f3:c6:d5)
+I (18963) wifi:mode : sta (XX:XX:XX:XX:XX:XX) + softAP (XX:XX:XX:XX:XX:XX)
 I (18963) wifi:enable tsf
 I (18983) nodo: wifi: intento 1
 I (18983) nodo: con: PORTAL -> VALIDANDO (envío)
@@ -34,7 +34,7 @@ I (22993) wifi:pm stop, total sleep time: 816909 us / 1039133 us
 I (22993) wifi:<ba-del>idx:1, tid:0
 I (23003) wifi:<ba-del>idx:0, tid:7
 I (23003) wifi:new:<1,0>, old:<1,1>, ap:<1,1>, sta:<1,0>, prof:1, snd_ch_cfg:0x0
-I (23013) wifi:mode : softAP (3c:0f:02:f3:c6:d5)
+I (23013) wifi:mode : softAP (XX:XX:XX:XX:XX:XX)
 I (23023) nodo: con: VALIDANDO -> ARRANQUE (wifi_up)
 I (27023) wifi:flush txq
 I (27023) wifi:stop sw txq

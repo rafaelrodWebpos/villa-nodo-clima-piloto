@@ -85,7 +85,7 @@ I (589) wifi_init: WiFi IRAM OP enabled
 I (589) wifi_init: WiFi RX IRAM OP enabled
 W (599) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2
 I (609) phy_init: phy_version 712,87e8c20e,Apr 13 2026,18:51:10
-I (659) wifi:mode : sta (3c:0f:02:f3:c6:d4)
+I (659) wifi:mode : sta (XX:XX:XX:XX:XX:XX)
 I (659) wifi:enable tsf
 I (659) nodo: wifi: intento 1
 I (659) nodo: con: ARRANQUE -> CONECTANDO_WIFI (fin_arranque)
@@ -97,7 +97,7 @@ I (4079) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (backoff)
 I (404) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
 I (427) sleep_gpio: Configure to isolate all GPIO pins in sleep state
 I (509) nodo: med: T=29.5 HR=72.3 Td=24.0
-I (649) wifi:mode : sta (3c:0f:02:f3:c6:d4)
+I (649) wifi:mode : sta (XX:XX:XX:XX:XX:XX)
 I (649) wifi:enable tsf
 I (649) nodo: wifi: intento 1
 I (6499) nodo: con: CONECTANDO_WIFI -> CONECTANDO_WIFI (wifi_down)

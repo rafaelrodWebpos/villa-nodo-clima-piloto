@@ -10,7 +10,7 @@ tests/bench/test_villa2.py FF                                            [100%]
 _____________________ test_tc_time_05_publish_without_time _____________________
 
 testbench = <testbench_driver.TestbenchDriver object at 0x775cae440530>
-dut_slot = 'SLOT1', dut_mac = '3c:0f:02:f3:c6:d4'
+dut_slot = 'SLOT1', dut_mac = 'XX:XX:XX:XX:XX:XX'
 firmware = {'ci_run': None, 'commit': None, 'dir': PosixPath('/tmp/cadena-fw-9e80669/banco'), 'variant': 'bench', ...}
 run_dir = PosixPath('/home/rafael_rodriguez/villa/villa-nodo-clima-piloto/test-results/20261121T115558Z-5334375')
 tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-2/test_tc_time_05_publish_withou0')
@@ -242,7 +242,7 @@ E               urllib.error.URLError: <urlopen error [Errno 101] Network is unr
 During handling of the above exception, another exception occurred:
 
 testbench = <testbench_driver.TestbenchDriver object at 0x775cae440530>
-dut_slot = 'SLOT1', dut_mac = '3c:0f:02:f3:c6:d4'
+dut_slot = 'SLOT1', dut_mac = 'XX:XX:XX:XX:XX:XX'
 firmware = {'ci_run': None, 'commit': None, 'dir': PosixPath('/tmp/cadena-fw-9e80669/banco'), 'variant': 'bench', ...}
 run_dir = PosixPath('/home/rafael_rodriguez/villa/villa-nodo-clima-piloto/test-results/20261121T115558Z-5334375')
 tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-2/test_tc_time_06_sntp_retry_wit0')
@@ -285,7 +285,7 @@ E           testbench_driver.CommandTimeout: POST /api/test/update: <urlopen err
 _____________________ test_tc_time_08_reboot_without_sntp ______________________
 
 testbench = <testbench_driver.TestbenchDriver object at 0x775cae440530>
-dut_slot = 'SLOT1', dut_mac = '3c:0f:02:f3:c6:d4'
+dut_slot = 'SLOT1', dut_mac = 'XX:XX:XX:XX:XX:XX'
 firmware = {'ci_run': None, 'commit': None, 'dir': PosixPath('/tmp/cadena-fw-9e80669/banco'), 'variant': 'bench', ...}
 run_dir = PosixPath('/home/rafael_rodriguez/villa/villa-nodo-clima-piloto/test-results/20261121T115558Z-5334375')
 tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-2/test_tc_time_08_reboot_without0')
@@ -327,7 +327,7 @@ tests/bench/benchlib.py:243: AssertionError
 _________________________ test_tc_wdt_02_task_watchdog _________________________
 
 testbench = <testbench_driver.TestbenchDriver object at 0x775cae440530>
-dut_slot = 'SLOT1', dut_mac = '3c:0f:02:f3:c6:d4'
+dut_slot = 'SLOT1', dut_mac = 'XX:XX:XX:XX:XX:XX'
 firmware = {'ci_run': None, 'commit': None, 'dir': PosixPath('/tmp/cadena-fw-9e80669/banco'), 'variant': 'bench', ...}
 run_dir = PosixPath('/home/rafael_rodriguez/villa/villa-nodo-clima-piloto/test-results/20261121T115558Z-5334375')
 tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-2/test_tc_wdt_02_task_watchdog0')

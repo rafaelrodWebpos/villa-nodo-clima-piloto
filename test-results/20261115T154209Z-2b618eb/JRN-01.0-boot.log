@@ -88,7 +88,7 @@ I (633) wifi_init: WiFi IRAM OP enabled
 I (643) wifi_init: WiFi RX IRAM OP enabled
 I (653) phy_init: phy_version 712,87e8c20e,Apr 13 2026,18:51:10
 I (693) phy_init: Saving new calibration data due to checksum failure or outdated calibration data, mode(0)
-I (713) wifi:mode : softAP (3c:0f:02:f3:c6:d5)
+I (713) wifi:mode : softAP (XX:XX:XX:XX:XX:XX)
 I (713) wifi:Total power save buffer number: 16
 I (713) wifi:Init max length of beacon: 752/752
 I (713) wifi:Init max length of beacon: 752/752

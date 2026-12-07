@@ -3,7 +3,7 @@ I (5978) wifi:station: <mac> join, AID=1, bgn, 20
 I (6018) wifi:<ba-add>idx:2 (ifx:1, <mac>), tid:7, ssn:0, winSize:64
 I (6788) wifi:<ba-add>idx:3 (ifx:1, <mac>), tid:0, ssn:0, winSize:64
 I (8208) esp_netif_lwip: DHCP server assigned IP to a client, IP is: 192.168.4.2
-I (14908) wifi:mode : sta (3c:0f:02:f3:c6:d4) + softAP (3c:0f:02:f3:c6:d5)
+I (14908) wifi:mode : sta (XX:XX:XX:XX:XX:XX) + softAP (XX:XX:XX:XX:XX:XX)
 I (14908) wifi:enable tsf
 W (14908) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2
 I (14938) nodo: wifi: intento 1
@@ -37,7 +37,7 @@ I (29928) wifi:state: auth -> assoc (0x0)
 I (29938) wifi:state: assoc -> run (0x10)
 I (32948) wifi:state: run -> init (0xf00)
 I (33958) nodo: wifi: intento 4
-I (34938) wifi:mode : softAP (3c:0f:02:f3:c6:d5)
+I (34938) wifi:mode : softAP (XX:XX:XX:XX:XX:XX)
 I (34948) nodo: con: VALIDANDO -> PORTAL (wifi_down)
 --- reset ---
 rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
@@ -127,7 +127,7 @@ I (618) wifi_init: tcp mss: 1440
 I (618) wifi_init: WiFi IRAM OP enabled
 I (618) wifi_init: WiFi RX IRAM OP enabled
 I (628) phy_init: phy_version 712,87e8c20e,Apr 13 2026,18:51:10
-I (678) wifi:mode : softAP (3c:0f:02:f3:c6:d5)
+I (678) wifi:mode : softAP (XX:XX:XX:XX:XX:XX)
 I (678) wifi:Total power save buffer number: 16
 I (678) wifi:Init max length of beacon: 752/752
 I (678) wifi:Init max length of beacon: 752/752
