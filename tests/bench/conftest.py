@@ -44,6 +44,15 @@ def pytest_sessionstart(session):
     _SESION["s"] = session
 
 
+def pytest_sessionfinish(session, exitstatus):
+    """Red de seguridad (2026-12-07): ninguna MAC queda en test-results/, la escriba quien la
+    escriba (HTML del portal, logs guardados a mano)."""
+    from benchlib import limpiar_macs
+    d = REPO / "test-results"
+    if d.is_dir():
+        limpiar_macs([d])
+
+
 def pytest_runtest_logreport(report):
     """--parar-si-no-verde: tras un rojo o un not done, pytest acaba el test en curso y no
     empieza el siguiente (nunca se corta una grabación a medias)."""

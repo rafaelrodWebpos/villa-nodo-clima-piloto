@@ -9,6 +9,10 @@ import time
 
 import pytest
 
+import sys as _sys
+_sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "scripts"))
+from sin_mac import sin_mac, limpiar as limpiar_macs  # noqa: E402
+
 REPO = pathlib.Path(__file__).resolve().parents[2]
 PASSED = set()          # pasos del recorrido que han pasado en esta sesión
 
@@ -181,20 +185,12 @@ def unirse_al_portal(tb, ssid, c, red="192.168.4.", intentos=2):
     pytest.skip(f"not done: sta_join no obtuvo IP de {red}0/24 en {intentos} intentos (última {ip})")
 
 
-_MAC = re.compile(r"\b(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}\b")
-
-
-def _mac_permitida():
-    """Prefijo de las MAC que pueden quedar en la evidencia: la del DUT (dut.identity,
-    publicada por H-20) y las de sus interfaces (STA, softAP), que comparten los 5
-    primeros bytes. Cualquier otra (la radio del banco, un teléfono) se redacta."""
-    m = re.search(r"^    mac: (\S+)", (REPO / "testing" / "test-plan.yaml").read_text(encoding="utf-8"), re.M)
-    return m.group(1).lower()[:14] if m else None
 
 
 def redactar_macs(texto):
-    pre = _mac_permitida()
-    return _MAC.sub(lambda m: m.group(0) if pre and m.group(0).lower().startswith(pre) else "<mac>", texto)
+    """Toda MAC, también la del DUT, sale como XX:XX:XX:XX:XX:XX (regla del 2026-12-07;
+    scripts/sin_mac.py). Las aserciones usan la MAC en memoria, nunca la evidencia."""
+    return sin_mac(texto)
 
 
 def credenciales_desechables():

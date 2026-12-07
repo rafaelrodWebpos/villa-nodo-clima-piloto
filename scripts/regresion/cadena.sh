@@ -59,6 +59,7 @@ tanda D; $PY $TD --firmware-dir $FW/banco > $OUT/D.log 2>&1 || true
 tanda E; $PY $TE --firmware-dir $FW/banco > $OUT/E.log 2>&1 || true
 tanda F; $PY tests/bench -m journey --firmware-dir $FW/prod > $OUT/F-journey.log 2>&1 || true
 $PY $TF --firmware-dir $FW/prod > $OUT/F-produccion.log 2>&1 || true
+/opt/bench-venv/bin/python scripts/sin_mac.py $OUT   # ninguna MAC en la evidencia (2026-12-07)
 echo "== fin $(date -u +%FT%TZ)"
 '
 docker rm -f cadena >/dev/null 2>&1 || true
