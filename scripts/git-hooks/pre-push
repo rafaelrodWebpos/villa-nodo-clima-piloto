@@ -3,8 +3,9 @@
 # commits que se van a subir contienen:
 #   1. un secreto según gitleaks (misma versión y sha256 que ci.yml), o
 #   2. un valor de .env (p. ej. la dirección del banco) o el host de una URL de .env, o
-#   3. una MAC que no sea del DUT (dut.identity, publicada por H-20) ni la de
-#      ejemplo del FSD: la radio del banco o un teléfono no entran en el repo.
+#   3. cualquier MAC salvo los marcadores AA:BB:CC:DD:EE:FF y XX:XX:XX:XX:XX:XX: la del
+#      DUT va en DUT_MAC de .env (2026-12-12).
+# Sin .env no se sube: sin él no se pueden revisar los puntos 2 y 3 del DUT.
 # Los patrones se leen de .env en cada ejecución y nunca se escriben en disco.
 # Activación (una vez por clon):  git config core.hooksPath scripts/git-hooks
 set -euo pipefail
@@ -38,7 +39,9 @@ if [ -f "$ROOT/.env" ]; then
         true   # un valor que no es URL no puede terminar el bucle en 1 (pipefail + set -e)
       done | sort -u > "$patterns"
 else
-  echo "pre-push: aviso — sin .env, solo se pasa gitleaks" >&2
+  # Sin .env no se pueden revisar la dirección del banco ni DUT_MAC: no se sube (2026-12-12;
+  # antes pasaba solo con gitleaks, visto al subir el PR #19 desde un worktree sin .env).
+  fail "falta .env (cópialo de .env.example y pon los valores reales)"
 fi
 
 checked=0
@@ -56,7 +59,11 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     # Contar, no `grep -q`: con pipefail, -q corta la tubería en el primer hallazgo,
     # git log muere por SIGPIPE (141) y el `if` leería «sin hallazgo» en un diff
     # de más de ~64 KB (H-74).
-    hits=$(set +o pipefail; git log -p --format='%B' $range | grep -F -c -f "$patterns" || true)
+    # Solo mensajes y líneas añadidas: quitar del repo una línea con un valor de .env (p. ej.
+    # la MAC del DUT del plan) es justo lo que se quiere, y ya está en el historial (no se
+    # reescribe; 2026-12-12, como villa-nodo-agua #81).
+    hits=$(set +o pipefail; { git log --format='%B' $range; git log -p --format= $range | grep '^+'; } \
+           | grep -F -c -f "$patterns" || true)
     [ "$hits" -eq 0 ] || fail "un valor de .env aparece en los commits que se suben ($range)"
   fi
   # MAC en las líneas añadidas (2026-12-07): ninguna MAC real, tampoco la del DUT. Solo pasan
