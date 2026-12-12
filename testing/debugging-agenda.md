@@ -23,3 +23,11 @@ la fecha, el commit y la evidencia, y la capacidad pasa a `yes`.
 | 4 | Home Assistant de prueba | `home-assistant-test` | Todavía no existe. Falta decidir dónde corre: en el Pi del banco o en el PC con Docker | Instancia levantada con la integración MQTT apuntando al broker del banco. Se publica a mano una configuración `…/config` retained y HA crea la entidad; se borra al terminar | el primer test que la necesita (JRN-01.5, Fase 2) | abierto — primero decidir dónde corre |
 | 5 | Termohigrómetro de referencia | `reference-instrument` | Existe, junto con sobres de calibración de HR del 33 % y del 75 %, pero no se ha contrastado y no constan ni el modelo ni la tolerancia | Contraste con cada sobre hasta que la lectura se estabilice: el error en el 33 % y en el 75 % queda dentro de la tolerancia del fabricante. Se anotan el modelo, la tolerancia y los errores medidos en la capacidad | el primer test que la necesita (NFR-SEN-01, Fase 2) | cerrado 2026-11-09 (H-77, FSD 0.9.7) — sensor interior WH32B de la WS-2000, ± 1 °C declarado de fábrica, resolución 0,1 °C y 1 % HR; prueba de la sal saturada: 75 % a 29,7 °C, corrección 0; sin punto del 33 % (sobres no llegados); temperatura sin contrastar (plan → capabilities.reference-instrument) |
 | 6 | Pre-releases `ota-test-*` del repositorio | `github-test-releases` | No se han publicado: faltan la versión B, la imagen que no alcanza OPERATIVO, la imagen para otro chip y la imagen truncada (FSD §22.0) | `gh release list` muestra los tags `ota-test-*` marcados como pre-release, y `gh release view` lista el asset de cada una | el primer test que la necesita (JRN-02, Fase 3); las imágenes las produce la CI cuando exista el código OTA | abierto |
+
+## Hallazgos de las herramientas del repo
+
+No son piezas del montaje ni cierran capacidades; quedan aquí para que no se repitan.
+
+| Fecha | Hallazgo | Arreglo | Estado |
+|---|---|---|---|
+| 2026-12-07 | El hook `scripts/git-hooks/pre-push` dejaba subir desde un worktree sin `.env`: solo pasaba gitleaks y no revisaba la dirección del banco ni las MAC del DUT (visto al subir el PR #19) | Sin `.env` el hook falla con «falta .env»; la MAC del SLOT1 sale del plan a `DUT_MAC` de `.env` (`.env.example` lleva el marcador) | arreglado en la rama `mac-slot1-a-env` (2026-12-12) |
