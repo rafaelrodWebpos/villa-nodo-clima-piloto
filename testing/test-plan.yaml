@@ -3224,6 +3224,21 @@ fsd_pending:   # no bloqueantes del checker de la puerta 01 sobre cf744e1 (FSD 0
       bench-operator-prompt sigue en yes aunque CR-TB-11 muestra que el aviso no
       devuelve la respuesta tras un USB remove/add, que es lo que hacen los cortes
       de la Fase 2 (revisar al empezar esos tests)
+  - id: RES-SHT41-ESPERA
+    origin: regla §7 Resiliencia del propietario (12-dic, a raíz de H-100 en nodo-agua); revisión sin cambio de código
+    text: >
+      components/sht41/sht41.c:49 espera vTaskDelay(pdMS_TO_TICKS(10) + 1) = 2 ticks (10 a 20 ms
+      reales con CONFIG_FREERTOS_HZ 100). La medida de alta repetibilidad del SHT41 tarda como
+      máximo 8,3 ms; la regla §7.1 pide ≥ 3 × = 25 ms. Hoy funciona, pero queda por debajo.
+      Arreglo: ≥ 30 ms (pdMS_TO_TICKS(30) + 1), con su prueba de host si aplica.
+  - id: RES-SHT41-REINTENTO
+    origin: regla §7 Resiliencia del propietario (12-dic, H-100)
+    text: >
+      main/main.c tarea_medicion: una lectura fallida del SHT41 pierde el minuto completo (sin
+      reintento) y cuenta en s_err_sensor; con expire_after de 180 s, tres fallos sueltos
+      seguidos dejan la entidad «no disponible» en HA. Arreglo (§7.2): 1-2 reintentos dentro del
+      ciclo (~100 ms) antes de contar el error, y la prueba de host con respuestas tardías y fallos
+      sueltos (§7.5).
 fsd_applied:
   - applied_in: 0.9.14
     id: G2-G6
