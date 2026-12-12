@@ -23,7 +23,7 @@ dut:
     chip: ESP32-S3 (QFN56), revisión v0.2
     features: Wi-Fi, BT 5 (LE), Dual Core + LP Core, 240MHz, Embedded PSRAM 8MB (AP_3v3)
     flash: 8MB detectados (fabricante c8, dispositivo 4017; quad por eFuse, 3,3 V)
-    mac: 3c:0f:02:f3:c6:d4
+    mac: XX:XX:XX:XX:XX:XX   # la real va en DUT_MAC de .env, nunca en el repo (2026-12-12)
     read_by: >
       esptool flash_id por RFC2217 desde la imagen del devcontainer
       (nodo-clima-piloto-dev, IDF v6.0.2), contrastado con POST /api/chip/info
