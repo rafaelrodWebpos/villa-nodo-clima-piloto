@@ -28,6 +28,10 @@ jobs:
         run: python3 tests/host/test_limite_espera.py
       - name: Reintento de las llamadas al banco ante cortes de red de la laptop (2026-11-21)
         run: python3 tests/host/test_reintento.py
+      - name: Horas de la evidencia en la zona de la casa con desfase (§1.6), con la máquina en UTC y en RD
+        run: |
+          TZ=UTC python3 tests/host/test_horas.py
+          TZ=America/Santo_Domingo python3 tests/host/test_horas.py
 
   test-plan:            # un plan que no carga pone la CI en rojo
     runs-on: ubuntu-latest

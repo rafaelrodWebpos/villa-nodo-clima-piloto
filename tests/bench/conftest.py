@@ -20,6 +20,7 @@ import pytest
 from testbench_driver import TestbenchDriver
 
 import grabado
+import horas
 import reintento
 import testbench_driver
 
@@ -139,7 +140,7 @@ def commit_under_test():
 
 @pytest.fixture(scope="session")
 def run_dir(commit_under_test):
-    stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    stamp = horas.sello()   # §1.6: hora de la casa con desfase, p. ej. 20261212T191503-0400
     d = REPO / "test-results" / f"{stamp}-{commit_under_test[:7]}"
     d.mkdir(parents=True, exist_ok=True)
     return d
