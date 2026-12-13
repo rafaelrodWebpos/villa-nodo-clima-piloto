@@ -626,6 +626,10 @@ tests:
       sincronizado por NTP
     impl: tests/bench/test_bench_plus.py::test_jrn_01_6_sntp_and_measures   # pone su propia precondición, como JRN-01.7
     status: successful
+    regression: >
+      2026-12-13, confirmación tras F-007 (pines del SHT41 corregidos): verde sobre la imagen
+      bench 0.0.0-8cd0429 (run CI 49166609316); sntp a 3,11 s de wifi_up, intervalo 59,99 s,
+      |ts − llegada| ≤ 0,25 s; test-results/20261213T173509-0400-1c6d28d/
     commit: 5b899fa
     date: 2026-11-08
     ci_run: 42495454952   # build.yml, workflow_dispatch variant=bench version=0.0.0-17dc543 (mismo firmware)
@@ -1715,7 +1719,8 @@ tests:
     regression: >
       regresión de la Fase 2 (H-53): verde sobre a2bc8e3 (imagen bench
       0.0.0-a2bc8e3, run CI 42365108439), 2026-11-07,
-      test-results/20261107T104237Z-a2bc8e3/
+      test-results/20261107T104237Z-a2bc8e3/. Confirmación tras F-007 (2026-12-13, imagen
+      bench 0.0.0-8cd0429, run CI 49166609316): ack=0x44 solo, test-results/20261213T173509-0400-1c6d28d/
     commit: 9f8d3f8
     date: 2026-11-06
     ci_run: 42295284731   # build.yml, workflow_dispatch variant=bench version=0.0.0-9f8d3f8
