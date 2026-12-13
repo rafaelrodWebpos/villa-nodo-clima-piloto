@@ -61,3 +61,26 @@ Resueltos: FR-SEN-03 (2026-11-08, TC-SEN-04, H-70); JRN-01.7 con la imagen nueva
   dejó como salvedad (2026-11-20). **Antes de la instalación (S2) hay que correr TC-WDT-01 de 24 h** con el
   firmware de v0.0.2, en un hueco del banco que no choque con AGUA.
 - **Estado:** pendiente; necesita 24 h de banco en el SLOT1, con el candado.
+
+## 2026-12-12 · ID real del nodo y una MAC vieja en el repo público (decisión)
+
+- **Contexto.** Al armar el escáner de datos de la casa (PR #23) salió que el **ID real del nodo
+  del SLOT1** (`clima-` + los 3 últimos bytes de su MAC, la de `DUT_MAC` en `.env`) está en el
+  árbol unas 18 600 veces, casi todo en `test-results/` (la evidencia del banco desde noviembre),
+  y en 93 commits del historial. También hay una MAC «de ejemplo» antigua en el **mensaje** del
+  commit 73ffe59 (no es la del SLOT1; parece de una placa Espressif). Ningún valor se copia aquí.
+- **Lo que ya queda hecho (PR #23).** La CI bloquea MAC, IP privadas e ID de nodo reales en
+  todo lo **nuevo**, y el barrido de la evidencia (`scripts/sin_mac.py`) tapa también el ID
+  (`clima-xxxxxx`), así que la evidencia nueva sale limpia. Lo viejo no se toca sin decisión.
+- **Opciones.**
+  1. **Tapar el árbol actual** (`python3 scripts/sin_mac.py test-results docs testing`, un PR de
+     evidencia) y dejar el historial como está. Barato y sin riesgo; el ID sigue en el historial
+     público y en los clones que ya existan. **(Recomendada.)** Si la placa del SLOT1 es la que se
+     instala en la villa, su ID ya se conoce; el riesgo es bajo (solo identifica la placa ante
+     alguien en el alcance de su Wi-Fi).
+  2. Opción 1 **más reescribir el historial** (`git filter-repo`) y forzar el push de main.
+     Borra datos y cambia todos los SHA (las etiquetas v0.0.1/v0.0.2, los PR y las referencias
+     del plan apuntan a SHA viejos); GitHub guarda cachés de los PR. Riesgo alto: solo con tu
+     autorización.
+  3. Dejarlo como está.
+- **Estado:** pendiente de decisión.

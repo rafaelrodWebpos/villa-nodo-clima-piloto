@@ -11,6 +11,7 @@ import unittest
 RAIZ = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ / "scripts" / "ci"))
 import datos_casa as dc  # noqa: E402
+import sin_mac  # noqa: E402  (scripts/, ya en sys.path por datos_casa)
 
 MAC_REAL = ":".join(["3c", "84", "27", "1a", "2b", "4d"])
 IP_CASA = ".".join(["192", "168", "68", "77"])
@@ -67,6 +68,23 @@ class Diff(unittest.TestCase):
 
     def test_mensaje_de_commit(self):
         self.assertEqual(dc.revisar_mensajes(f"Arreglo\n\nprobado en {IP_CASA}"), [("(mensaje de commit)", 3, ["IP"])])
+
+
+class Redactor(unittest.TestCase):
+    """El barrido de la evidencia (scripts/sin_mac.py) deja lo que el escáner acepta."""
+
+    def test_id_real_sale_tapado_y_el_ejemplo_queda(self):
+        t = sin_mac.sin_mac(f"boot: {ID_REAL} y villa/{ID_REAL.replace('clima', 'tab')}/x y clima-a1b2c3")
+        self.assertEqual(t, "boot: clima-xxxxxx y villa/tab-xxxxxx/x y clima-a1b2c3")
+        self.assertEqual(dc.hallazgos(t), [])
+
+    def test_mac_y_id_juntos(self):
+        t = sin_mac.sin_mac(f"{MAC_REAL} {ID_REAL}")
+        self.assertEqual(t, "XX:XX:XX:XX:XX:XX clima-xxxxxx")
+        self.assertEqual(dc.hallazgos(t), [])
+
+    def test_sha_corto_no_se_toca(self):
+        self.assertEqual(sin_mac.sin_mac("clima-9e7f13a build-9e7f13"), "clima-9e7f13a build-9e7f13")
 
 
 class Programa(unittest.TestCase):

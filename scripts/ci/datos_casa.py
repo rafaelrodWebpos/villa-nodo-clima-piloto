@@ -7,7 +7,7 @@ encuentra:
   * una IPv4 privada (10/8, 172.16/12, 192.168/16) o de CGNAT (100.64/10) fuera de la red
     genérica del AP del banco (192.168.4.0/24), de 127/8 y de las direcciones de red x.x.x.0;
   * un ID de nodo (<tipo>-<6 hex>, p. ej. clima-a1b2c3) que no sea uno de los ID inventados de
-    EJEMPLOS_ID: el real sale de la MAC del equipo.
+    EJEMPLOS_ID (en scripts/sin_mac.py): el real sale de la MAC del equipo.
 El nombre de la villa, el SSID y la dirección no están aquí, porque escribirlos en el repo sería
 justo la fuga: los revisa el paso de NODO_DENYLIST (secreto del repo) en ci.yml.
 
@@ -18,6 +18,7 @@ registros de la CI de un repo público los lee cualquiera).
 Uso:  python3 scripts/ci/datos_casa.py <base>..<head>     (dos puntos; en un PR, base = merge-base)
 """
 import ipaddress
+import pathlib
 import re
 import subprocess
 import sys
@@ -25,11 +26,9 @@ import sys
 MARCADORES_MAC = {"aa:bb:cc:dd:ee:ff"}          # XX:XX:… no es hexadecimal: nunca coincide
 MAC = re.compile(r"(?<![0-9A-Fa-f:-])(?:[0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}(?![0-9A-Fa-f:-])")
 IPV4 = re.compile(r"(?<![0-9.])(?:\d{1,3}\.){3}\d{1,3}(?![0-9]|\.\d)")
-TIPOS_NODO = ("clima", "agua", "seg", "seguridad", "tab", "tablero", "piscina", "sauna", "nodo")
-ID_NODO = re.compile(r"(?<![A-Za-z0-9_-])(?:" + "|".join(TIPOS_NODO) + r")-([0-9a-f]{6})(?![0-9A-Za-z_])")
-# ID inventados que ya usan la documentación y las pruebas. Uno nuevo se agrega aquí, y nunca
-# sale de un equipo real.
-EJEMPLOS_ID = {"a1b2c3", "ddeeff", "000bf0", "0a0b0c", "000000", "ffffff", "abcdef", "123456"}
+# Mismo patrón y mismos ID de ejemplo que el redactor de la evidencia (scripts/sin_mac.py).
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+from sin_mac import EJEMPLOS_ID, ID_NODO  # noqa: E402
 
 PRIVADAS = [ipaddress.ip_network(n) for n in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "100.64.0.0/10")]
 PERMITIDAS = [ipaddress.ip_network(n) for n in ("192.168.4.0/24", "127.0.0.0/8")]
@@ -52,7 +51,7 @@ def hallazgos(linea):
         tipos.append("MAC")
     if any(_ip_de_la_casa(m.group(0)) for m in IPV4.finditer(linea)):
         tipos.append("IP")
-    if any(m.group(1) not in EJEMPLOS_ID for m in ID_NODO.finditer(linea)):
+    if any(m.group(2) not in EJEMPLOS_ID for m in ID_NODO.finditer(linea)):
         tipos.append("ID de nodo")
     return tipos
 
