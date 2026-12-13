@@ -159,3 +159,17 @@ guardado como evidencia del test.
 
 **Necesita** bench-flash. Borrar la partición `nvs` (0x9000, 0x6000). El DUT
 arranca en PORTAL (T02).
+
+## Sensor que «no contesta»: primero los pines (P-009, 2026-12-13)
+
+Lección P-009 (bitácora de fallas del PM). El 13-dic el SHT41 de la ES32-1 dio NACK casi un día y
+se aparcó como falla del banco de juguete (regla 4.11). La causa era otra: SDA y SCL estaban un pin
+al lado (morado en IO3, amarillo en IO10, en vez de IO8 e IO9). El sensor de antes estaba bien.
+
+1. Ante «sensor no contesta», el **primer** paso es una foto del **reverso** de la placa (serigrafía
+   IO) y comparar cada cable con los pines del firmware. Va antes del tester, de cambiar cables y de
+   cambiar el sensor. Una foto en perspectiva del frente no sirve para contar pines.
+2. La regla 4.11 (aparcar) no se aplica hasta descartar un pin equivocado.
+3. La sonda `tests/target/i2c_probe` (TC-HW-05) lo señala sola: con ACK en 4 o más direcciones dice
+   «pin al aire o cable en otro pin» (`tests/bench/sonda_i2c.py`, prueba de host
+   `tests/host/test_sonda_i2c.py`). Con `ack=ninguno` pide la misma foto.

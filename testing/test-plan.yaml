@@ -280,16 +280,14 @@ capabilities:
       camino de ida en commissioning.forward_path; agenda fila 1 cerrada
   sht41-wiring:
     what: SHT41 en GPIO8/9, 100 kHz, dirección 0x44, con pull-ups (C-HW-04/05)
-    available: no
-    aparcada: >
-      cableado de dupont y protoboard del banco (F-007), aparcado por el propietario el
-      2026-12-13 (regla 4.11): la señal I²C del SHT41 ya pasó con equipo real el 2026-11-01
-      y el clima es CONFORT. Los tests que la necesitan quedan en xfail sin correr
-      (tests/bench/aparcadas.py); el cableado definitivo se prueba en la villa (A-34)
+    available: yes
     reason: >
-      13-dic: NACK en todas las lecturas con el sensor original y con uno nuevo; la sonda da
-      ack=ninguno con pull-ups internos y ACK falso en 33 direcciones con los externos
-      (test-results/20261213T125614-0400-e30ffd1/). Falla común al cableado, no al sensor
+      13-dic, F-007 RESUELTO: el NACK era de pines. SDA y SCL de la ES32-1 estaban un pin
+      al lado (morado en IO3, amarillo en IO10); el propietario los pasó a IO8/IO9 guiándose
+      por la serigrafía del reverso y la consola da «med: T=29.5 HR=68.2» con el SHT41 de
+      antes, que no estaba dañado. Se desaparca (el aparcado del 13-dic no aplicaba: P-009).
+      Antes: ack=ninguno con pull-ups internos y ACK falso en 33 direcciones con los externos
+      (test-results/20261213T125614-0400-e30ffd1/), firma de pin al aire
     observed: >
       2026-11-01, commit fd2dbf7, tests/target/i2c_probe en SLOT1, tras montar el propietario
       el SHT41 (3V3, GND, SDA=GPIO8, SCL=GPIO9; continuidad comprobada). El
@@ -628,6 +626,10 @@ tests:
       sincronizado por NTP
     impl: tests/bench/test_bench_plus.py::test_jrn_01_6_sntp_and_measures   # pone su propia precondición, como JRN-01.7
     status: successful
+    regression: >
+      2026-12-13, confirmación tras F-007 (pines del SHT41 corregidos): verde sobre la imagen
+      bench 0.0.0-8cd0429 (run CI 49166609316); sntp a 3,11 s de wifi_up, intervalo 59,99 s,
+      |ts − llegada| ≤ 0,25 s; test-results/20261213T173509-0400-1c6d28d/
     commit: 5b899fa
     date: 2026-11-08
     ci_run: 42495454952   # build.yml, workflow_dispatch variant=bench version=0.0.0-17dc543 (mismo firmware)
@@ -1717,7 +1719,8 @@ tests:
     regression: >
       regresión de la Fase 2 (H-53): verde sobre a2bc8e3 (imagen bench
       0.0.0-a2bc8e3, run CI 42365108439), 2026-11-07,
-      test-results/20261107T104237Z-a2bc8e3/
+      test-results/20261107T104237Z-a2bc8e3/. Confirmación tras F-007 (2026-12-13, imagen
+      bench 0.0.0-8cd0429, run CI 49166609316): ack=0x44 solo, test-results/20261213T173509-0400-1c6d28d/
     commit: 9f8d3f8
     date: 2026-11-06
     ci_run: 42295284731   # build.yml, workflow_dispatch variant=bench version=0.0.0-9f8d3f8

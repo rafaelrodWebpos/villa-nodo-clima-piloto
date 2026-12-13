@@ -10,6 +10,7 @@ import time
 import pytest
 
 from benchlib import _after_last_reset, _boot_capture, _lines, _parse_flash_args, case, esperar_lineas
+from sonda_i2c import diagnostico_acks
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 USB_C_HW_01 = {"303a:1001", "1a86:55d3"}     # USB-Serial/JTAG nativo y CH343 (un solo USB-C con hub)
@@ -105,9 +106,12 @@ def test_tc_hw_05_i2c_scan(testbench, dut_slot, firmware, run_dir, tmp_path):
         assert hasta is not None, "la sonda no llegó a «Init complete»"
         assert contado, "sin línea «i2c: scan sda=8 scl=9 hz=100000 …» (E12)"
         acks = re.search(r"ack=(\S+)", contado).group(1)
-        assert acks != "ninguno" and "0x44" in acks.split(","), f"ack={acks}: el SHT41 no responde en 0x44 (C-HW-04/05)"
-        # Solo el SHT41 cuelga del bus: un ACK en otras direcciones es ruido o un contacto que
-        # cae y vuelve (13-dic: 33 direcciones «contestaron» en patrón regular, 0x44 entre ellas,
-        # y el sensor seguía en NACK). Antes esto pasaba en falso.
-        assert acks.split(",") == ["0x44"], f"ack={acks}: ACK en direcciones que no existen; bus con ruido o contacto intermitente"
+        lista = [] if acks == "ninguno" else acks.split(",")
+        aviso = diagnostico_acks(lista)
+        if aviso:
+            c.note(f"- diagnóstico: {aviso}")
+        assert "0x44" in lista, f"ack={acks}: el SHT41 no responde en 0x44 (C-HW-04/05)" + (f"; {aviso}" if aviso else "")
+        # Solo el SHT41 cuelga del bus: un ACK en otras direcciones no es un dispositivo real.
+        # Antes esto pasaba en falso (13-dic: 33 direcciones «contestaron», 0x44 entre ellas).
+        assert lista == ["0x44"], f"ack={acks}: ACK en direcciones que no existen; " + (aviso or "bus con ruido o contacto intermitente")
         c.passed(f"escaneo con pull-ups externos: ack={acks}")

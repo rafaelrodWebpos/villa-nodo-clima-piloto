@@ -57,12 +57,13 @@ class Aparcadas(unittest.TestCase):
         self.assertEqual(set(r), {"tests/bench/test_a.py::test_uno", "tests/bench/test_b.py::test_tres"})
         self.assertEqual(r["tests/bench/test_a.py::test_uno"][:2], ("T-1", "cable-a"))
 
-    def test_plan_real_sht41_aparcado(self):
+    def test_plan_real_sht41_desaparcado(self):
+        # F-007 resuelto (13-dic): era un pin equivocado, no el banco (P-009). Ningún test del
+        # SHT41 va a xfail; el mecanismo sigue probado con el PLAN de arriba.
         r = aparcadas.leer(RAIZ / "testing" / "test-plan.yaml")
-        self.assertIn("tests/bench/test_bench_plus.py::test_jrn_01_6_sntp_and_measures", r)
-        self.assertIn("tests/bench/test_hw.py::test_tc_hw_05_i2c_scan", r)
-        self.assertTrue(all(cap == "sht41-wiring" for _, cap, _ in r.values()))
-        self.assertNotIn("tests/bench/test_jrn01.py::test_jrn_01_0_flash_ci_image", r)
+        self.assertNotIn("tests/bench/test_bench_plus.py::test_jrn_01_6_sntp_and_measures", r)
+        self.assertNotIn("tests/bench/test_hw.py::test_tc_hw_05_i2c_scan", r)
+        self.assertFalse(any(cap == "sht41-wiring" for _, cap, _ in r.values()))
 
     def test_sin_aparcadas_nada(self):
         self.assertEqual(aparcadas.tests_aparcados(PLAN.replace("aparcada", "nota")), {})
