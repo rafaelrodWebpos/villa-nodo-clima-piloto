@@ -1,0 +1,26 @@
+# Dependabot solo para avisos de seguridad (decisión del 12-dic-2026), sin auto-merge.
+# open-pull-requests-limit: 0 apaga las actualizaciones de versión: solo quedan los avisos y,
+# si están activadas en el repo, los PR de seguridad, que se revisan y unen a mano con la CI en verde.
+# ESP-IDF y los componentes de idf_component.yml no los cubre Dependabot: se siguen a mano.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+  - package-ecosystem: pip
+    directory: /scripts/ci
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+  - package-ecosystem: pip
+    directory: /tests/bench
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+  - package-ecosystem: docker
+    directory: /.devcontainer
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
