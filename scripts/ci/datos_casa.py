@@ -6,7 +6,7 @@ encuentra:
   * una MAC real: solo pasan los marcadores AA:BB:CC:DD:EE:FF (ejemplo) y XX:XX:XX:XX:XX:XX;
   * una IPv4 privada (10/8, 172.16/12, 192.168/16) o de CGNAT (100.64/10) fuera de la red
     genérica del AP del banco (192.168.4.0/24), de 127/8 y de las direcciones de red x.x.x.0;
-  * un ID de nodo (<tipo>-<6 hex>, p. ej. clima-a1b2c3) que no sea uno de los ID inventados de
+  * un ID de nodo (<tipo>-<6 hex> o <tipo>_<6 hex>, p. ej. clima-a1b2c3) que no sea uno de los ID inventados de
     EJEMPLOS_ID (en scripts/sin_mac.py): el real sale de la MAC del equipo.
 El nombre de la villa, el SSID y la dirección no están aquí, porque escribirlos en el repo sería
 justo la fuga: los revisa el paso de NODO_DENYLIST (secreto del repo) en ci.yml.
@@ -51,7 +51,7 @@ def hallazgos(linea):
         tipos.append("MAC")
     if any(_ip_de_la_casa(m.group(0)) for m in IPV4.finditer(linea)):
         tipos.append("IP")
-    if any(m.group(2) not in EJEMPLOS_ID for m in ID_NODO.finditer(linea)):
+    if any(m.group(3) not in EJEMPLOS_ID for m in ID_NODO.finditer(linea)):
         tipos.append("ID de nodo")
     return tipos
 

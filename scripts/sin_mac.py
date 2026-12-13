@@ -4,7 +4,8 @@ de ella (2026-12-12: lo bloquea scripts/ci/datos_casa.py).
 
 sin_mac(texto) cambia toda MAC (con «:» o «-») por XX:XX:XX:XX:XX:XX; solo se deja el
 marcador de ejemplo AA:BB:CC:DD:EE:FF. También cambia todo ID de nodo (<tipo>-<6 hex>, p. ej.
-clima-a1b2c3) que no sea uno de los inventados de EJEMPLOS_ID por <tipo>-xxxxxx. Como programa, limpia en su sitio los archivos de
+clima-a1b2c3, o clima_a1b2c3 en un entity_id de HA) que no sea uno de los inventados de
+EJEMPLOS_ID por <tipo>-xxxxxx (o <tipo>_xxxxxx). Como programa, limpia en su sitio los archivos de
 texto de las rutas dadas (archivos o carpetas, p. ej. test-results/):
 
     python3 scripts/sin_mac.py test-results
@@ -18,7 +19,9 @@ EJEMPLO = "aa:bb:cc:dd:ee:ff"
 MAC = re.compile(r"(?<![0-9A-Fa-f:-])(?:[0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}(?![0-9A-Fa-f:-])")
 # ID de nodo: el mismo patrón y los mismos ejemplos que usa el escáner de la CI.
 TIPOS_NODO = ("clima", "agua", "seg", "seguridad", "tab", "tablero", "piscina", "sauna", "nodo")
-ID_NODO = re.compile(r"(?<![A-Za-z0-9_-])(" + "|".join(TIPOS_NODO) + r")-([0-9a-f]{6})(?![0-9A-Za-z])")
+# Con «-» (ID, tópicos, unique_id) o con «_» (entity_id de HA: sensor.clima_<id>_temperatura;
+# AGUA lo vio escaparse en su #95, 13-dic). Grupos: 1 tipo, 2 separador, 3 los 6 hex.
+ID_NODO = re.compile(r"(?<![A-Za-z0-9_-])(" + "|".join(TIPOS_NODO) + r")([-_])([0-9a-f]{6})(?![0-9A-Za-z])")
 # ID inventados que ya usan la documentación y las pruebas. Uno nuevo se agrega aquí, y nunca
 # sale de un equipo real.
 EJEMPLOS_ID = {"a1b2c3", "ddeeff", "000bf0", "0a0b0c", "000000", "ffffff", "abcdef", "123456"}
@@ -26,7 +29,8 @@ EJEMPLOS_ID = {"a1b2c3", "ddeeff", "000bf0", "0a0b0c", "000000", "ffffff", "abcd
 
 def sin_mac(texto):
     texto = MAC.sub(lambda m: m.group(0) if m.group(0).lower().replace("-", ":") == EJEMPLO else MARCA, texto)
-    return ID_NODO.sub(lambda m: m.group(0) if m.group(2) in EJEMPLOS_ID else m.group(1) + "-xxxxxx", texto)
+    return ID_NODO.sub(lambda m: m.group(0) if m.group(3) in EJEMPLOS_ID else m.group(1) + m.group(2) + "xxxxxx",
+                       texto)
 
 
 def limpiar(rutas):

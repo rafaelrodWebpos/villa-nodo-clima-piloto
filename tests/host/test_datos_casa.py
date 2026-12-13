@@ -50,6 +50,17 @@ class Linea(unittest.TestCase):
         # el unique_id de las entidades de HA es <id>_<medida> (visto en test-results el 12-dic)
         self.assertEqual(dc.hallazgos(f'"unique_id":"{ID_REAL}_temperatura"'), ["ID de nodo"])
 
+    def test_entity_id_de_ha_con_guion_bajo_falla(self):
+        # HA cambia «-» por «_» en el entity_id (AGUA #95, 13-dic)
+        v = ID_REAL.replace("-", "_")
+        for linea in (f"sensor.{v}_temperatura", f"{v}", f"binary_sensor.{v.replace('clima', 'agua')}_fuga"):
+            self.assertEqual(dc.hallazgos(linea), ["ID de nodo"], linea)
+
+    def test_entity_id_de_ejemplo_y_palabras_con_guion_bajo_pasan(self):
+        for linea in ("sensor.clima_a1b2c3_temperatura", "clima_zona1", "sensor.clima_sala_humedad",
+                      "mi_clima_9e7f13", "clima_9e7f13a"):
+            self.assertEqual(dc.hallazgos(linea), [], linea)
+
     def test_id_de_ejemplo_pasa(self):
         self.assertEqual(dc.hallazgos("villa/clima-a1b2c3/estado tab-0a0b0c clima-ddeeff"), [])
 
@@ -89,6 +100,12 @@ class Redactor(unittest.TestCase):
 
     def test_unique_id_de_ha_sale_tapado(self):
         self.assertEqual(sin_mac.sin_mac(f"{ID_REAL}_humedad"), "clima-xxxxxx_humedad")
+
+    def test_entity_id_de_ha_sale_tapado_con_su_guion_bajo(self):
+        v = ID_REAL.replace("-", "_")
+        t = sin_mac.sin_mac(f"sensor.{v}_temperatura")
+        self.assertEqual(t, "sensor.clima_xxxxxx_temperatura")
+        self.assertEqual(dc.hallazgos(t), [])
 
     def test_sha_corto_no_se_toca(self):
         self.assertEqual(sin_mac.sin_mac("clima-9e7f13a build-9e7f13"), "clima-9e7f13a build-9e7f13")
