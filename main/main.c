@@ -42,6 +42,7 @@
 #include "identidad.h"
 #include "medicion.h"
 #include "sht41.h"
+#include "autoprueba.h"
 #include "conectividad_sta.h"
 #include "conectividad_vigia.h"
 #include "ota_descarga.h"
@@ -916,12 +917,34 @@ static void ejecutar(con_estado_t origen, con_evento_t ev, con_transicion_t t)
  * `status` (§9.3, Fase 2). */
 #define PERIODO_MEDIDA_MS 60000
 
+/* Autoprueba (decisión del propietario del 12-dic, punto 11; formato común con nodo-agua):
+ * al arrancar y cada hora, «autoprueba: v=1 motivo=… res=… sht41=…». Va en esta tarea,
+ * la única que usa el I²C del SHT41, a partir de la lectura del ciclo; si esa falla o no
+ * tiene sentido, hasta AP_INTENTOS lecturas (§7.2) antes de declarar falla. Los reintentos
+ * no cambian la medida del ciclo ni sus contadores. */
+static ap_reloj_t s_ap;
+
+static void autoprueba(sht41_resultado_t r, float t, float hr)
+{
+    ap_motivo_t motivo;
+    if (!ap_toca(&s_ap, (uint64_t)(esp_timer_get_time() / 1000), &motivo)) return;
+    for (int i = 1; i < AP_INTENTOS && ap_falla_sht41(r, t, hr) != NULL; i++) {
+        vTaskDelay(pdMS_TO_TICKS(AP_REINTENTO_MS) + 1);
+        r = sht41_leer(&t, &hr);
+    }
+    char linea[AP_LINEA_MAX];
+    ap_linea(linea, sizeof linea, motivo, r, t, hr);
+    if (ap_falla_sht41(r, t, hr) == NULL) ESP_LOGI("autoprueba", "%s", linea);
+    else                                  ESP_LOGW("autoprueba", "%s", linea);
+}
+
 static void tarea_medicion(void *arg)
 {
     (void)arg;
     ESP_ERROR_CHECK(esp_task_wdt_add(NULL));                 /* NFR-WDT-01: tarea de medición */
     esp_err_t e = sht41_iniciar();
     if (e != ESP_OK) ESP_LOGE(TAG, "sht41: bus no iniciado (%s)", esp_err_to_name(e));
+    ap_iniciar(&s_ap);
     TickType_t ultimo = xTaskGetTickCount();
     for (;;) {
         float t = 0, hr = 0;
@@ -934,6 +957,7 @@ static void tarea_medicion(void *arg)
         med_linea(linea, sizeof linea, &m, sht41_motivo(r));
         if (m.valida) ESP_LOGI(TAG, "%s", linea);             /* E3 */
         else          ESP_LOGW(TAG, "%s", linea);
+        autoprueba(r, t, hr);                                  /* salud del hardware (12-dic) */
         /* FR-MQTT-08: en OPERATIVO, medidas y status en cada ciclo. Se mira el
          * estado con s_lock y se publica sin él (el cliente puede estar
          * esperando a la tarea del gestor). */

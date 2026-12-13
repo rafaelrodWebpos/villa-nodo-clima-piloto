@@ -3239,6 +3239,16 @@ fsd_pending:   # no bloqueantes del checker de la puerta 01 sobre cf744e1 (FSD 0
       seguidos dejan la entidad «no disponible» en HA. Arreglo (§7.2): 1-2 reintentos dentro del
       ciclo (~100 ms) antes de contar el error, y la prueba de host con respuestas tardías y fallos
       sueltos (§7.5).
+  - id: AUTOPRUEBA-LINEA
+    origin: decisión del propietario del 12-dic (punto 11 del «revisa todo», salud del hardware, parte B); formato común con nodo-agua acordado el 13-dic
+    text: >
+      §18: nueva línea de consola con la etiqueta «autoprueba», al arrancar y cada hora:
+      «autoprueba: v=1 motivo=arranque|hora res=ok|falla sht41=ok:t<°C>_hr<%>|falla:nack|timeout|crc|rango».
+      Rango físico del SHT41: T −40…125 °C, HR 0…100 %. Hasta 3 lecturas, 100 ms entre una y
+      otra, antes de declarar falla (§7.2); los reintentos no cambian la medida del ciclo. Sin ID,
+      MAC, IP ni SSID. Firmware y pruebas de host en el PR de la autoprueba (components/autoprueba,
+      tests/host/test_autoprueba.c); falta su fila TC y la prueba de banco que lea la línea por
+      /api/serial/output.
 fsd_applied:
   - applied_in: 0.9.14
     id: G2-G6
