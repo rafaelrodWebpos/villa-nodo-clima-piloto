@@ -135,3 +135,13 @@ Resueltos: FR-SEN-03 (2026-11-08, TC-SEN-04, H-70); JRN-01.7 con la imagen nueva
   - El escaneo da `ack=ninguno` en GPIO8/9, y también con SDA y SCL cruzados. **Ningún dispositivo contesta en el bus**, no es solo 0x44. La prueba marcó FAIL además porque la sonda no llegó a «Init complete»; la imagen de la CI se volvió a grabar (paso `finally`).
 - **Lectura:** con las líneas en alto y nadie que conteste, lo más probable es que el SHT41 no tenga GND, que no tenga 3,3 V en su pata VDD, o que SDA y SCL no lleguen a sus patas. Si los tres están bien, el sensor está dañado.
 - **Próximo paso (físico, del propietario):** medir con el tester en las patas del SHT41 (VDD contra GND ≈ 3,3 V) y la continuidad de GND, SDA (GPIO8) y SCL (GPIO9) desde la ES32-1 hasta el sensor. Antes de dar el paso exacto hace falta la foto del protoboard. Hasta entonces no se corren pruebas de la ES32-1.
+
+## 2026-12-13, 1:10 p. m. · SHT41 nuevo en la ES32-1: sigue en NACK, la falla es común a los dos sensores
+
+- **Qué se hizo:** el propietario puso un SHT41 nuevo en la ES32-1, con los mismos 4 cables (VIN rojo, GND negro, SCL amarillo, SDA azul; 3Vo libre). Del lado de la ES32-1 no se tocó nada. Corrida con el candado: la sonda TC-HW-05 y JRN-01.0–01.6 con la imagen `1be835d` (evidencia en `test-results/20261213T125614-0400-e30ffd1/`).
+- **Resultado:**
+  - Las 9 autopruebas dan `res=falla sht41=falla:nack` y todas las mediciones dan `nack`. JRN-01.6 falla.
+  - Con los pull-ups internos, la sonda da `ack=ninguno`. Con solo los externos, «contestan» 33 direcciones en un patrón regular (0x0a, 0x0d, 0x11… 0x75). Eso no son dispositivos: es ruido o un contacto que cae y vuelve en SDA o SCL.
+- **Conclusión:** como fallan igual el sensor viejo y el nuevo, la causa está en lo que comparten: el protoboard, los cables amarillo y azul, el negro (GND), o las patas GPIO8, GPIO9 o GND de la ES32-1. **No se anota «sensor dañado» en F-007.**
+- **Prueba corregida:** TC-HW-05 daba PASSED si 0x44 aparecía en cualquier lista de ACK. Ahora exige que conteste solo 0x44, como en el cierre de la puerta 03 (2026-11-01). El PASSED de esta corrida no vale.
+- **Próximo paso (físico):** foto del protoboard y de las patas de la ES32-1 donde llegan los cables amarillo, azul y negro. Con ella, un paso con el tester: continuidad de cada cable desde la pata de la ES32-1 hasta la del SHT41, y VIN contra GND ≈ 3,3 V en el sensor.

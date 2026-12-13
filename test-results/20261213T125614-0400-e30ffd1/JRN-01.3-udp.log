@@ -1,0 +1,252 @@
+I (26753) nodo: UDP logging -> 192.168.4.1:5555
+I (26753) nodo: udplog: descartadas=0 reintentadas=0 cola_llena=0
+I (26753) esp_netif_handlers: sta ip: 192.168.4.11, mask: 255.255.255.0, gw: 192.168.4.1
+I (7662) nodo: UDP logging -> 192.168.4.1:5555
+I (7662) nodo: udplog: descartadas=0 reintentadas=0 cola_llena=0
+I (7662) esp_netif_handlers: sta ip: 192.168.4.11, mask: 255.255.255.0, gw: 192.168.4.1
+I (7662) nodo: con: CONECTANDO_WIFI -> CONECTANDO_BROKER (wifi_up)
+I (7672) wifi:<ba-add>idx:1 (ifx:0, XX:XX:XX:XX:XX:XX), tid:0, ssn:2, winSize:64
+I (7682) nodo: mqtt: intento 1
+E (7692) esp-tls: [sock=55] delayed connect error: Connection reset by peer
+E (7692) transport_base: Failed to open a new connection: 32772
+E (7692) mqtt_client: Error transport connect
+I (7702) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (mqtt_down)
+I (8162) nodo: sntp: inicio pool.ntp.org
+I (8702) nodo: mqtt: intento 2
+I (8702) mqtt_client: Client force reconnect requested
+I (8702) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (backoff)
+E (8792) esp-tls: [sock=55] delayed connect error: Connection reset by peer
+E (8792) transport_base: Failed to open a new connection: 32772
+E (8792) mqtt_client: Error transport connect
+I (8802) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (mqtt_down)
+I (5033) nodo: UDP logging -> 192.168.4.1:5555
+I (5033) nodo: udplog: descartadas=0 reintentadas=0 cola_llena=0
+I (5033) wifi:<ba-add>idx:1 (ifx:0, XX:XX:XX:XX:XX:XX), tid:0, ssn:2, winSize:64
+I (5033) esp_netif_handlers: sta ip: 192.168.4.11, mask: 255.255.255.0, gw: 192.168.4.1
+I (5043) nodo: con: CONECTANDO_WIFI -> CONECTANDO_BROKER (wifi_up)
+I (5053) nodo: mqtt: intento 1
+E (5053) esp-tls: [sock=55] delayed connect error: Connection reset by peer
+E (5063) transport_base: Failed to open a new connection: 32772
+E (5063) mqtt_client: Error transport connect
+I (5073) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (mqtt_down)
+I (5543) nodo: sntp: inicio pool.ntp.org
+I (6073) nodo: mqtt: intento 2
+I (6073) mqtt_client: Client force reconnect requested
+I (6073) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (backoff)
+E (6073) esp-tls: [sock=55] delayed connect error: Connection reset by peer
+E (6083) transport_base: Failed to open a new connection: 32772
+E (6083) mqtt_client: Error transport connect
+I (6093) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (mqtt_down)
+I (8093) nodo: mqtt: intento 3
+I (8093) mqtt_client: Client force reconnect requested
+I (8093) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (backoff)
+E (8093) esp-tls: [sock=55] delayed connect error: Connection reset by peer
+E (8103) transport_base: Failed to open a new connection: 32772
+E (8103) mqtt_client: Error transport connect
+I (8113) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (mqtt_down)
+I (12113) nodo: mqtt: intento 4
+I (12113) mqtt_client: Client force reconnect requested
+I (12113) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (backoff)
+E (12123) esp-tls: [sock=55] delayed connect error: Connection reset by peer
+E (12123) transport_base: Failed to open a new connection: 32772
+E (12123) mqtt_client: Error transport connect
+I (12133) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (mqtt_down)
+I (15543) nodo: sntp: inicio pool.ntp.org
+I (20133) nodo: mqtt: intento 5
+I (20133) mqtt_client: Client force reconnect requested
+I (20133) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (backoff)
+E (20133) esp-tls: [sock=55] delayed connect error: Connection reset by peer
+E (20143) transport_base: Failed to open a new connection: 32772
+E (20143) mqtt_client: Error transport connect
+I (20153) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (mqtt_down)
+I (25543) nodo: sntp: inicio pool.ntp.org
+W (35543) nodo: sntp: fallo
+I (35543) nodo: sntp: inicio pool.ntp.org
+I (36153) nodo: mqtt: intento 6
+I (36153) mqtt_client: Client force reconnect requested
+I (36153) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (backoff)
+E (36163) esp-tls: [sock=55] delayed connect error: Connection reset by peer
+E (36163) transport_base: Failed to open a new connection: 32772
+E (36163) mqtt_client: Error transport connect
+I (36173) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (mqtt_down)
+I (45543) nodo: sntp: inicio pool.ntp.org
+I (55553) nodo: sntp: inicio pool.ntp.org
+W (60473) nodo: med: invalida (nack)
+W (65553) nodo: sntp: fallo
+I (65553) nodo: sntp: inicio pool.ntp.org
+I (68173) nodo: mqtt: intento 7
+I (68173) mqtt_client: Client force reconnect requested
+I (68173) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (backoff)
+E (68193) esp-tls: [sock=55] delayed connect error: Connection reset by peer
+E (68193) transport_base: Failed to open a new connection: 32772
+E (68193) mqtt_client: Error transport connect
+I (68193) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (mqtt_down)
+I (75553) nodo: sntp: inicio pool.ntp.org
+I (85553) nodo: sntp: inicio pool.ntp.org
+W (95553) nodo: sntp: fallo
+I (95553) nodo: sntp: inicio pool.ntp.org
+I (105553) nodo: sntp: inicio pool.ntp.org
+I (115553) nodo: sntp: inicio pool.ntp.org
+W (120473) nodo: med: invalida (nack)
+W (125553) nodo: sntp: fallo
+I (125553) nodo: sntp: inicio pool.ntp.org
+I (128193) nodo: mqtt: intento 8
+I (128203) mqtt_client: Client force reconnect requested
+I (128203) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (backoff)
+E (128373) esp-tls: [sock=55] delayed connect error: Connection reset by peer
+E (128373) transport_base: Failed to open a new connection: 32772
+E (128373) mqtt_client: Error transport connect
+I (128383) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (mqtt_down)
+I (135553) nodo: sntp: inicio pool.ntp.org
+I (145553) nodo: sntp: inicio pool.ntp.org
+W (155553) nodo: sntp: fallo
+I (155553) nodo: sntp: inicio pool.ntp.org
+I (165553) nodo: sntp: inicio pool.ntp.org
+I (175553) nodo: sntp: inicio pool.ntp.org
+W (180473) nodo: med: invalida (nack)
+W (185563) nodo: sntp: fallo
+I (185563) nodo: sntp: inicio pool.ntp.org
+I (188383) nodo: mqtt: intento 9
+I (188383) mqtt_client: Client force reconnect requested
+I (188383) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (backoff)
+E (188513) esp-tls: [sock=55] delayed connect error: Connection reset by peer
+E (188513) transport_base: Failed to open a new connection: 32772
+E (188513) mqtt_client: Error transport connect
+I (188523) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (mqtt_down)
+I (15943) nodo: UDP logging -> 192.168.4.1:5555
+I (15943) nodo: udplog: descartadas=0 reintentadas=0 cola_llena=0
+I (15943) esp_netif_handlers: sta ip: 192.168.4.11, mask: 255.255.255.0, gw: 192.168.4.1
+I (15943) nodo: con: CONECTANDO_WIFI -> CONECTANDO_BROKER (wifi_up)
+I (15953) wifi:<ba-add>idx:1 (ifx:0, XX:XX:XX:XX:XX:XX), tid:0, ssn:2, winSize:64
+I (15963) nodo: mqtt: intento 1
+I (16003) nodo: con: CONECTANDO_BROKER -> OPERATIVO (mqtt_up)
+I (16443) nodo: sntp: inicio pool.ntp.org
+I (26453) nodo: sntp: inicio pool.ntp.org
+I (28273) nodo: UDP logging -> 192.168.4.1:5555
+I (15963) nodo: UDP logging -> 192.168.4.1:5555
+I (15963) nodo: udplog: descartadas=0 reintentadas=0 cola_llena=0
+I (15963) esp_netif_handlers: sta ip: 192.168.4.11, mask: 255.255.255.0, gw: 192.168.4.1
+I (15963) nodo: con: CONECTANDO_WIFI -> CONECTANDO_BROKER (wifi_up)
+I (15963) wifi:<ba-add>idx:1 (ifx:0, XX:XX:XX:XX:XX:XX), tid:0, ssn:2, winSize:64
+I (15983) nodo: mqtt: intento 1
+I (16023) nodo: con: CONECTANDO_BROKER -> OPERATIVO (mqtt_up)
+I (16463) nodo: sntp: inicio pool.ntp.org
+I (18873) nodo: sntp: sincronizado ts=1797180290
+W (60473) nodo: med: invalida (nack)
+W (120473) nodo: med: invalida (nack)
+I (26723) nodo: UDP logging -> 192.168.4.1:5555
+I (26723) nodo: udplog: descartadas=0 reintentadas=0 cola_llena=0
+I (26723) esp_netif_handlers: sta ip: 192.168.4.11, mask: 255.255.255.0, gw: 192.168.4.1
+I (26733) wifi:<ba-add>idx:1 (ifx:0, XX:XX:XX:XX:XX:XX), tid:0, ssn:2, winSize:64
+I (7702) nodo: UDP logging -> 192.168.4.1:5555
+I (7702) nodo: udplog: descartadas=0 reintentadas=0 cola_llena=0
+I (7702) esp_netif_handlers: sta ip: 192.168.4.11, mask: 255.255.255.0, gw: 192.168.4.1
+I (7702) wifi:<ba-add>idx:1 (ifx:0, XX:XX:XX:XX:XX:XX), tid:0, ssn:2, winSize:64
+I (7712) nodo: con: CONECTANDO_WIFI -> CONECTANDO_BROKER (wifi_up)
+I (7722) nodo: mqtt: intento 1
+E (7722) esp-tls: [sock=55] delayed connect error: Connection reset by peer
+E (7732) transport_base: Failed to open a new connection: 32772
+E (7732) mqtt_client: Error transport connect
+I (7742) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (mqtt_down)
+I (8212) nodo: sntp: inicio pool.ntp.org
+I (8742) nodo: mqtt: intento 2
+I (8742) mqtt_client: Client force reconnect requested
+I (8742) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (backoff)
+E (8752) esp-tls: [sock=55] delayed connect error: Connection reset by peer
+E (8752) transport_base: Failed to open a new connection: 32772
+E (8752) mqtt_client: Error transport connect
+I (8762) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (mqtt_down)
+I (5033) nodo: UDP logging -> 192.168.4.1:5555
+I (5033) nodo: udplog: descartadas=0 reintentadas=0 cola_llena=0
+I (5033) esp_netif_handlers: sta ip: 192.168.4.11, mask: 255.255.255.0, gw: 192.168.4.1
+I (5033) nodo: con: CONECTANDO_WIFI -> CONECTANDO_BROKER (wifi_up)
+I (5033) wifi:<ba-add>idx:1 (ifx:0, XX:XX:XX:XX:XX:XX), tid:0, ssn:2, winSize:64
+I (5053) nodo: mqtt: intento 1
+E (5063) esp-tls: [sock=55] delayed connect error: Connection reset by peer
+E (5063) transport_base: Failed to open a new connection: 32772
+E (5063) mqtt_client: Error transport connect
+I (5063) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (mqtt_down)
+I (5533) nodo: sntp: inicio pool.ntp.org
+I (6063) nodo: mqtt: intento 2
+I (6073) mqtt_client: Client force reconnect requested
+I (6073) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (backoff)
+E (6073) esp-tls: [sock=55] delayed connect error: Connection reset by peer
+E (6083) transport_base: Failed to open a new connection: 32772
+E (6083) mqtt_client: Error transport connect
+I (6093) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (mqtt_down)
+I (8093) nodo: mqtt: intento 3
+I (8093) mqtt_client: Client force reconnect requested
+I (8093) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (backoff)
+E (8093) esp-tls: [sock=55] delayed connect error: Connection reset by peer
+E (8103) transport_base: Failed to open a new connection: 32772
+E (8103) mqtt_client: Error transport connect
+I (8113) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (mqtt_down)
+I (12113) nodo: mqtt: intento 4
+I (12113) mqtt_client: Client force reconnect requested
+I (12113) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (backoff)
+E (12113) esp-tls: [sock=55] delayed connect error: Connection reset by peer
+E (12123) transport_base: Failed to open a new connection: 32772
+E (12123) mqtt_client: Error transport connect
+I (12133) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (mqtt_down)
+I (15533) nodo: sntp: inicio pool.ntp.org
+I (20133) nodo: mqtt: intento 5
+I (20133) mqtt_client: Client force reconnect requested
+I (20133) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (backoff)
+E (20133) esp-tls: [sock=55] delayed connect error: Connection reset by peer
+E (20143) transport_base: Failed to open a new connection: 32772
+E (20143) mqtt_client: Error transport connect
+I (20153) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (mqtt_down)
+I (25533) nodo: sntp: inicio pool.ntp.org
+W (35543) nodo: sntp: fallo
+I (35543) nodo: sntp: inicio pool.ntp.org
+I (36153) nodo: mqtt: intento 6
+I (36153) mqtt_client: Client force reconnect requested
+I (36153) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (backoff)
+E (36163) esp-tls: [sock=55] delayed connect error: Connection reset by peer
+E (36163) transport_base: Failed to open a new connection: 32772
+E (36163) mqtt_client: Error transport connect
+I (36173) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (mqtt_down)
+I (45543) nodo: sntp: inicio pool.ntp.org
+I (55543) nodo: sntp: inicio pool.ntp.org
+W (60473) nodo: med: invalida (nack)
+W (65543) nodo: sntp: fallo
+I (65543) nodo: sntp: inicio pool.ntp.org
+I (68173) nodo: mqtt: intento 7
+I (68173) mqtt_client: Client force reconnect requested
+I (68173) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (backoff)
+E (68183) esp-tls: [sock=55] delayed connect error: Connection reset by peer
+E (68183) transport_base: Failed to open a new connection: 32772
+E (68183) mqtt_client: Error transport connect
+I (68193) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (mqtt_down)
+I (75543) nodo: sntp: inicio pool.ntp.org
+I (85543) nodo: sntp: inicio pool.ntp.org
+W (95543) nodo: sntp: fallo
+I (95543) nodo: sntp: inicio pool.ntp.org
+I (105543) nodo: sntp: inicio pool.ntp.org
+I (115543) nodo: sntp: inicio pool.ntp.org
+W (120473) nodo: med: invalida (nack)
+W (125543) nodo: sntp: fallo
+I (125543) nodo: sntp: inicio pool.ntp.org
+I (128193) nodo: mqtt: intento 8
+I (128193) mqtt_client: Client force reconnect requested
+I (128193) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (backoff)
+E (128203) esp-tls: [sock=55] delayed connect error: Connection reset by peer
+E (128203) transport_base: Failed to open a new connection: 32772
+E (128213) mqtt_client: Error transport connect
+I (128213) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (mqtt_down)
+I (135543) nodo: sntp: inicio pool.ntp.org
+I (145543) nodo: sntp: inicio pool.ntp.org
+W (155543) nodo: sntp: fallo
+I (155543) nodo: sntp: inicio pool.ntp.org
+I (165543) nodo: sntp: inicio pool.ntp.org
+I (175553) nodo: sntp: inicio pool.ntp.org
+W (180473) nodo: med: invalida (nack)
+W (185553) nodo: sntp: fallo
+I (185553) nodo: sntp: inicio pool.ntp.org
+I (188213) nodo: mqtt: intento 9
+I (188213) mqtt_client: Client force reconnect requested
+I (188213) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (backoff)
+E (188223) esp-tls: [sock=55] delayed connect error: Connection reset by peer
+E (188223) transport_base: Failed to open a new connection: 32772
+E (188233) mqtt_client: Error transport connect
+I (188233) nodo: con: CONECTANDO_BROKER -> CONECTANDO_BROKER (mqtt_down)
