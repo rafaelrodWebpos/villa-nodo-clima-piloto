@@ -106,4 +106,8 @@ def test_tc_hw_05_i2c_scan(testbench, dut_slot, firmware, run_dir, tmp_path):
         assert contado, "sin línea «i2c: scan sda=8 scl=9 hz=100000 …» (E12)"
         acks = re.search(r"ack=(\S+)", contado).group(1)
         assert acks != "ninguno" and "0x44" in acks.split(","), f"ack={acks}: el SHT41 no responde en 0x44 (C-HW-04/05)"
+        # Solo el SHT41 cuelga del bus: un ACK en otras direcciones es ruido o un contacto que
+        # cae y vuelve (13-dic: 33 direcciones «contestaron» en patrón regular, 0x44 entre ellas,
+        # y el sensor seguía en NACK). Antes esto pasaba en falso.
+        assert acks.split(",") == ["0x44"], f"ack={acks}: ACK en direcciones que no existen; bus con ruido o contacto intermitente"
         c.passed(f"escaneo con pull-ups externos: ack={acks}")
