@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Ninguna MAC real va al repo (regla del propietario, 2026-12-07).
+"""Ninguna MAC real va al repo (regla del propietario, 2026-12-07), ni el ID de nodo que sale
+de ella (2026-12-12: lo bloquea scripts/ci/datos_casa.py).
 
 sin_mac(texto) cambia toda MAC (con «:» o «-») por XX:XX:XX:XX:XX:XX; solo se deja el
-marcador de ejemplo AA:BB:CC:DD:EE:FF. Como programa, limpia en su sitio los archivos de
+marcador de ejemplo AA:BB:CC:DD:EE:FF. También cambia todo ID de nodo (<tipo>-<6 hex>, p. ej.
+clima-a1b2c3) que no sea uno de los inventados de EJEMPLOS_ID por <tipo>-xxxxxx. Como programa, limpia en su sitio los archivos de
 texto de las rutas dadas (archivos o carpetas, p. ej. test-results/):
 
     python3 scripts/sin_mac.py test-results
@@ -14,10 +16,17 @@ import sys
 MARCA = "XX:XX:XX:XX:XX:XX"
 EJEMPLO = "aa:bb:cc:dd:ee:ff"
 MAC = re.compile(r"(?<![0-9A-Fa-f:-])(?:[0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}(?![0-9A-Fa-f:-])")
+# ID de nodo: el mismo patrón y los mismos ejemplos que usa el escáner de la CI.
+TIPOS_NODO = ("clima", "agua", "seg", "seguridad", "tab", "tablero", "piscina", "sauna", "nodo")
+ID_NODO = re.compile(r"(?<![A-Za-z0-9_-])(" + "|".join(TIPOS_NODO) + r")-([0-9a-f]{6})(?![0-9A-Za-z_])")
+# ID inventados que ya usan la documentación y las pruebas. Uno nuevo se agrega aquí, y nunca
+# sale de un equipo real.
+EJEMPLOS_ID = {"a1b2c3", "ddeeff", "000bf0", "0a0b0c", "000000", "ffffff", "abcdef", "123456"}
 
 
 def sin_mac(texto):
-    return MAC.sub(lambda m: m.group(0) if m.group(0).lower().replace("-", ":") == EJEMPLO else MARCA, texto)
+    texto = MAC.sub(lambda m: m.group(0) if m.group(0).lower().replace("-", ":") == EJEMPLO else MARCA, texto)
+    return ID_NODO.sub(lambda m: m.group(0) if m.group(2) in EJEMPLOS_ID else m.group(1) + "-xxxxxx", texto)
 
 
 def limpiar(rutas):
