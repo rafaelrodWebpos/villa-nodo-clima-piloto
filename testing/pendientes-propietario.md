@@ -87,3 +87,41 @@ Resueltos: FR-SEN-03 (2026-11-08, TC-SEN-04, H-70); JRN-01.7 con la imagen nueva
   (`sin_mac.py` sobre `test-results/` y `testing/`, y el ejemplo de `tests/host/test_consola.py`
   pasa a `clima-a1b2c3`); el historial no se reescribe. De paso se corrigió el patrón: el
   `unique_id` de HA (`<id>_temperatura`) no se tapaba ni se detectaba.
+
+## 2026-12-13 · Estado de HARNESS al cierre del día (guardado del chat)
+
+- **Unidos hoy.** Piloto: #26 (requests), #28 (el escáner y el redactor detectan también
+  `clima_<id>_<sensor>`), #25 (pytest 9 y pygments 2.21.0 fijado con sus hashes: sin ese pin la
+  imagen del banco no se construía, y la CI no lo detecta porque no construye esa imagen) y #29
+  (autoprueba: línea `autoprueba: v=1 motivo=arranque|hora res=… sht41=…` al arrancar y cada
+  hora, formato común con nodo-agua #96). Tablero: #79 (FSD 0.24.0: línea T9 de arranque en
+  EE01, fila host de FR-ETH-T7), #80 (firmware de esa línea y `eth_log.py`) y #81
+  (`tests/bench/nvs_prueba.py`). Fork villa-2: #12 (`bench-i2c-health`) y #13 (`bench-gpio-read`).
+- **Decisiones del propietario (13-dic).**
+  1. Ruta I²C: en la Pi solo debe responder 0x60 (MCP4728 rojo); las ADS1115 azules (0x48,
+     0x49, 0x4A) están en el I²C de la ES32-A y van como `absent` (si responden, los buses
+     quedaron unidos).
+  2. NVS del tablero: el valor `cfg` (espacio `nodo`) es texto «clave=valor\n» ordenado con
+     los campos de §15 y «crc=<8 hex>\n» al final (CRC-32 de zlib, como `casa_cfg`). Anotado en
+     el `fsd_pending` del tablero para la próxima ronda.
+  3. Lector de IO23–26 (pedido de AGUA): hecho como `GET /api/gpio/read` (#13).
+  4. Placas: siempre por su etiqueta, ES32-1 (SLOT1, piloto), ES32-A (SLOT2, agua) y
+     ES32-T (SLOT4, tablero).
+- **Banco.** Fork villa-2 `ff3fb9f` (#12 + #13) instalado en la Pi el 13-dic a las 8:23 a. m.
+  por el propietario. Salud igual que antes (API 200; SLOT1, SLOT2 y SLOT4 en reposo).
+  `/api/i2c/health` está activa y da `ok` (solo 0x60). `/api/gpio/read` responde, con el
+  formato de `pinctrl` confirmado. **Vuelta atrás:** reinstalar `a2483df` (#11) con
+  `install.sh --update`; el script `instalar-fork.sh` quedó solo en el scratchpad de la sesión
+  (decisión del 12-dic, opción b). AGUA fue avisada («banco listo»).
+- **Pendiente físico: SHT41 de la ES32-1 sin revisar.** En la regresión corta del 13-dic el
+  sensor dio NACK en las 43 lecturas (`med: invalida (nack)`); en la regresión de #17 leía
+  bien. Por eso falló JRN-01.6, no por pytest 9 (evidencia en
+  `test-results/20261213T072352-0400-cd52ae8/`). AGUA no tocó la ES32-1 en el cambio de cables
+  del 12-dic. Revisar: el 3V3 de la Pi alimenta la línea + del protoboard, y ese día se movieron
+  cables del protoboard. El propietario pidió la foto. **No se corren pruebas de la ES32-1
+  hasta que esté revisada.** Con el #29 grabado, la línea `autoprueba` lo dirá sola al
+  arrancar (`sht41=ok:…` o `falla:nack`).
+- **Próximo paso.** Con la foto, dar el paso de cables del SHT41; cuando esté revisado, grabar
+  en la ES32-1 la imagen con la autoprueba y comprobar `sht41=ok`. En el tablero quedan la
+  ronda del FSD con la forma de `cfg` (`fsd_pending`), el firmware del portal que lee `cfg` y
+  TC-ETH-16 en la ES32-T con la NVS de prueba (la grabación necesita autorización).
