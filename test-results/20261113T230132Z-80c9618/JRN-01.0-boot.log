@@ -57,7 +57,7 @@ I (464) sleep_gpio: Configure to isolate all GPIO pins in sleep state
 I (469) sleep_gpio: Enable automatic switching of GPIO sleep configuration
 I (476) main_task: Started on CPU0
 I (476) main_task: Calling app_main()
-I (486) nodo: boot: clima-f3c6d4 fw=0.0.0-80c9618-bench reset=usb part=ota_0 img=valida
+I (486) nodo: boot: clima-xxxxxx fw=0.0.0-80c9618-bench reset=usb part=ota_0 img=valida
 I (486) nodo: nodo_clima 0.0.0-80c9618-bench
 I (496) nodo: NODO-BENCH-IMAGE
 I (526) pp: pp rom version: e7ae62f

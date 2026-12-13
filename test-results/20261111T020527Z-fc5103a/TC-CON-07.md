@@ -4,7 +4,7 @@
 - red del envío: ficticia (`red-que-no-existe`), así que el DUT sigue en VALIDANDO hasta T06
 
 - Precondiciones: grabar la imagen de la CI en SLOT1, P-NVS-ERASE y PORTAL
-- El banco se une al AP abierto clima-f3c6d4 (intento 1)
+- El banco se une al AP abierto clima-xxxxxx (intento 1)
 - sta_join intento 1: ip del banco `192.168.4.2` (02:10:16.326 → 02:10:26.026 UTC)
 - Primer POST / válido (T04) y, enseguida, un segundo POST (T07)
 - log: `TC-CON-07-serie.log` (77 líneas)

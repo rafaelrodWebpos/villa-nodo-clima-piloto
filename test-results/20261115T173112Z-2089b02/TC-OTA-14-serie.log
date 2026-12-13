@@ -65,7 +65,7 @@ I (482) sleep_gpio: Configure to isolate all GPIO pins in sleep state
 I (488) sleep_gpio: Enable automatic switching of GPIO sleep configuration
 I (495) main_task: Started on CPU0
 I (495) main_task: Calling app_main()
-I (505) nodo: boot: clima-f3c6d4 fw=0.0.0-cfb249a reset=usb part=ota_0 img=valida
+I (505) nodo: boot: clima-xxxxxx fw=0.0.0-cfb249a reset=usb part=ota_0 img=valida
 I (505) nodo: nodo_clima 0.0.0-cfb249a
 I (545) nodo: cfg: sitio=sitio1 zona=zona1
 I (555) pp: pp rom version: e7ae62f

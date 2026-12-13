@@ -1,6 +1,6 @@
 # JRN-01.4 — Conectar al broker y publicar status
 
-- broker del banco (abierto); tópicos bajo `sitio1/zona1/clima-f3c6d4/`
+- broker del banco (abierto); tópicos bajo `sitio1/zona1/clima-xxxxxx/`
 
 - Precondiciones: AP y broker del banco apagados
 - Arrancar el broker, borrar los retenidos del nodo y suscribirse a sitio1/zona1/#

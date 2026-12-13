@@ -1,4 +1,4 @@
-I (485) nodo: boot: clima-f3c6d4 fw=0.0.0-ef118af-bench reset=usb part=ota_0 img=valida
+I (485) nodo: boot: clima-xxxxxx fw=0.0.0-ef118af-bench reset=usb part=ota_0 img=valida
 I (485) nodo: nodo_clima 0.0.0-ef118af-bench
 I (495) nodo: NODO-BENCH-IMAGE
 I (535) nodo: cfg: sitio=sitio1 zona=zona1

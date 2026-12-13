@@ -1,6 +1,6 @@
 # JRN-01.1 — Portal sin configuración
 
-- slot: SLOT1; id esperado (FR-ID-01, MAC de dut.identity): `clima-f3c6d4`
+- slot: SLOT1; id esperado (FR-ID-01, MAC de dut.identity): `clima-xxxxxx`
 
 - Precondiciones: AP del banco apagado (el escaneo comparte la radio)
 

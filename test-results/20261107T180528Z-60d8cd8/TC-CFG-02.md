@@ -1,7 +1,7 @@
 # TC-CFG-02 — Cinco cortes de alimentación
 
 - imagen: `0.0.0-60d8cd8-bench` (variante bench, run CI 42399261163)
-- broker del banco (abierto); tópicos bajo `sitio1/zona1/clima-f3c6d4/` y `homeassistant/sensor/clima-f3c6d4/`
+- broker del banco (abierto); tópicos bajo `sitio1/zona1/clima-xxxxxx/` y `homeassistant/sensor/clima-xxxxxx/`
 
 - Precondiciones: grabar la imagen de la CI en SLOT1
 

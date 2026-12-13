@@ -4,7 +4,7 @@
 - broker `broker.local`, sitio `sitio1`, zona `zona1` (ficticios, NFR-SEC-01)
 
 - Precondiciones: AP del banco apagado; el DUT sigue en PORTAL (JRN-01.1)
-- El banco se une al AP abierto clima-f3c6d4 (intento 1)
+- El banco se une al AP abierto clima-xxxxxx (intento 1)
 - sta_join intento 1: ip del banco `192.168.4.2`
 - POST / con los datos del AP desechable
 - respuesta al envío: HTTP 200, probando=True

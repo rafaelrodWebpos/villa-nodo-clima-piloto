@@ -1,10 +1,10 @@
 # TC-POR-05 — Envío inválido por el portal
 
 - Precondiciones: reset; el DUT debe arrancar en PORTAL
-- DUT en PORTAL: `clima-f3c6d4`, fw `0.0.0-2450ac1-bench`
-- El banco se une al AP abierto clima-f3c6d4 (intento 1)
+- DUT en PORTAL: `clima-xxxxxx`, fw `0.0.0-2450ac1-bench`
+- El banco se une al AP abierto clima-xxxxxx (intento 1)
 - sta_join intento 1: ip del banco `169.254.138.107` (01:38:54.950 → 01:39:11.465 UTC)
-- El banco se une al AP abierto clima-f3c6d4 (intento 2)
+- El banco se une al AP abierto clima-xxxxxx (intento 2)
 - sta_join intento 2: ip del banco `192.168.4.5` (01:39:13.567 → 01:39:25.221 UTC)
 - POST / con zona con mayúscula y #
 - POST / con wifi_pass de 7 caracteres

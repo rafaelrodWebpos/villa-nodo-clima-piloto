@@ -57,7 +57,7 @@ I (482) sleep_gpio: Configure to isolate all GPIO pins in sleep state
 I (487) sleep_gpio: Enable automatic switching of GPIO sleep configuration
 I (494) main_task: Started on CPU0
 I (494) main_task: Calling app_main()
-I (504) nodo: boot: clima-f3c6d4 fw=0.0.1 reset=usb part=ota_0 img=valida
+I (504) nodo: boot: clima-xxxxxx fw=0.0.1 reset=usb part=ota_0 img=valida
 I (504) nodo: nodo_clima 0.0.1
 I (534) pp: pp rom version: e7ae62f
 I (534) net80211: net80211 rom version: e7ae62f

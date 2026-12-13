@@ -5,7 +5,7 @@
 
 - Precondiciones: grabar la imagen; aprovisionar el DUT con el broker de la laptop
 - Precondiciones: P-NVS-ERASE y reset; el DUT debe arrancar en PORTAL
-- El banco se une al AP abierto clima-f3c6d4 (intento 1)
+- El banco se une al AP abierto clima-xxxxxx (intento 1)
 - sta_join intento 1: ip del banco `192.168.4.2` (15:12:33.298 → 15:12:44.552 UTC)
 - Precondiciones: POST / con los datos de un AP desechable nuevo
 - precondición: DUT configurado contra un AP desechable nuevo (redactado); AP del banco apagado

@@ -422,7 +422,7 @@ tests:
     ci_run: 42380835421   # build.yml, workflow_dispatch variant=bench version=0.0.0-7096cb7
     evidence: test-results/20261107T141937Z-7096cb7/
     observed: >
-      AP abierto clima-f3c6d4 en el escaneo del banco a los 5,6 s desde la
+      AP abierto clima-xxxxxx en el escaneo del banco a los 5,6 s desde la
       petición de reset (cota superior); T02 en 180 ms en el reloj del DUT
       (boot: → con: ARRANQUE -> PORTAL (fin_arranque)); sin wifi: intento; el
       mismo <nodo> en boot: en 3 arranques. bench-portal-driver ejercido (escaneo)
@@ -539,7 +539,7 @@ tests:
     evidence: test-results/20261107T141937Z-7096cb7/
     observed: >
       T11 («con: CONECTANDO_BROKER -> OPERATIVO (mqtt_up)») tras T08 y «mqtt:
-      intento 1»; el primer mensaje bajo sitio1/zona1/clima-f3c6d4/ fue status,
+      intento 1»; el primer mensaje bajo sitio1/zona1/clima-xxxxxx/ fue status,
       QoS 1, a +17,9 s del reset, con los 9 campos de §9.3 y sus tipos
       (uptime_s 4, reset usb, ota ninguno, hora_valida false); después las 3
       medidas; un suscriptor nuevo lo recibió retenido. Una sola sesión MQTT.
@@ -653,7 +653,7 @@ tests:
     observed: >
       un corte del propietario con la imagen de la rama sntp (SNTP, E13 y
       watchdog de 30 s): Last Will retenido a 78,3 s; tras reenchufar, primer
-      status en vivo bajo sitio1/zona1/clima-f3c6d4/status con reset = poweron y
+      status en vivo bajo sitio1/zona1/clima-xxxxxx/status con reset = poweron y
       uptime_s = 1, primera medida a 3,0 s del encendido estimado; escaneo sin
       ningún clima-*; el nodo volvió a publicar a 4,0 s de encender el AP; sin
       pánico ni watchdog en la consola
@@ -976,7 +976,7 @@ tests:
     date: 2026-11-04
     evidence: test-results/20261105T015612Z-9c382b9/
     observed: >
-      sta_join al AP abierto clima-f3c6d4; GET http://192.168.4.1/ → 200, 3087
+      sta_join al AP abierto clima-xxxxxx; GET http://192.168.4.1/ → 200, 3087
       bytes (textos H-37), 8 <input> con los name de §17, wifi_pass y mqtt_pass password y
       vacíos; la API del banco responde tras sta_join
     history: >
@@ -1164,14 +1164,14 @@ tests:
       formulario; 11:52:29 segunda unión con lo mismo y GET / -> formulario; ningún POST del
       iPhone; el nodo siguió en PORTAL.
       H-40, propietario, 2026-11-04, sobre ea41d50: iPhone con los datos móviles
-      apagados y la red olvidada; al unirse a clima-f3c6d4 la ventana del portal
+      apagados y la red olvidada; al unirse a clima-xxxxxx la ventana del portal
       apareció sola, y http://example.com mostró el formulario «Nodo clima».
       Evidencia manual: no sustituye al test del banco, que sigue en not done.
       VENCIDA: components/portal cambió después de ea41d50
       H-51, propietario, 2026-11-06 hacia las 17:42 AST (21:42 UTC), sobre la imagen
       0.0.0-9f8d3f8-bench en SLOT1 (components/portal igual que en 9c382b9):
       iPhone 14 Pro Max con iOS 27.0.1, datos móviles apagados, unido a
-      clima-f3c6d4 (abierta). La ventana del portal apareció sola con el
+      clima-xxxxxx (abierta). La ventana del portal apareció sola con el
       formulario «Nodo clima»; cerrada sin enviar nada, en Safari
       http://example.com mostró el formulario, no la página real. Sin envío; la
       red se olvidó después. Contraste con el log del portal (UTC): 21:40:23 y

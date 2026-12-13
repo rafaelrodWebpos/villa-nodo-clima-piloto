@@ -57,7 +57,7 @@ I (462) sleep_gpio: Configure to isolate all GPIO pins in sleep state
 I (468) sleep_gpio: Enable automatic switching of GPIO sleep configuration
 I (475) main_task: Started on CPU0
 I (475) main_task: Calling app_main()
-I (485) nodo: boot: clima-f3c6d4 fw=0.0.0-ef118af-bench reset=usb part=ota_0 img=valida
+I (485) nodo: boot: clima-xxxxxx fw=0.0.0-ef118af-bench reset=usb part=ota_0 img=valida
 I (485) nodo: nodo_clima 0.0.0-ef118af-bench
 I (495) nodo: NODO-BENCH-IMAGE
 I (535) nodo: cfg: sitio=sitio1 zona=zona1
@@ -125,7 +125,7 @@ I (462) sleep_gpio: Configure to isolate all GPIO pins in sleep state
 I (468) sleep_gpio: Enable automatic switching of GPIO sleep configuration
 I (475) main_task: Started on CPU0
 I (475) main_task: Calling app_main()
-I (485) nodo: boot: clima-f3c6d4 fw=0.0.0-ef118af-bench reset=usb part=ota_0 img=valida
+I (485) nodo: boot: clima-xxxxxx fw=0.0.0-ef118af-bench reset=usb part=ota_0 img=valida
 I (485) nodo: nodo_clima 0.0.0-ef118af-bench
 I (495) nodo: NODO-BENCH-IMAGE
 I (535) nodo: cfg: sitio=sitio1 zona=zona1

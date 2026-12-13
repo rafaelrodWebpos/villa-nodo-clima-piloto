@@ -1,11 +1,11 @@
 # JRN-01.7 — Corte de alimentación visto por MQTT
 
 - imagen: `0.0.0-fad73ef-bench` (variante bench, run CI None)
-- broker del banco (abierto); tópicos bajo `sitio1/zona1/clima-f3c6d4/` y `homeassistant/sensor/clima-f3c6d4/`
+- broker del banco (abierto); tópicos bajo `sitio1/zona1/clima-xxxxxx/` y `homeassistant/sensor/clima-xxxxxx/`
 
 - Precondiciones: grabar la imagen de la CI en SLOT1
 - Precondiciones: P-NVS-ERASE y reset; el DUT debe arrancar en PORTAL
-- El banco se une al AP abierto clima-f3c6d4 (intento 1)
+- El banco se une al AP abierto clima-xxxxxx (intento 1)
 - sta_join intento 1: ip del banco `192.168.4.3` (15:11:54.884 → 15:12:05.436 UTC)
 - Precondiciones: POST / con los datos de un AP desechable nuevo
 - precondición: DUT configurado contra un AP desechable nuevo (redactado); AP del banco apagado
@@ -21,6 +21,6 @@
 
 ## Resultado
 
-- corte 1: ausente 0.5 s tras la última muestra presente; Last Will 72.4 s (retenido: sí); reenchufe a 88 s; primer status `sitio1/zona1/clima-f3c6d4/status` reset=poweron uptime_s=1 a 0.7 s del reenchufe; primera medida a 3.0 s del encendido estimado; clima-* en el escaneo: ninguno; vuelta a publicar 3.9 s tras encender el AP; avisos: [True, True]
+- corte 1: ausente 0.5 s tras la última muestra presente; Last Will 72.4 s (retenido: sí); reenchufe a 88 s; primer status `sitio1/zona1/clima-xxxxxx/status` reset=poweron uptime_s=1 a 0.7 s del reenchufe; primera medida a 3.0 s del encendido estimado; clima-* en el escaneo: ninguno; vuelta a publicar 3.9 s tras encender el AP; avisos: [True, True]
 
-**Resultado: PASS** — reset=poweron bajo sitio1/zona1/clima-f3c6d4/status, sin portal, primera medida a 3.0 s del encendido estimado
+**Resultado: PASS** — reset=poweron bajo sitio1/zona1/clima-xxxxxx/status, sin portal, primera medida a 3.0 s del encendido estimado
