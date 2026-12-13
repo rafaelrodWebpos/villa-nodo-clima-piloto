@@ -32,7 +32,7 @@ tests/bench/test_mqtt.py:103: in configurado
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 tb = <testbench_driver.TestbenchDriver object at 0x7520fa684530>, slot = 'SLOT1'
-ssid_portal = 'clima-f3c6d4', c = <benchlib.Case object at 0x7520fa6846b0>
+ssid_portal = 'clima-xxxxxx', c = <benchlib.Case object at 0x7520fa6846b0>
 tmp_dir = PosixPath('/tmp/pytest-of-ubuntu/pytest-3/test_jrn_02_1_ota_to_b1_and_b20')
 mqtt_host = '192.168.4.1', mqtt_user = '', mqtt_pass = ''
 
@@ -76,7 +76,7 @@ tests/bench/test_mqtt.py:103: in configurado
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 tb = <testbench_driver.TestbenchDriver object at 0x7520fa684530>, slot = 'SLOT1'
-ssid_portal = 'clima-f3c6d4', c = <benchlib.Case object at 0x7520fa4bda90>
+ssid_portal = 'clima-xxxxxx', c = <benchlib.Case object at 0x7520fa4bda90>
 tmp_dir = PosixPath('/tmp/pytest-of-ubuntu/pytest-3/test_jrn_02_2_rollback_when_ne0')
 mqtt_host = '192.168.4.1', mqtt_user = '', mqtt_pass = ''
 
@@ -119,7 +119,7 @@ tests/bench/test_mqtt.py:103: in configurado
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 tb = <testbench_driver.TestbenchDriver object at 0x7520fa684530>, slot = 'SLOT1'
-ssid_portal = 'clima-f3c6d4', c = <benchlib.Case object at 0x7520fa4be120>
+ssid_portal = 'clima-xxxxxx', c = <benchlib.Case object at 0x7520fa4be120>
 tmp_dir = PosixPath('/tmp/pytest-of-ubuntu/pytest-3/test_tc_ota_06_rejections0')
 mqtt_host = '192.168.4.1', mqtt_user = '', mqtt_pass = ''
 
@@ -163,7 +163,7 @@ tests/bench/test_mqtt.py:103: in configurado
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 tb = <testbench_driver.TestbenchDriver object at 0x7520fa684530>, slot = 'SLOT1'
-ssid_portal = 'clima-f3c6d4', c = <benchlib.Case object at 0x7520fa4bc830>
+ssid_portal = 'clima-xxxxxx', c = <benchlib.Case object at 0x7520fa4bc830>
 tmp_dir = PosixPath('/tmp/pytest-of-ubuntu/pytest-3/test_tc_ota_07_retained_comman0')
 mqtt_host = '192.168.4.1', mqtt_user = '', mqtt_pass = ''
 
@@ -205,7 +205,7 @@ tests/bench/test_mqtt.py:103: in configurado
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 tb = <testbench_driver.TestbenchDriver object at 0x7520fa684530>, slot = 'SLOT1'
-ssid_portal = 'clima-f3c6d4', c = <benchlib.Case object at 0x7520fa4bfa10>
+ssid_portal = 'clima-xxxxxx', c = <benchlib.Case object at 0x7520fa4bfa10>
 tmp_dir = PosixPath('/tmp/pytest-of-ubuntu/pytest-3/test_tc_ota_08_missing_asset_h0')
 mqtt_host = '192.168.4.1', mqtt_user = '', mqtt_pass = ''
 
@@ -247,7 +247,7 @@ tests/bench/test_mqtt.py:103: in configurado
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 tb = <testbench_driver.TestbenchDriver object at 0x7520fa684530>, slot = 'SLOT1'
-ssid_portal = 'clima-f3c6d4', c = <benchlib.Case object at 0x7520fa4bf8c0>
+ssid_portal = 'clima-xxxxxx', c = <benchlib.Case object at 0x7520fa4bf8c0>
 tmp_dir = PosixPath('/tmp/pytest-of-ubuntu/pytest-3/test_tc_ota_09_untrusted_certi0')
 mqtt_host = '192.168.4.1', mqtt_user = '', mqtt_pass = ''
 
@@ -289,7 +289,7 @@ tests/bench/test_mqtt.py:103: in configurado
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 tb = <testbench_driver.TestbenchDriver object at 0x7520fa684530>, slot = 'SLOT1'
-ssid_portal = 'clima-f3c6d4', c = <benchlib.Case object at 0x7520fa4bc890>
+ssid_portal = 'clima-xxxxxx', c = <benchlib.Case object at 0x7520fa4bc890>
 tmp_dir = PosixPath('/tmp/pytest-of-ubuntu/pytest-3/test_tc_ota_10_bad_images0')
 mqtt_host = '192.168.4.1', mqtt_user = '', mqtt_pass = ''
 
@@ -331,7 +331,7 @@ tests/bench/test_mqtt.py:103: in configurado
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 tb = <testbench_driver.TestbenchDriver object at 0x7520fa684530>, slot = 'SLOT1'
-ssid_portal = 'clima-f3c6d4', c = <benchlib.Case object at 0x7520fa4c0740>
+ssid_portal = 'clima-xxxxxx', c = <benchlib.Case object at 0x7520fa4c0740>
 tmp_dir = PosixPath('/tmp/pytest-of-ubuntu/pytest-3/test_tc_ota_11_ap_lost_during_0')
 mqtt_host = '192.168.4.1', mqtt_user = '', mqtt_pass = ''
 
@@ -373,7 +373,7 @@ tests/bench/test_mqtt.py:103: in configurado
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 tb = <testbench_driver.TestbenchDriver object at 0x7520fa684530>, slot = 'SLOT1'
-ssid_portal = 'clima-f3c6d4', c = <benchlib.Case object at 0x7520fa4bd010>
+ssid_portal = 'clima-xxxxxx', c = <benchlib.Case object at 0x7520fa4bd010>
 tmp_dir = PosixPath('/tmp/pytest-of-ubuntu/pytest-3/test_tc_ota_12_busy_during_dow0')
 mqtt_host = '192.168.4.1', mqtt_user = '', mqtt_pass = ''
 
@@ -415,7 +415,7 @@ tests/bench/test_mqtt.py:103: in configurado
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 tb = <testbench_driver.TestbenchDriver object at 0x7520fa684530>, slot = 'SLOT1'
-ssid_portal = 'clima-f3c6d4', c = <benchlib.Case object at 0x7520fa4c2300>
+ssid_portal = 'clima-xxxxxx', c = <benchlib.Case object at 0x7520fa4c2300>
 tmp_dir = PosixPath('/tmp/pytest-of-ubuntu/pytest-3/test_nfr_ota_01_measurement_pe0')
 mqtt_host = '192.168.4.1', mqtt_user = '', mqtt_pass = ''
 
@@ -461,7 +461,7 @@ tests/bench/test_mqtt.py:103: in configurado
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 tb = <testbench_driver.TestbenchDriver object at 0x7520fa684530>, slot = 'SLOT1'
-ssid_portal = 'clima-f3c6d4', c = <benchlib.Case object at 0x7520fa4c15b0>
+ssid_portal = 'clima-xxxxxx', c = <benchlib.Case object at 0x7520fa4c15b0>
 tmp_dir = PosixPath('/tmp/pytest-of-ubuntu/pytest-3/test_tc_ota_17_abort_slow_down0')
 mqtt_host = '192.168.4.1', mqtt_user = '', mqtt_pass = ''
 

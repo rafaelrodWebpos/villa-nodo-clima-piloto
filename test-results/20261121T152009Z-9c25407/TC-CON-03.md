@@ -4,7 +4,7 @@
 
 - Precondiciones: grabar la imagen de la CI en SLOT1
 - Precondiciones: P-NVS-ERASE y reset; el DUT debe arrancar en PORTAL
-- El banco se une al AP abierto clima-f3c6d4 (intento 1)
+- El banco se une al AP abierto clima-xxxxxx (intento 1)
 - sta_join intento 1: ip del banco `192.168.4.2` (15:20:48.670 → 15:20:58.321 UTC)
 - Precondiciones: POST / con los datos de un AP desechable nuevo
 - precondición: DUT configurado contra un AP desechable nuevo (redactado); AP del banco apagado

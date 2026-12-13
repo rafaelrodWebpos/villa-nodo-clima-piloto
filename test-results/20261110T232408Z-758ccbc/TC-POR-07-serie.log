@@ -57,7 +57,7 @@
 23:26:28.146 I (468) sleep_gpio: Enable automatic switching of GPIO sleep configuration
 23:26:28.146 I (475) main_task: Started on CPU0
 23:26:28.146 I (475) main_task: Calling app_main()
-23:26:28.146 I (485) nodo: boot: clima-f3c6d4 fw=0.0.0-758ccbc-bench reset=usb part=ota_0 img=valida
+23:26:28.146 I (485) nodo: boot: clima-xxxxxx fw=0.0.0-758ccbc-bench reset=usb part=ota_0 img=valida
 23:26:28.146 I (485) nodo: nodo_clima 0.0.0-758ccbc-bench
 23:26:28.146 I (495) nodo: NODO-BENCH-IMAGE
 23:26:28.146 I (525) pp: pp rom version: e7ae62f

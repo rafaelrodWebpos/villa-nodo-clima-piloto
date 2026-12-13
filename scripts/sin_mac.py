@@ -18,7 +18,7 @@ EJEMPLO = "aa:bb:cc:dd:ee:ff"
 MAC = re.compile(r"(?<![0-9A-Fa-f:-])(?:[0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}(?![0-9A-Fa-f:-])")
 # ID de nodo: el mismo patrón y los mismos ejemplos que usa el escáner de la CI.
 TIPOS_NODO = ("clima", "agua", "seg", "seguridad", "tab", "tablero", "piscina", "sauna", "nodo")
-ID_NODO = re.compile(r"(?<![A-Za-z0-9_-])(" + "|".join(TIPOS_NODO) + r")-([0-9a-f]{6})(?![0-9A-Za-z_])")
+ID_NODO = re.compile(r"(?<![A-Za-z0-9_-])(" + "|".join(TIPOS_NODO) + r")-([0-9a-f]{6})(?![0-9A-Za-z])")
 # ID inventados que ya usan la documentación y las pruebas. Uno nuevo se agrega aquí, y nunca
 # sale de un equipo real.
 EJEMPLOS_ID = {"a1b2c3", "ddeeff", "000bf0", "0a0b0c", "000000", "ffffff", "abcdef", "123456"}

@@ -14,7 +14,7 @@
   "method": "serial (DTR/RTS)",
   "lineas": [
    "rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)",
-   "I (449) nodo: boot: clima-f3c6d4 fw=0.0.0-b510420-bench reset=usb part=ota_0 img=valida"
+   "I (449) nodo: boot: clima-xxxxxx fw=0.0.0-b510420-bench reset=usb part=ota_0 img=valida"
   ]
  },
  "B_set_bajo": {

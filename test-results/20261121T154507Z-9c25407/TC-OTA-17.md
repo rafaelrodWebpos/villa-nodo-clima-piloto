@@ -1,11 +1,11 @@
 # TC-OTA-17 — Aborto de una OTA lenta y cmd_ota nuevo
 
 - imagen: `0.0.0-9e80669-bench` (variante bench, run CI None)
-- broker del banco (abierto); tópicos bajo `sitio1/zona1/clima-f3c6d4/` y `homeassistant/sensor/clima-f3c6d4/`
+- broker del banco (abierto); tópicos bajo `sitio1/zona1/clima-xxxxxx/` y `homeassistant/sensor/clima-xxxxxx/`
 
 - Precondiciones: grabar la imagen de la CI en SLOT1
 - Precondiciones: P-NVS-ERASE y reset; el DUT debe arrancar en PORTAL
-- El banco se une al AP abierto clima-f3c6d4 (intento 1)
+- El banco se une al AP abierto clima-xxxxxx (intento 1)
 - sta_join intento 1: ip del banco `192.168.4.2` (16:36:36.936 → 16:36:49.231 UTC)
 - Precondiciones: POST / con los datos de un AP desechable nuevo
 - precondición: DUT configurado contra un AP desechable nuevo (redactado); AP del banco apagado
@@ -19,7 +19,7 @@
 - cmd_ota de B2 con la tarea vieja ya fuera: termina en fw = B2
 - log: `TC-OTA-17-serie.log` (312 líneas)
 - segundo cmd_ota con la tarea vieja viva: ota = en_curso
-- tras el reset: I (433) nodo: boot: clima-f3c6d4 fw=0.0.0-9e80669-bench reset=usb part=ota_0 img=valida (A en ota_0)
+- tras el reset: I (433) nodo: boot: clima-xxxxxx fw=0.0.0-9e80669-bench reset=usb part=ota_0 img=valida (A en ota_0)
 - arranques vistos: [('0.0.0-9e80669-bench', 'ota_0'), ('0.0.1-ota-test.2.2', 'ota_1')]
 - fw final: 0.0.1-ota-test.2.2
 

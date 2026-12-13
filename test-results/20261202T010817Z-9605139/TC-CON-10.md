@@ -1,11 +1,11 @@
 # TC-CON-10 — Pérdida del Wi-Fi en OPERATIVO
 
 - imagen: `0.0.0-9605139-bench` (variante bench, run CI None)
-- broker del banco (abierto); tópicos bajo `sitio1/zona1/clima-f3c6d4/` y `homeassistant/sensor/clima-f3c6d4/`
+- broker del banco (abierto); tópicos bajo `sitio1/zona1/clima-xxxxxx/` y `homeassistant/sensor/clima-xxxxxx/`
 
 - Precondiciones: grabar la imagen de la CI en SLOT1
 - Precondiciones: P-NVS-ERASE y reset; el DUT debe arrancar en PORTAL
-- El banco se une al AP abierto clima-f3c6d4 (intento 1)
+- El banco se une al AP abierto clima-xxxxxx (intento 1)
 - sta_join intento 1: ip del banco `192.168.4.2` (01:35:49.525 → 01:36:00.055 UTC)
 - Precondiciones: POST / con los datos de un AP desechable nuevo
 - precondición: DUT configurado contra un AP desechable nuevo (redactado); AP del banco apagado

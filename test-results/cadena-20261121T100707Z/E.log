@@ -35,7 +35,7 @@ tests/bench/test_mqtt.py:103: in configurado
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 tb = <testbench_driver.TestbenchDriver object at 0x7d95a4b06900>, slot = 'SLOT1'
-ssid_portal = 'clima-f3c6d4', c = <benchlib.Case object at 0x7d95a4b049b0>
+ssid_portal = 'clima-xxxxxx', c = <benchlib.Case object at 0x7d95a4b049b0>
 tmp_dir = PosixPath('/tmp/pytest-of-ubuntu/pytest-4/test_tc_con_15_return_order_af0')
 mqtt_host = '192.168.4.1', mqtt_user = '', mqtt_pass = ''
 
@@ -74,7 +74,7 @@ tests/bench/test_mqtt.py:103: in configurado
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 tb = <testbench_driver.TestbenchDriver object at 0x7d95a4b06900>, slot = 'SLOT1'
-ssid_portal = 'clima-f3c6d4', c = <benchlib.Case object at 0x7d95a4b06cf0>
+ssid_portal = 'clima-xxxxxx', c = <benchlib.Case object at 0x7d95a4b06cf0>
 tmp_dir = PosixPath('/tmp/pytest-of-ubuntu/pytest-4/test_tc_con_11_ap_off_60_min0')
 mqtt_host = '192.168.4.1', mqtt_user = '', mqtt_pass = ''
 
@@ -113,7 +113,7 @@ tests/bench/test_mqtt.py:103: in configurado
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 tb = <testbench_driver.TestbenchDriver object at 0x7d95a4b06900>, slot = 'SLOT1'
-ssid_portal = 'clima-f3c6d4', c = <benchlib.Case object at 0x7d95a48de270>
+ssid_portal = 'clima-xxxxxx', c = <benchlib.Case object at 0x7d95a48de270>
 tmp_dir = PosixPath('/tmp/pytest-of-ubuntu/pytest-4/test_tc_con_12_broker_off_60_m0')
 mqtt_host = '192.168.4.1', mqtt_user = '', mqtt_pass = ''
 
@@ -159,7 +159,7 @@ tests/bench/test_mqtt.py:103: in configurado
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 tb = <testbench_driver.TestbenchDriver object at 0x7d95a4b06900>, slot = 'SLOT1'
-ssid_portal = 'clima-f3c6d4', c = <benchlib.Case object at 0x7d95a48df590>
+ssid_portal = 'clima-xxxxxx', c = <benchlib.Case object at 0x7d95a48df590>
 tmp_dir = PosixPath('/tmp/pytest-of-ubuntu/pytest-4/test_tc_time_04_resync_failure0')
 mqtt_host = '192.168.4.1', mqtt_user = '', mqtt_pass = ''
 

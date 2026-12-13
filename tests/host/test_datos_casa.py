@@ -46,12 +46,16 @@ class Linea(unittest.TestCase):
             v = ID_REAL.replace("clima", tipo)
             self.assertEqual(dc.hallazgos(f"villa/{v}/estado"), ["ID de nodo"], v)
 
+    def test_unique_id_de_ha_con_guion_bajo_falla(self):
+        # el unique_id de las entidades de HA es <id>_<medida> (visto en test-results el 12-dic)
+        self.assertEqual(dc.hallazgos(f'"unique_id":"{ID_REAL}_temperatura"'), ["ID de nodo"])
+
     def test_id_de_ejemplo_pasa(self):
         self.assertEqual(dc.hallazgos("villa/clima-a1b2c3/estado tab-0a0b0c clima-ddeeff"), [])
 
     def test_palabras_parecidas_no_son_id(self):
         # 7 hex (un SHA corto), mayúsculas, sin tipo conocido o pegado a más letras: no es un ID
-        for v in ("clima-9e7f13a", "CLIMA-9E7F13", "build-9e7f13", "preclima-9e7f13", "clima-9e7f13_x"):
+        for v in ("clima-9e7f13a", "CLIMA-9E7F13", "build-9e7f13", "preclima-9e7f13"):
             self.assertEqual(dc.hallazgos(v), [], v)
 
     def test_varios_tipos_en_una_linea(self):
@@ -82,6 +86,9 @@ class Redactor(unittest.TestCase):
         t = sin_mac.sin_mac(f"{MAC_REAL} {ID_REAL}")
         self.assertEqual(t, "XX:XX:XX:XX:XX:XX clima-xxxxxx")
         self.assertEqual(dc.hallazgos(t), [])
+
+    def test_unique_id_de_ha_sale_tapado(self):
+        self.assertEqual(sin_mac.sin_mac(f"{ID_REAL}_humedad"), "clima-xxxxxx_humedad")
 
     def test_sha_corto_no_se_toca(self):
         self.assertEqual(sin_mac.sin_mac("clima-9e7f13a build-9e7f13"), "clima-9e7f13a build-9e7f13")

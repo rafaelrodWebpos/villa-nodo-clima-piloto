@@ -32,7 +32,7 @@ tests/bench/test_mqtt.py:103: in configurado
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 tb = <testbench_driver.TestbenchDriver object at 0x73ad4d4b39e0>, slot = 'SLOT1'
-ssid_portal = 'clima-f3c6d4', c = <benchlib.Case object at 0x73ad4d51c830>
+ssid_portal = 'clima-xxxxxx', c = <benchlib.Case object at 0x73ad4d51c830>
 tmp_dir = PosixPath('/tmp/pytest-of-ubuntu/pytest-6/test_tc_log_04_no_udp_log_in_p0')
 mqtt_host = '192.168.4.1', mqtt_user = '', mqtt_pass = ''
 
@@ -79,7 +79,7 @@ tests/bench/test_mqtt.py:103: in configurado
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 tb = <testbench_driver.TestbenchDriver object at 0x73ad4d4b39e0>, slot = 'SLOT1'
-ssid_portal = 'clima-f3c6d4', c = <benchlib.Case object at 0x73ad4d2dfe60>
+ssid_portal = 'clima-xxxxxx', c = <benchlib.Case object at 0x73ad4d2dfe60>
 tmp_dir = PosixPath('/tmp/pytest-of-ubuntu/pytest-6/test_tc_ota_14_production_reje0')
 mqtt_host = '192.168.4.1', mqtt_user = '', mqtt_pass = ''
 

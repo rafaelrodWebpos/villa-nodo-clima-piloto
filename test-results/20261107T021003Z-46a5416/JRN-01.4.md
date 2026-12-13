@@ -1,6 +1,6 @@
 # JRN-01.4 — Conectar al broker y publicar status
 
-- broker del banco (abierto); tópicos bajo `sitio1/zona1/clima-f3c6d4/`
+- broker del banco (abierto); tópicos bajo `sitio1/zona1/clima-xxxxxx/`
 
 - Precondiciones: AP y broker del banco apagados
 - Arrancar el broker, borrar los retenidos del nodo y suscribirse a sitio1/zona1/#
@@ -11,7 +11,7 @@
 
 ## Resultado
 
-- primer mensaje: `sitio1/zona1/clima-f3c6d4/status` qos=1
+- primer mensaje: `sitio1/zona1/clima-xxxxxx/status` qos=1
 - payload: `{"estado":"online","fw":"0.0.0-46a5416-bench","rssi":-38,"reset":"usb","uptime_s":193,"lecturas":4,"err_sensor":0,"ota":"ninguno","hora_valida":false}`
 - mensajes del nodo en la ventana: 14
 

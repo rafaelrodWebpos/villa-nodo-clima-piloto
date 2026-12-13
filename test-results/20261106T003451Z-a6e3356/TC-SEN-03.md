@@ -8,7 +8,7 @@
 
 ## Resultado
 
-- arranque: `I (449) nodo: boot: clima-f3c6d4 fw=0.0.0-a6e3356-bench reset=otro part=ota_0 img=valida`
+- arranque: `I (449) nodo: boot: clima-xxxxxx fw=0.0.0-a6e3356-bench reset=otro part=ota_0 img=valida`
 - ts +11.2 s: `I (509) nodo: med: T=30.2 HR=71.2 Td=24.5`
 - ts +14.0 s: `I (509) nodo: med: T=30.2 HR=71.2 Td=24.4`
 - ts +73.9 s: `I (60509) nodo: med: T=30.2 HR=71.2 Td=24.4`

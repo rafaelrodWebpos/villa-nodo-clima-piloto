@@ -24,10 +24,10 @@ Total: ~1 h 25 min. Yo lanzo cada prueba en cuanto termina la anterior.
 
 ## 1. iPhone (FR-POR-02, H-83)
 
-El DUT queda en PORTAL con la NVS borrada y la red abierta `clima-f3c6d4`.
+El DUT queda en PORTAL con la NVS borrada y la red abierta `clima-xxxxxx`.
 
-1.1. En el iPhone, apaga los datos móviles y olvida la red `clima-f3c6d4` si la tiene guardada.
-1.2. Únete a `clima-f3c6d4`. Debe abrirse sola la ventana del portal con el formulario «Nodo clima».
+1.1. En el iPhone, apaga los datos móviles y olvida la red `clima-xxxxxx` si la tiene guardada.
+1.2. Únete a `clima-xxxxxx`. Debe abrirse sola la ventana del portal con el formulario «Nodo clima».
 1.3. Cierra esa ventana **sin enviar nada**.
 1.4. En Safari, abre `http://example.com`. Debe salir el formulario del nodo, no la página real.
 1.5. Olvida la red.

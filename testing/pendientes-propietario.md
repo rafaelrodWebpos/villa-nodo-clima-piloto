@@ -83,4 +83,7 @@ Resueltos: FR-SEN-03 (2026-11-08, TC-SEN-04, H-70); JRN-01.7 con la imagen nueva
      del plan apuntan a SHA viejos); GitHub guarda cachés de los PR. Riesgo alto: solo con tu
      autorización.
   3. Dejarlo como está.
-- **Estado:** pendiente de decisión.
+- **Estado:** resuelto el 2026-12-12 (propietario: opción 1). El árbol queda sin ID real
+  (`sin_mac.py` sobre `test-results/` y `testing/`, y el ejemplo de `tests/host/test_consola.py`
+  pasa a `clima-a1b2c3`); el historial no se reescribe. De paso se corrigió el patrón: el
+  `unique_id` de HA (`<id>_temperatura`) no se tapaba ni se detectaba.
