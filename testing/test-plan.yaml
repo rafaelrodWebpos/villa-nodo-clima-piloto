@@ -280,7 +280,16 @@ capabilities:
       camino de ida en commissioning.forward_path; agenda fila 1 cerrada
   sht41-wiring:
     what: SHT41 en GPIO8/9, 100 kHz, dirección 0x44, con pull-ups (C-HW-04/05)
-    available: yes
+    available: no
+    aparcada: >
+      cableado de dupont y protoboard del banco (F-007), aparcado por el propietario el
+      2026-12-13 (regla 4.11): la señal I²C del SHT41 ya pasó con equipo real el 2026-11-01
+      y el clima es CONFORT. Los tests que la necesitan quedan en xfail sin correr
+      (tests/bench/aparcadas.py); el cableado definitivo se prueba en la villa (A-34)
+    reason: >
+      13-dic: NACK en todas las lecturas con el sensor original y con uno nuevo; la sonda da
+      ack=ninguno con pull-ups internos y ACK falso en 33 direcciones con los externos
+      (test-results/20261213T125614-0400-e30ffd1/). Falla común al cableado, no al sensor
     observed: >
       2026-11-01, commit fd2dbf7, tests/target/i2c_probe en SLOT1, tras montar el propietario
       el SHT41 (3V3, GND, SDA=GPIO8, SCL=GPIO9; continuidad comprobada). El

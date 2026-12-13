@@ -19,6 +19,7 @@ import time
 import pytest
 from testbench_driver import TestbenchDriver
 
+import aparcadas
 import grabado
 import horas
 import reintento
@@ -64,6 +65,16 @@ def pytest_runtest_logreport(report):
 
 def pytest_configure(config):
     config.addinivalue_line("markers", "journey: paso del recorrido estándar (JRN-*), en orden")
+
+
+def pytest_collection_modifyitems(config, items):
+    """Regla 4.11: un test que necesita una capacidad aparcada queda en xfail sin correr."""
+    aparc = aparcadas.leer(PLAN)
+    for item in items:
+        hit = aparc.get(item.nodeid.split("[")[0])      # nodeid relativo a la raíz: ruta::función
+        if hit:
+            tid, cap, motivo = hit
+            item.add_marker(pytest.mark.xfail(run=False, reason=f"{tid}: {cap} aparcada ({motivo})"))
 
 
 def _plan_scalar(section: str, key: str) -> str:

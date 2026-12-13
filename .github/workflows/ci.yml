@@ -28,6 +28,8 @@ jobs:
         run: python3 tests/host/test_limite_espera.py
       - name: Reintento de las llamadas al banco ante cortes de red de la laptop (2026-11-21)
         run: python3 tests/host/test_reintento.py
+      - name: Capacidades del banco aparcadas → tests de banco en xfail (regla 4.11, 2026-12-13)
+        run: python3 tests/host/test_aparcadas.py
       - name: Horas de la evidencia en la zona de la casa con desfase (§1.6), con la máquina en UTC y en RD
         run: |
           TZ=UTC python3 tests/host/test_horas.py
