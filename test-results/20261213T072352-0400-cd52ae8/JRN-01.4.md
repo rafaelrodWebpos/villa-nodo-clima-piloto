@@ -1,0 +1,19 @@
+# JRN-01.4 — Conectar al broker y publicar status
+
+- broker del banco (abierto); tópicos bajo `sitio1/zona1/clima-xxxxxx/`
+
+- Precondiciones: AP y broker del banco apagados
+- Arrancar el broker, borrar los retenidos del nodo y suscribirse a sitio1/zona1/#
+- Resetear el DUT y levantar el AP desechable (canal 1)
+- Suscriptor nuevo: el status debe estar retenido
+- log: `JRN-01.4-serie.log` (125 líneas)
+- log: `JRN-01.4-mqtt.log` (2 líneas)
+
+## Resultado
+
+- primer mensaje: `sitio1/zona1/clima-xxxxxx/status` qos=1 a +21.33 s del reset
+- payload: `{"estado":"online","fw":"0.0.0-9605139-bench","rssi":-33,"reset":"usb","uptime_s":15,"lecturas":0,"err_sensor":1,"ota":"ninguno","hora_valida":false}`
+- mensajes del nodo en la ventana: 1
+- status online: 1; Last Will offline: 0 (informativo: un segundo arranque daría 2 y 1)
+
+**Resultado: PASS** — T11, primer mensaje status online con los 9 campos (fw=0.0.0-9605139-bench, reset=usb), retenido

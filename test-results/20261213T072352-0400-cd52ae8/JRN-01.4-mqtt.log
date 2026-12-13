@@ -1,0 +1,2 @@
++21.33 s retain=False qos=1 sitio1/zona1/clima-xxxxxx/status {"estado":"online","fw":"0.0.0-9605139-bench","rssi":-33,"reset":"usb","uptime_s":15,"lecturas":0,"err_sensor":1,"ota":"ninguno","hora_valida":false}
++32.44 s retain=True qos=1 sitio1/zona1/clima-xxxxxx/status {"estado":"online","fw":"0.0.0-9605139-bench","rssi":-33,"reset":"usb","uptime_s":15,"lecturas":0,"err_sensor":1,"ota":"ninguno","hora_valida":false}

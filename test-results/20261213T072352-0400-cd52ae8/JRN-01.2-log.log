@@ -1,0 +1,70 @@
+I (18683) wifi:new:<1,0>, old:<1,1>, ap:<1,1>, sta:<255,255>, prof:1, snd_ch_cfg:0x0
+I (18683) wifi:station: XX:XX:XX:XX:XX:XX join, AID=1, bgn, 20
+I (18763) wifi:<ba-add>idx:2 (ifx:1, XX:XX:XX:XX:XX:XX), tid:7, ssn:0, winSize:64
+I (19443) wifi:<ba-add>idx:3 (ifx:1, XX:XX:XX:XX:XX:XX), tid:0, ssn:0, winSize:64
+I (20823) esp_netif_lwip: DHCP server assigned IP to a client, IP is: 192.168.4.2
+I (27063) wifi:mode : sta (XX:XX:XX:XX:XX:XX) + softAP (XX:XX:XX:XX:XX:XX)
+I (27063) wifi:enable tsf
+I (27083) nodo: wifi: intento 1
+I (27083) nodo: con: PORTAL -> VALIDANDO (envío)
+I (27083) portal: POST / -> probando
+I (27153) wifi:station: XX:XX:XX:XX:XX:XX leave, AID = 1, reason = 8, bss_flags is 33721443, bss:0x3fca6908
+I (27153) wifi:<ba-del>idx:3, tid:0
+I (27153) wifi:<ba-del>idx:2, tid:7
+I (27163) wifi:new:<1,1>, old:<1,0>, ap:<1,1>, sta:<0,0>, prof:1, snd_ch_cfg:0x0
+I (27163) wifi:scan in process, ignore set current channel
+I (30923) nodo: wifi: intento 2
+I (31003) wifi:state: init -> auth (0xb0)
+I (31003) wifi:state: auth -> assoc (0x0)
+I (31023) wifi:state: assoc -> run (0x10)
+I (31033) wifi:connected with <ssid-de-prueba>, aid = 1, channel 1, BW20, bssid = XX:XX:XX:XX:XX:XX
+I (31033) wifi:security: WPA2-PSK, phy: bgn, rssi: -34, cipher(pairwise:0x3, group:0x3), pmf:0
+I (31053) wifi:pm start, type: 1
+I (31053) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us
+I (31053) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000
+I (31113) wifi:dp: 2, bi: 102400, li: 4, scale listen interval from 307200 us to 409600 us
+I (31113) wifi:AP's beacon interval = 102400 us, DTIM period = 2
+I (34093) wifi:<ba-add>idx:0 (ifx:0, XX:XX:XX:XX:XX:XX), tid:7, ssn:0, winSize:64
+I (34093) wifi:<ba-add>idx:1 (ifx:0, XX:XX:XX:XX:XX:XX), tid:0, ssn:2, winSize:64
+I (35103) nodo: UDP logging -> 192.168.4.1:5555
+I (35103) nodo: udplog: descartadas=0 reintentadas=0 cola_llena=0
+I (35103) esp_netif_handlers: sta ip: 192.168.4.11, mask: 255.255.255.0, gw: 192.168.4.1
+I (35113) nodo: nvs: config escrita
+I (35113) wifi:state: run -> init (0x0)
+I (35113) wifi:pm stop, total sleep time: 3490785 us / 4061397 us
+I (35123) wifi:<ba-del>idx:1, tid:0
+I (35123) wifi:<ba-del>idx:0, tid:7
+I (35123) wifi:new:<1,0>, old:<1,1>, ap:<1,1>, sta:<1,0>, prof:1, snd_ch_cfg:0x0
+I (35133) wifi:mode : softAP (XX:XX:XX:XX:XX:XX)
+I (35143) nodo: con: VALIDANDO -> ARRANQUE (wifi_up)
+I (39143) wifi:flush txq
+I (39143) wifi:stop sw txq
+I (39143) wifi:lmac stop hw txq
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x28 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4037e015
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x1534
+load:0x403c8700,len:0xda0
+load:0x403cb700,len:0x2fdc
+entry 0x403c8908
+I (24) boot: ESP-IDF v6.0.3 2nd stage bootloader
+I (24) boot: compile time Dec  1 2026 23:24:59
+I (24) boot: Multicore bootloader
+I (25) boot: chip revision: v0.2
+I (27) boot: efuse block revision: v1.4
+I (31) boot.esp32s3: Boot SPI Speed : 80MHz
+I (35) boot.esp32s3: SPI Mode       : DIO
+I (38) boot.esp32s3: SPI Flash Size : 8MB
+I (42) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (55) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (68) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (75) boot:  3 ota_0            OTA app          00 10 00020000 00300000
+I (81) boot:  4 ota_1            OTA app          00 11 00320000 00300000
+I (88) boot: End of partition table
+I (91) esp_image: segment 0: paddr=00020020 vaddr=3c0c0020 size=39418h (234520) map
