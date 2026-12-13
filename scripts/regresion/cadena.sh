@@ -14,7 +14,8 @@ FW=${TMPDIR:-/tmp}/cadena-fw-$V
 mkdir -p "$FW/banco" "$FW/prod"
 [ -f "$FW/banco/firmware_v0.0.0-$V-bench.bin" ] || gh run download "$RUN_BANCO" -n "firmware-v0.0.0-$V-bench" -D "$FW/banco" >/dev/null
 [ -f "$FW/prod/firmware_v0.0.0-$V.bin" ] || gh run download "$RUN_PROD" -n "firmware-v0.0.0-$V" -D "$FW/prod" >/dev/null
-OUT=test-results/cadena-$(date -u +%Y%m%dT%H%M%SZ)
+ZONA_HORA=${ZONA_HORA:-America/Santo_Domingo}   # §1.6: hora de la casa con desfase, nunca UTC ni «−4» a mano
+OUT=test-results/cadena-$(TZ=$ZONA_HORA date +%Y%m%dT%H%M%S%z)
 mkdir -p "$OUT"
 
 B=tests/bench
@@ -50,7 +51,7 @@ TF="$B/test_villa2.py::test_tc_log_04_no_udp_log_in_production $B/test_ota.py::t
 # Dentro del contenedor: las variables llegan por -e; las comillas simples impiden que este shell las expanda
 CADENA='
 PY="/opt/bench-venv/bin/python -m pytest -rA --tb=short -p no:cacheprovider"   # --tb=short: sin variables locales (cabeceras con el token, 2026-11-21)
-tanda() { echo "== tanda $1 $(date -u +%FT%TZ)"; }
+tanda() { echo "== tanda $1 $(TZ=$ZONA_HORA date +%FT%T%:z)"; }
 if [ -n "$T0" ]; then tanda 0; $PY $T0 --firmware-dir $FW/banco > $OUT/0-wdt.log 2>&1 || true; fi
 tanda A; $PY $TA --firmware-dir $FW/banco > $OUT/A.log 2>&1 || true
 tanda B; $PY $TB --firmware-dir $FW/banco > $OUT/B.log 2>&1 || true
@@ -60,11 +61,11 @@ tanda E; $PY $TE --firmware-dir $FW/banco > $OUT/E.log 2>&1 || true
 tanda F; $PY tests/bench -m journey --firmware-dir $FW/prod > $OUT/F-journey.log 2>&1 || true
 $PY $TF --firmware-dir $FW/prod > $OUT/F-produccion.log 2>&1 || true
 /opt/bench-venv/bin/python scripts/sin_mac.py $OUT   # ninguna MAC en la evidencia (2026-12-07)
-echo "== fin $(date -u +%FT%TZ)"
+echo "== fin $(TZ=$ZONA_HORA date +%FT%T%:z)"
 '
 docker rm -f cadena >/dev/null 2>&1 || true
 docker run -d --name cadena --network=host -u "$(id -u):$(id -g)" -e HOME=/tmp \
-  -e TESTBENCH_URL -e TESTBENCH_TOKEN -e OUT="$OUT" -e FW="$FW" \
+  -e TESTBENCH_URL -e TESTBENCH_TOKEN -e OUT="$OUT" -e FW="$FW" -e ZONA_HORA="$ZONA_HORA" \
   -e T0="$T0" -e TA="$TA" -e TB="$TB" -e TC="$TC" -e TD="$TD" -e TE="$TE" -e TF="$TF" \
   -v "$PWD:$PWD" -v "$FW:$FW" -w "$PWD" nodo-clima-piloto-dev:latest bash -c "$CADENA" >/dev/null
 echo "cadena lanzada $(date '+%F %T'); salida en $OUT; estado: docker logs cadena"

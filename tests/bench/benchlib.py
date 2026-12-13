@@ -12,6 +12,7 @@ import pytest
 import sys as _sys
 _sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "scripts"))
 from sin_mac import sin_mac, limpiar as limpiar_macs  # noqa: E402
+from horas import hora  # noqa: E402  (§1.6: hora de la casa con su desfase, nunca UTC)
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 PASSED = set()          # pasos del recorrido que han pasado en esta sesión
@@ -162,9 +163,6 @@ def partir_pegadas(textos: list) -> list:
     return out
 
 
-def hora_utc(t: float) -> str:
-    """HH:MM:SS.mmm UTC de un instante epoch (para cruzar la evidencia con el log del banco)."""
-    return time.strftime("%H:%M:%S", time.gmtime(t)) + f".{int(t * 1000) % 1000:03d}"
 
 
 def unirse_al_portal(tb, ssid, c, red="192.168.4.", intentos=2):
@@ -177,7 +175,7 @@ def unirse_al_portal(tb, ssid, c, red="192.168.4.", intentos=2):
         c.step(f"El banco se une al AP abierto {ssid} (intento {i})")
         t = time.time()
         ip = str(tb.sta_join(ssid, timeout=20).get("ip", ""))
-        c.note(f"- sta_join intento {i}: ip del banco `{ip}` ({hora_utc(t)} → {hora_utc(time.time())} UTC)")
+        c.note(f"- sta_join intento {i}: ip del banco `{ip}` ({hora(t)} → {hora(time.time())})")
         if ip.startswith(red):
             return ip
         tb.sta_leave()
