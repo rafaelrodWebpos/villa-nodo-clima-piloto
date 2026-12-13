@@ -125,3 +125,13 @@ Resueltos: FR-SEN-03 (2026-11-08, TC-SEN-04, H-70); JRN-01.7 con la imagen nueva
   en la ES32-1 la imagen con la autoprueba y comprobar `sht41=ok`. En el tablero quedan la
   ronda del FSD con la forma de `cfg` (`fsd_pending`), el firmware del portal que lee `cfg` y
   TC-ETH-16 en la ES32-T con la NVS de prueba (la grabación necesita autorización).
+
+## 2026-12-13, 12:55 p. m. · SHT41 de la ES32-1 después del arreglo F-007
+
+- **Qué se hizo:** el propietario reasentó el dupont rojo (VIN del SHT41, F-007 en la bitácora) y cambió el cable rojo del 3V3 de la ES32-1 al SHT41. Con el candado (AGUA avisada), se grabó en la ES32-1 la imagen de banco de main `1be835d` (run 49134893259, con la autoprueba del #29).
+- **Resultado: el SHT41 sigue sin responder.**
+  - JRN-01.0 a JRN-01.4 pasan. JRN-01.5 se saltó porque no había HA de prueba. **JRN-01.6 falla:** todas las mediciones dan `med: invalida (nack)` y la autoprueba da `res=falla sht41=falla:nack` en cada arranque. Evidencia en `test-results/20261213T123754-0400-1be835d/`.
+  - La sonda TC-HW-05 (`test-results/20261213T124738-0400-1be835d/`) da `idle sin_pull sda=1 scl=1`: las dos líneas están en alto, o sea que hay pull-ups externos en GPIO8/9.
+  - El escaneo da `ack=ninguno` en GPIO8/9, y también con SDA y SCL cruzados. **Ningún dispositivo contesta en el bus**, no es solo 0x44. La prueba marcó FAIL además porque la sonda no llegó a «Init complete»; la imagen de la CI se volvió a grabar (paso `finally`).
+- **Lectura:** con las líneas en alto y nadie que conteste, lo más probable es que el SHT41 no tenga GND, que no tenga 3,3 V en su pata VDD, o que SDA y SCL no lleguen a sus patas. Si los tres están bien, el sensor está dañado.
+- **Próximo paso (físico, del propietario):** medir con el tester en las patas del SHT41 (VDD contra GND ≈ 3,3 V) y la continuidad de GND, SDA (GPIO8) y SCL (GPIO9) desde la ES32-1 hasta el sensor. Antes de dar el paso exacto hace falta la foto del protoboard. Hasta entonces no se corren pruebas de la ES32-1.
