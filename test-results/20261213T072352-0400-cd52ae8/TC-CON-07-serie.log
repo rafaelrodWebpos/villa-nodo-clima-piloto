@@ -1,0 +1,25 @@
+I (13333) wifi:new:<1,0>, old:<1,1>, ap:<1,1>, sta:<255,255>, prof:1, snd_ch_cfg:0x0
+I (13333) wifi:station: XX:XX:XX:XX:XX:XX join, AID=1, bgn, 20
+I (13443) wifi:<ba-add>idx:2 (ifx:1, XX:XX:XX:XX:XX:XX), tid:7, ssn:0, winSize:64
+I (13533) wifi:<ba-add>idx:3 (ifx:1, XX:XX:XX:XX:XX:XX), tid:0, ssn:0, winSize:64
+I (15063) esp_netif_lwip: DHCP server assigned IP to a client, IP is: 192.168.4.2
+I (22503) wifi:mode : sta (XX:XX:XX:XX:XX:XX) + softAP (XX:XX:XX:XX:XX:XX)
+I (22503) wifi:enable tsf
+I (22523) nodo: wifi: intento 1
+I (22523) nodo: con: PORTAL -> VALIDANDO (envío)
+I (22523) portal: POST / -> probando
+I (22573) nodo: con: VALIDANDO -> VALIDANDO (envío)
+I (22573) portal: POST / -> ocupado
+I (22713) wifi:station: XX:XX:XX:XX:XX:XX leave, AID = 1, reason = 8, bss_flags is 33721443, bss:0x3fca6908
+I (22713) wifi:<ba-del>idx:3, tid:0
+I (22713) wifi:<ba-del>idx:2, tid:7
+I (22723) wifi:new:<1,1>, old:<1,0>, ap:<1,1>, sta:<0,0>, prof:1, snd_ch_cfg:0x0
+I (22733) wifi:scan in process, ignore set current channel
+W (22733) wifi:no need to send deauth when softap is sending deauth
+I (26363) nodo: wifi: intento 2
+I (30203) nodo: wifi: intento 3
+I (34033) nodo: wifi: intento 4
+I (37873) nodo: wifi: intento 5
+I (41713) nodo: wifi: intento 6
+I (42523) wifi:mode : softAP (XX:XX:XX:XX:XX:XX)
+I (42533) nodo: con: VALIDANDO -> PORTAL (wifi_down)
