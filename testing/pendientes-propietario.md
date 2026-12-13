@@ -145,3 +145,9 @@ Resueltos: FR-SEN-03 (2026-11-08, TC-SEN-04, H-70); JRN-01.7 con la imagen nueva
 - **Conclusión:** como fallan igual el sensor viejo y el nuevo, la causa está en lo que comparten: el protoboard, los cables amarillo y azul, el negro (GND), o las patas GPIO8, GPIO9 o GND de la ES32-1. **No se anota «sensor dañado» en F-007.**
 - **Prueba corregida:** TC-HW-05 daba PASSED si 0x44 aparecía en cualquier lista de ACK. Ahora exige que conteste solo 0x44, como en el cierre de la puerta 03 (2026-11-01). El PASSED de esta corrida no vale.
 - **Próximo paso (físico):** foto del protoboard y de las patas de la ES32-1 donde llegan los cables amarillo, azul y negro. Con ella, un paso con el tester: continuidad de cada cable desde la pata de la ES32-1 hasta la del SHT41, y VIN contra GND ≈ 3,3 V en el sensor.
+
+## 2026-12-13 · SHT41 de la ES32-1 APARCADO (decisión del propietario, regla 4.11)
+
+- La capacidad `sht41-wiring` está en `available: no`, con el campo `aparcada:` y su motivo: el cableado de dupont y protoboard del banco (F-007, ya actualizado por el PM). La señal I²C del SHT41 pasó con equipo real el 2026-11-01, y el clima es CONFORT.
+- `tests/bench/aparcadas.py` y el conftest ponen en xfail sin correr los 14 tests de banco que la necesitan: JRN-01.6, TC-LOG-03, TC-MED-01/02/06, TC-SEN-03/04/05, TC-HW-05, TC-WDT-01 y TC-TIME-03/04/05/06. Prueba de host: `tests/host/test_aparcadas.py`, que corre en la CI.
+- No se piden más fotos ni mediciones. El cableado definitivo se prueba en la villa (A-34). Para desaparcar: quitar `aparcada:` y volver a poner `available: yes` cuando la señal pase.
