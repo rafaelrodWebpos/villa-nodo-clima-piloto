@@ -372,6 +372,12 @@ commissioning:
       el bootloader carga la app de 0x20000 con la tabla de partitions.csv
     note: la NVS no se borró — el esqueleto no la usa; JRN-01.0 la borra como parte de su expect
 
+# nivel: (regla 4.1 del propietario, 2026-12-16): critico / importante / confort. El piloto es un nodo
+# de clima y medición: no tiene funciones CRÍTICAS (agua, sauna, gas, cargas, seguridad). Lo que usa el
+# banco (tier bench, bench+, target, field) es IMPORTANTE (medición, interfaz eléctrica y la plataforma
+# común: Wi-Fi, MQTT, hora, OTA, watchdog); lo que corre solo en CI (host, other) es CONFORT. La guardia
+# del banco (fork, pi/guardia_riesgo.py) rechaza lo que no trae nivel y lo CONFORT. Si una prueba pasa a
+# usar el banco, se sube a importante aquí; tests/host/test_nivel.py lo comprueba.
 tests:
   # JRN-01 — el recorrido ordinario de principio a fin (pregunta 2 del harness,
   # respondida por el propietario el 2026-10-31). Los pasos se ejecutan en orden
@@ -383,6 +389,7 @@ tests:
     wave: 1
     phase: 1
     tier: bench
+    nivel: importante
     verifies: [C-HW-02]
     needs: [bench-driver, hosted-ci, bench-flash, bench-serial-monitor, dut-board]
     procedure: gh workflow run build.yml -f variant=bench -f version=0.0.0 --ref main; artefacto firmware-v0.0.0-bench de ese run
@@ -417,6 +424,7 @@ tests:
     wave: 1
     phase: 1
     tier: bench
+    nivel: importante
     verifies: [T02, FR-POR-01, FR-ID-01]
     needs: [bench-driver, bench-serial-monitor, bench-portal-driver, dut-board]
     expect: >
@@ -447,6 +455,7 @@ tests:
     wave: 1
     phase: 1
     tier: bench
+    nivel: importante
     verifies: [T04, T05, FR-POR-06]
     needs: [bench-driver, bench-portal-driver, bench-wifi-ap, bench-serial-monitor, dut-board]
     expect: >
@@ -489,6 +498,7 @@ tests:
     wave: 1
     phase: 1
     tier: bench
+    nivel: importante
     verifies: [T01, T08, FR-LOG-02]   # T08: su parte de la Fase 1 (FSD 0.9.3)
     needs: [bench-driver, bench-wifi-ap, bench-serial-monitor, bench-udp-log-receiver, dut-board]
     expect: >
@@ -532,6 +542,7 @@ tests:
     wave: 1
     phase: 2
     tier: bench
+    nivel: importante
     verifies: [T11, FR-MQTT-06, FR-MQTT-08]
     needs: [bench-driver, bench-wifi-ap, bench-mqtt-broker, bench-serial-monitor, dut-board]
     expect: >
@@ -580,6 +591,7 @@ tests:
     wave: 1
     phase: 2
     tier: bench
+    nivel: importante
     verifies: [FR-HA-01]
     needs: [bench-driver, bench-wifi-ap, bench-mqtt-broker, home-assistant-test, dut-board]
     expect: >
@@ -616,6 +628,7 @@ tests:
     wave: 1
     phase: 2
     tier: bench+   # SNTP con pool.ntp.org necesita la salida a Internet del banco
+    nivel: importante
     verifies: [FR-MED-01, FR-MQTT-01, FR-MQTT-03, FR-TIME-01]
     needs: [bench-driver, bench-wifi-ap, bench-mqtt-broker, bench-ap-internet, bench-serial-monitor, sht41-wiring, dut-board]
     expect: >
@@ -646,6 +659,7 @@ tests:
     wave: 1
     phase: 2
     tier: bench
+    nivel: importante
     verifies: [FR-CON-05, FR-CFG-01]
     needs: [bench-driver, bench-wifi-ap, bench-operator-prompt, bench-mqtt-broker, bench-portal-driver, dut-board]
     expect: >
@@ -682,6 +696,7 @@ tests:
     wave: 1
     phase: 3
     tier: bench+
+    nivel: importante
     verifies: [T17, T19, FR-OTA-02, FR-OTA-06, FR-CFG-01]
     needs: [bench-driver, bench-wifi-ap, bench-ap-internet, bench-mqtt-broker, github-test-releases, dut-board]
     expect: >
@@ -705,6 +720,7 @@ tests:
     wave: 1
     phase: 3
     tier: bench+
+    nivel: importante
     verifies: [FR-OTA-07]
     needs: [bench-driver, bench-wifi-ap, bench-ap-internet, bench-mqtt-broker, bench-serial-monitor, github-test-releases, dut-board]
     expect: >
@@ -724,6 +740,7 @@ tests:
     wave: 1
     phase: 1
     tier: host
+    nivel: confort
     verifies: [FR-ID-01]
     needs: [hosted-ci]
     expect: >
@@ -740,6 +757,7 @@ tests:
     wave: 1
     phase: 1
     tier: host
+    nivel: confort
     verifies: [T01, T02, T03, T04, T05, T06, T07, T08, T09, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22, T23, T24, T25, T26, T27]   # el contrato host de §6.6 cubre T01–T27 (T27 desde 0.9.12, firmware en la ronda siguiente); T17–T23 en el núcleo (Fase 3), sus acciones en el adaptador OTA
     needs: [hosted-ci]
     regression: >
@@ -765,6 +783,7 @@ tests:
     wave: 1
     phase: 1
     tier: host
+    nivel: confort
     verifies: [FR-CON-02]
     needs: [hosted-ci]
     expect: >
@@ -781,6 +800,7 @@ tests:
     wave: 1
     phase: 1
     tier: bench
+    nivel: importante
     verifies: [FR-CON-02, T09, T10]
     needs: [bench-driver, bench-wifi-ap, bench-serial-monitor, dut-board]
     expect: >
@@ -809,6 +829,7 @@ tests:
     wave: 1
     phase: 1
     tier: bench
+    nivel: importante
     verifies: [T07]
     needs: [bench-driver, bench-flash, bench-portal-driver, bench-serial-monitor, dut-board]
     expect: >
@@ -833,6 +854,7 @@ tests:
     wave: 1
     phase: 1
     tier: bench
+    nivel: importante
     verifies: [FR-CON-06]
     needs: [bench-driver, bench-flash, bench-wifi-ap, bench-portal-driver, bench-serial-monitor, dut-board]
     expect: >
@@ -860,6 +882,7 @@ tests:
     wave: 1
     phase: 2
     tier: bench
+    nivel: importante
     verifies: [T12, T13, T15, FR-CON-02, FR-CON-04, FR-MQTT-06]
     needs: [bench-driver, bench-flash, bench-wifi-ap, bench-portal-driver, bench-mqtt-broker, bench-broker-outage, bench-serial-monitor, dut-board]
     expect: >
@@ -904,6 +927,7 @@ tests:
     wave: 1
     phase: 2
     tier: bench
+    nivel: importante
     verifies: [T14]
     needs: [bench-driver, bench-flash, bench-wifi-ap, bench-wifi-ap-outage, bench-portal-driver, bench-serial-monitor, dut-board]
     expect: >
@@ -928,6 +952,7 @@ tests:
     wave: 1
     phase: 2
     tier: bench
+    nivel: importante
     verifies: [T16, FR-CON-03, FR-MQTT-06]
     needs: [bench-driver, bench-flash, bench-wifi-ap, bench-wifi-ap-outage, bench-portal-driver, bench-mqtt-broker, bench-serial-monitor, dut-board]
     expect: >
@@ -952,6 +977,7 @@ tests:
     wave: 1
     phase: 1
     tier: host
+    nivel: confort
     verifies: [FR-POR-03]
     needs: [hosted-ci]
     expect: >
@@ -970,6 +996,7 @@ tests:
     wave: 1
     phase: 1
     tier: bench
+    nivel: importante
     verifies: [FR-POR-03]
     needs: [bench-driver, bench-serial-monitor, bench-portal-driver, dut-board]
     expect: >
@@ -1000,6 +1027,7 @@ tests:
     wave: 1
     phase: 1
     tier: host
+    nivel: confort
     verifies: [FR-POR-04]
     needs: [hosted-ci]
     expect: >
@@ -1025,6 +1053,7 @@ tests:
     wave: 1
     phase: 1
     tier: host
+    nivel: confort
     verifies: [FR-POR-04]
     needs: [hosted-ci]
     expect: >
@@ -1046,6 +1075,7 @@ tests:
     wave: 1
     phase: 1
     tier: bench
+    nivel: importante
     verifies: [FR-POR-04]
     needs: [bench-driver, bench-serial-monitor, bench-portal-driver, dut-board]
     expect: >
@@ -1079,6 +1109,7 @@ tests:
     wave: 1
     phase: 1
     tier: host
+    nivel: confort
     verifies: [FR-POR-02]
     needs: [hosted-ci]
     expect: >   # parte host de la primera fila de FR-POR-02 (FSD 0.9.5)
@@ -1098,6 +1129,7 @@ tests:
     wave: 1
     phase: 1
     tier: bench
+    nivel: importante
     verifies: [FR-POR-02]
     needs: [bench-driver, bench-serial-monitor, bench-portal-driver, dut-board]
     expect: >
@@ -1136,6 +1168,7 @@ tests:
     wave: 1
     phase: 1
     tier: bench
+    nivel: importante
     verifies: [FR-POR-02]
     needs: [bench-driver, bench-portal-driver, bench-portal-dns, dut-board]
     expect: >
@@ -1196,6 +1229,7 @@ tests:
     wave: 1
     phase: 1
     tier: bench
+    nivel: importante
     verifies: [FR-POR-05, T06]
     needs: [bench-driver, bench-serial-monitor, bench-portal-driver, bench-wifi-ap, bench-flash, dut-board]
     expect: >
@@ -1234,6 +1268,7 @@ tests:
     wave: 1
     phase: 1
     tier: host
+    nivel: confort
     verifies: [FR-POR-06]
     needs: [hosted-ci]
     expect: >
@@ -1251,6 +1286,7 @@ tests:
     wave: 1
     phase: 1
     tier: host
+    nivel: confort
     verifies: [FR-SEC-03]
     needs: [hosted-ci]
     expect: >
@@ -1268,6 +1304,7 @@ tests:
     wave: 1
     phase: 1
     tier: host
+    nivel: confort
     verifies: [FR-LOG-02]
     needs: [hosted-ci]
     expect: >
@@ -1286,6 +1323,7 @@ tests:
     wave: 1
     phase: 1
     tier: host
+    nivel: confort
     verifies: [FR-LOG-02, FR-LOG-03]
     needs: [hosted-ci]
     expect: >
@@ -1312,6 +1350,7 @@ tests:
     wave: 1
     phase: 1
     tier: host
+    nivel: confort
     verifies: [FR-LOG-02, FR-LOG-03]
     needs: [hosted-ci]
     expect: >
@@ -1333,6 +1372,7 @@ tests:
     wave: 1
     phase: 2
     tier: bench
+    nivel: importante
     verifies: [FR-LOG-03]
     needs: [bench-driver, bench-flash, bench-wifi-ap, bench-portal-driver, bench-mqtt-broker, bench-serial-monitor, sht41-wiring, dut-board]
     expect: >
@@ -1356,6 +1396,7 @@ tests:
     wave: 1
     phase: 2
     tier: other
+    nivel: confort
     verifies: [C-LOG-02]
     needs: [hosted-ci]
     expect: >
@@ -1381,6 +1422,7 @@ tests:
     wave: 1
     phase: 2
     tier: bench
+    nivel: importante
     verifies: [FR-LOG-01]
     needs: [bench-driver, bench-wifi-ap, bench-traffic-capture, dut-board]
     expect: >
@@ -1400,6 +1442,7 @@ tests:
     wave: 1
     phase: 1
     tier: other
+    nivel: confort
     verifies: [C-CFG-01]
     needs: [hosted-ci]
     expect: >
@@ -1416,6 +1459,7 @@ tests:
     wave: 1
     phase: 2   # FSD 0.9.4: la fila de cortes de FR-CFG-01 se observa con status (CR-TB-10)
     tier: bench
+    nivel: importante
     verifies: [FR-CFG-01]
     needs: [bench-driver, bench-flash, bench-wifi-ap, bench-portal-driver, bench-mqtt-broker, bench-operator-prompt, dut-board]
     expect: >
@@ -1450,6 +1494,7 @@ tests:
     wave: 1
     phase: 1
     tier: host
+    nivel: confort
     verifies: [FR-SEN-01]
     needs: [hosted-ci]
     expect: >
@@ -1465,6 +1510,7 @@ tests:
     wave: 1
     phase: 1
     tier: host
+    nivel: confort
     verifies: [FR-SEN-02]
     needs: [hosted-ci]
     expect: >
@@ -1480,6 +1526,7 @@ tests:
     wave: 1
     phase: 2
     tier: bench
+    nivel: importante
     verifies: [FR-MED-01]
     needs: [bench-driver, bench-flash, bench-wifi-ap, bench-portal-driver, bench-mqtt-broker, sht41-wiring, dut-board]
     expect: >
@@ -1502,6 +1549,7 @@ tests:
     wave: 1
     phase: 2
     tier: bench
+    nivel: importante
     verifies: [FR-MED-02]
     needs: [bench-driver, bench-flash, bench-wifi-ap, bench-portal-driver, bench-mqtt-broker, bench-broker-outage, sht41-wiring, dut-board]
     expect: >
@@ -1524,6 +1572,7 @@ tests:
     wave: 1
     phase: 1
     tier: host
+    nivel: confort
     verifies: [FR-MED-03]
     needs: [hosted-ci]
     expect: >
@@ -1539,6 +1588,7 @@ tests:
     wave: 1
     phase: 1
     tier: host
+    nivel: confort
     verifies: [FR-MED-04]
     needs: [hosted-ci]
     expect: >
@@ -1554,6 +1604,7 @@ tests:
     wave: 1
     phase: 1
     tier: host
+    nivel: confort
     verifies: [FR-MED-05]
     needs: [hosted-ci]
     expect: >
@@ -1569,6 +1620,7 @@ tests:
     wave: 1
     phase: 1
     tier: target
+    nivel: importante
     verifies: [FR-SEN-01]
     needs: [bench-driver, bench-flash, bench-serial-monitor, sht41-wiring, dut-board]
     expect: >
@@ -1595,6 +1647,7 @@ tests:
     wave: 1
     phase: 2
     tier: bench
+    nivel: importante
     verifies: [NFR-SEN-01]
     needs: [bench-driver, bench-flash, bench-wifi-ap, bench-portal-driver, bench-mqtt-broker, bench-operator-prompt, sht41-wiring, reference-instrument, dut-board]
     expect: >
@@ -1625,6 +1678,7 @@ tests:
     wave: 1
     phase: 2
     tier: bench
+    nivel: importante
     verifies: [FR-SEN-03]
     needs: [bench-driver, bench-flash, bench-wifi-ap, bench-portal-driver, bench-mqtt-broker, bench-serial-monitor, bench-operator-prompt, sht41-wiring, sda-disconnect, dut-board]
     expect: >
@@ -1653,6 +1707,7 @@ tests:
     wave: 1
     phase: 1
     tier: other
+    nivel: confort
     verifies: [C-HW-01, C-HW-02]
     needs: [hosted-ci]
     expect: >
@@ -1668,6 +1723,7 @@ tests:
     wave: 1
     phase: 1
     tier: target
+    nivel: importante
     verifies: [C-HW-01, C-HW-02]
     needs: [bench-driver, bench-chip-info, dut-board]
     expect: >
@@ -1689,6 +1745,7 @@ tests:
     wave: 1
     phase: 1
     tier: target
+    nivel: importante
     verifies: [C-HW-03]
     needs: [bench-driver, bench-flash, bench-serial-monitor, dut-board, hosted-ci]
     expect: >
@@ -1710,6 +1767,7 @@ tests:
     wave: 1
     phase: 1
     tier: target
+    nivel: importante
     verifies: [C-HW-04, C-HW-05]
     needs: [bench-driver, bench-flash, bench-serial-monitor, sht41-wiring, dut-board]
     expect: >
@@ -1732,6 +1790,7 @@ tests:
     wave: 1
     phase: 1
     tier: other
+    nivel: confort
     verifies: [C-HW-06]
     needs: [dut-board]
     expect: >
@@ -1755,6 +1814,7 @@ tests:
     wave: 1
     phase: 1
     tier: other
+    nivel: confort
     verifies: [C-HW-07]
     needs: [hosted-ci]
     expect: >
@@ -1770,6 +1830,7 @@ tests:
     wave: 1
     phase: 1
     tier: other
+    nivel: confort
     verifies: [C-HW-08]
     needs: [hosted-ci]
     expect: >
@@ -1785,6 +1846,7 @@ tests:
     wave: 1
     phase: 1
     tier: other
+    nivel: confort
     verifies: [C-BLD-01]
     needs: [hosted-ci]
     expect: >
@@ -1800,6 +1862,7 @@ tests:
     wave: 1
     phase: 1
     tier: other
+    nivel: confort
     verifies: [C-BLD-02]
     needs: [hosted-ci]
     expect: >
@@ -1815,6 +1878,7 @@ tests:
     wave: 1
     phase: 1
     tier: other
+    nivel: confort
     verifies: [C-BLD-03]
     needs: [hosted-ci]
     expect: >
@@ -1830,6 +1894,7 @@ tests:
     wave: 1
     phase: 3
     tier: other
+    nivel: confort
     verifies: [C-BLD-04]
     needs: [hosted-ci]
     expect: >
@@ -1850,6 +1915,7 @@ tests:
     wave: 1
     phase: 3
     tier: host
+    nivel: confort
     verifies: [FR-OTA-09]
     needs: [hosted-ci]
     expect: >
@@ -1861,6 +1927,7 @@ tests:
     wave: 1
     phase: 3
     tier: host
+    nivel: confort
     verifies: [FR-OTA-14, FR-OTA-02, FR-OTA-11, FR-OTA-13]
     needs: [hosted-ci]
     expect: >
@@ -1880,6 +1947,7 @@ tests:
     wave: 1
     phase: 3
     tier: host
+    nivel: confort
     verifies: [FR-OTA-05]
     needs: [hosted-ci]
     expect: >
@@ -1891,6 +1959,7 @@ tests:
     wave: 1
     phase: 3
     tier: host
+    nivel: confort
     verifies: [FR-OTA-12]
     needs: [hosted-ci]
     expect: >
@@ -1902,6 +1971,7 @@ tests:
     wave: 1
     phase: 3
     tier: host
+    nivel: confort
     verifies: [FR-MQTT-09]
     needs: [hosted-ci]
     expect: >
@@ -1924,6 +1994,7 @@ tests:
     wave: 1
     phase: 3
     tier: bench
+    nivel: importante
     verifies: [T18, FR-OTA-09, FR-MQTT-09]
     needs: [bench-driver, bench-flash, bench-wifi-ap, bench-portal-driver, bench-mqtt-broker, bench-serial-monitor, dut-board]
     expect: >
@@ -1950,6 +2021,7 @@ tests:
     wave: 1
     phase: 3
     tier: bench
+    nivel: importante
     verifies: [FR-OTA-04]
     needs: [bench-driver, bench-flash, bench-wifi-ap, bench-wifi-ap-outage, bench-portal-driver, bench-mqtt-broker, bench-serial-monitor, dut-board]
     expect: >
@@ -1975,6 +2047,7 @@ tests:
     wave: 1
     phase: 3
     tier: bench+
+    nivel: importante
     verifies: [FR-OTA-12, FR-OTA-01, T17, T20]
     needs: [bench-driver, bench-flash, bench-wifi-ap, bench-portal-driver, bench-mqtt-broker, bench-serial-monitor, bench-ap-internet, dut-board]
     expect: >
@@ -1992,6 +2065,7 @@ tests:
     wave: 1
     phase: 3
     tier: bench
+    nivel: importante
     verifies: [FR-OTA-03, T20]
     needs: [bench-driver, bench-flash, bench-wifi-ap, bench-portal-driver, bench-mqtt-broker, bench-serial-monitor, bench-dns-override, dut-board]
     expect: >
@@ -2009,6 +2083,7 @@ tests:
     wave: 1
     phase: 2
     tier: target
+    nivel: importante
     verifies: [NFR-WDT-01]
     needs: [bench-driver, bench-flash, bench-wifi-ap, bench-portal-driver, bench-mqtt-broker, bench-serial-write, bench-serial-monitor, dut-board]
     expect: >
@@ -2028,6 +2103,7 @@ tests:
     wave: 1
     phase: 2
     tier: bench
+    nivel: importante
     verifies: [FR-MQTT-07]
     needs: [bench-driver, bench-flash, bench-wifi-ap, bench-portal-driver, bench-mqtt-auth, bench-serial-monitor, dut-board]
     expect: >
@@ -2048,6 +2124,7 @@ tests:
     wave: 1
     phase: 2
     tier: bench
+    nivel: importante
     verifies: [FR-LOG-02]
     needs: [bench-driver, bench-flash, bench-wifi-ap, bench-portal-driver, bench-mqtt-broker, bench-traffic-capture, bench-serial-monitor, dut-board]
     expect: >
@@ -2068,6 +2145,7 @@ tests:
     wave: 1
     phase: 3
     tier: bench+
+    nivel: importante
     verifies: [FR-OTA-05]
     needs: [bench-driver, bench-flash, bench-wifi-ap, bench-portal-driver, bench-mqtt-broker, bench-serial-monitor, bench-ap-internet, github-test-releases, dut-board]
     expect: >
@@ -2083,6 +2161,7 @@ tests:
     wave: 1
     phase: 3
     tier: bench+
+    nivel: importante
     verifies: [FR-OTA-08, T22, FR-MQTT-09]
     needs: [bench-driver, bench-flash, bench-wifi-ap, bench-portal-driver, bench-mqtt-broker, bench-serial-monitor, bench-ap-internet, github-test-releases, bench-wifi-ap-outage, dut-board]
     expect: >
@@ -2098,6 +2177,7 @@ tests:
     wave: 1
     phase: 3
     tier: bench+
+    nivel: importante
     verifies: [FR-OTA-10, T21]
     needs: [bench-driver, bench-flash, bench-wifi-ap, bench-portal-driver, bench-mqtt-broker, bench-serial-monitor, bench-ap-internet, github-test-releases, dut-board]
     expect: >
@@ -2113,6 +2193,7 @@ tests:
     wave: 1
     phase: 3
     tier: bench+
+    nivel: importante
     verifies: [NFR-OTA-01]
     needs: [bench-driver, bench-flash, bench-wifi-ap, bench-portal-driver, bench-mqtt-broker, bench-serial-monitor, bench-ap-internet, github-test-releases, dut-board]
     expect: >
@@ -2130,6 +2211,7 @@ tests:
     wave: 1
     phase: 3
     tier: bench
+    nivel: importante
     verifies: [FR-OTA-13]
     needs: [bench-driver, bench-flash, bench-wifi-ap, bench-portal-driver, bench-mqtt-broker, bench-serial-monitor, dut-board]
     expect: >
@@ -2147,6 +2229,7 @@ tests:
     wave: 1
     phase: 3
     tier: bench+
+    nivel: importante
     verifies: [T17]
     needs: [bench-driver, bench-flash, bench-wifi-ap, bench-portal-driver, bench-mqtt-broker, bench-serial-monitor, bench-ap-internet, bench-operator-prompt, github-test-releases, dut-board]
     expect: >
@@ -2164,6 +2247,7 @@ tests:
     wave: 1
     phase: 3
     tier: other
+    nivel: confort
     verifies: [FR-OTA-05, FR-OTA-13]
     needs: [hosted-ci]
     expect: >
@@ -2178,6 +2262,7 @@ tests:
     wave: 1
     phase: 3
     tier: other
+    nivel: confort
     verifies: [FR-OTA-07]
     needs: [hosted-ci]
     expect: >
@@ -2191,6 +2276,7 @@ tests:
     wave: 1
     phase: 3
     tier: host
+    nivel: confort
     verifies: [FR-OTA-08]
     needs: [hosted-ci]
     expect: >
@@ -2209,6 +2295,7 @@ tests:
     wave: 1
     phase: 3
     tier: bench+
+    nivel: importante
     verifies: [FR-OTA-08]
     needs: [bench-driver, bench-flash, bench-wifi-ap, bench-portal-driver, bench-mqtt-broker, bench-serial-monitor, bench-ap-internet, github-test-releases, dut-board]
     expect: >
@@ -2224,6 +2311,7 @@ tests:
     wave: 1
     phase: 3
     tier: bench
+    nivel: importante
     verifies: [FR-CON-03, FR-CON-04, FR-CON-01]
     needs: [bench-driver, bench-flash, bench-wifi-ap, bench-wifi-ap-outage, bench-portal-driver, bench-mqtt-broker, bench-broker-outage, bench-serial-monitor, dut-board]
     expect: >
@@ -2240,6 +2328,7 @@ tests:
     wave: 1
     phase: 4
     tier: host
+    nivel: confort
     verifies: [FR-CON-08]
     needs: [hosted-ci]
     expect: >
@@ -2253,6 +2342,7 @@ tests:
     wave: 1
     phase: 4
     tier: host
+    nivel: confort
     verifies: [FR-CON-08]
     needs: [hosted-ci]
     expect: >
@@ -2266,6 +2356,7 @@ tests:
     wave: 1
     phase: 4
     tier: bench
+    nivel: importante
     verifies: [FR-CON-08]
     needs: [bench-driver, bench-flash, bench-wifi-ap, bench-dhcp-off, bench-mqtt-broker, bench-serial-monitor, dut-board]
     expect: >
@@ -2281,6 +2372,7 @@ tests:
     wave: 1
     phase: 4
     tier: host
+    nivel: confort
     verifies: [FR-CON-09, T27]
     needs: [hosted-ci]
     expect: >
@@ -2294,6 +2386,7 @@ tests:
     wave: 1
     phase: 4
     tier: bench
+    nivel: importante
     verifies: [FR-CON-09, T27]
     needs: [bench-driver, bench-flash, bench-wifi-ap, bench-mqtt-broker, bench-broker-outage, bench-serial-monitor, dut-board]
     expect: >
@@ -2322,6 +2415,7 @@ tests:
     wave: 1
     phase: 3
     tier: other
+    nivel: confort
     verifies: [NFR-SEC-02]
     needs: [hosted-ci]
     expect: >
@@ -2337,6 +2431,7 @@ tests:
     wave: 1
     phase: 1
     tier: other
+    nivel: confort
     verifies: [C-HW-04, C-HW-05]
     needs: [hosted-ci]
     expect: >
@@ -2353,6 +2448,7 @@ tests:
     wave: 1
     phase: 1
     tier: bench
+    nivel: importante
     verifies: [FR-POR-07]
     needs: [bench-driver, bench-flash, bench-wifi-ap, bench-portal-driver, bench-serial-monitor, dut-board]
     expect: >
@@ -2377,6 +2473,7 @@ tests:
     wave: 1
     phase: 2
     tier: host
+    nivel: confort
     verifies: [FR-MQTT-08]
     needs: [hosted-ci]
     expect: >
@@ -2394,6 +2491,7 @@ tests:
     wave: 1
     phase: 2
     tier: bench
+    nivel: importante
     verifies: [FR-CON-01]
     needs: [bench-driver, bench-flash, bench-wifi-ap, bench-wifi-ap-outage, bench-portal-driver, bench-mqtt-broker, bench-serial-monitor, dut-board]
     expect: >
@@ -2420,6 +2518,7 @@ tests:
     wave: 1
     phase: S1   # puerta de seguridad S1 (FSD 0.9.8, §3.5)
     tier: bench
+    nivel: importante
     verifies: [FR-POR-08, T24]
     needs: [bench-driver, bench-flash, bench-portal-driver, bench-serial-monitor, dut-board]
     expect: >
@@ -2450,6 +2549,7 @@ tests:
     wave: 1
     phase: S1   # puerta de seguridad S1 (FSD 0.9.8, §3.5)
     tier: host
+    nivel: confort
     verifies: [FR-POR-09]
     needs: [hosted-ci]
     expect: >
@@ -2475,6 +2575,7 @@ tests:
     wave: 1
     phase: S1   # puerta de seguridad S1 (FSD 0.9.8, §3.5)
     tier: host
+    nivel: confort
     verifies: [FR-POR-10]
     needs: [hosted-ci]
     expect: >
@@ -2512,6 +2613,7 @@ tests:
     wave: 1
     phase: S1   # puerta de seguridad S1 (FSD 0.9.8, §3.5)
     tier: host
+    nivel: confort
     verifies: [FR-CON-07]
     needs: [hosted-ci]
     expect: >
@@ -2524,6 +2626,7 @@ tests:
     wave: 1
     phase: S1
     tier: bench
+    nivel: importante
     verifies: [FR-CON-07]
     needs: [bench-driver, bench-flash, bench-wifi-ap, bench-wifi-ap-outage, bench-portal-driver, bench-serial-monitor, dut-board]
     expect: >
@@ -2554,6 +2657,7 @@ tests:
     wave: 1
     phase: 2
     tier: bench
+    nivel: importante
     verifies: [FR-CON-01, FR-CON-09, T27]
     needs: [bench-driver, bench-flash, bench-wifi-ap, bench-portal-driver, bench-mqtt-broker, bench-broker-outage, bench-serial-monitor, dut-board]
     expect: >
@@ -2581,6 +2685,7 @@ tests:
     wave: 1
     phase: 2
     tier: host
+    nivel: confort
     verifies: [FR-TIME-02]
     needs: [hosted-ci]
     expect: >
@@ -2598,6 +2703,7 @@ tests:
     wave: 1
     phase: 2
     tier: host
+    nivel: confort
     verifies: [FR-TIME-04, FR-TIME-06]
     needs: [hosted-ci]
     expect: >
@@ -2623,6 +2729,7 @@ tests:
     wave: 1
     phase: 2
     tier: bench
+    nivel: importante
     verifies: [NFR-WDT-01]
     when: >
       regla del propietario (2026-11-23): primera versión completa antes de instalar (S2) y
@@ -2683,6 +2790,7 @@ tests:
     wave: 1
     phase: 2
     tier: bench+
+    nivel: importante
     verifies: [FR-MED-06]
     needs: [bench-driver, bench-flash, bench-wifi-ap, bench-portal-driver, bench-mqtt-broker, bench-broker-outage, bench-ap-internet, bench-serial-monitor, sht41-wiring, dut-board]
     expect: >
@@ -2706,6 +2814,7 @@ tests:
     wave: 1
     phase: 2
     tier: bench+
+    nivel: importante
     verifies: [FR-TIME-04]
     needs: [bench-driver, bench-flash, bench-wifi-ap, bench-portal-driver, bench-mqtt-broker, bench-ap-internet, bench-sntp-block, bench-serial-monitor, sht41-wiring, dut-board]
     expect: >
@@ -2731,6 +2840,7 @@ tests:
     wave: 1
     phase: 2
     tier: bench+
+    nivel: importante
     verifies: [FR-TIME-03, FR-MQTT-03]
     needs: [bench-driver, bench-wifi-ap, bench-mqtt-broker, bench-ap-internet, bench-sntp-block, bench-operator-prompt, bench-serial-monitor, sht41-wiring, dut-board]
     expect: >
@@ -2766,6 +2876,7 @@ tests:
     wave: 1
     phase: 2
     tier: bench+
+    nivel: importante
     verifies: [FR-TIME-02]
     needs: [bench-driver, bench-wifi-ap, bench-mqtt-broker, bench-ap-internet, bench-sntp-block, bench-serial-write, bench-serial-monitor, dut-board]
     expect: >
@@ -2790,6 +2901,7 @@ tests:
     wave: 1
     phase: 2
     tier: bench
+    nivel: importante
     verifies: [FR-TIME-05]
     needs: [bench-driver, bench-flash, bench-wifi-ap, bench-portal-driver, bench-mqtt-broker, bench-serial-monitor, sht41-wiring, dut-board]
     expect: >
@@ -2812,6 +2924,7 @@ tests:
     wave: 1
     phase: 2
     tier: bench
+    nivel: importante
     verifies: [FR-TIME-06]
     needs: [bench-driver, bench-flash, bench-wifi-ap, bench-portal-driver, bench-mqtt-broker, bench-serial-monitor, sht41-wiring, dut-board]
     expect: >
@@ -2842,6 +2955,7 @@ tests:
     wave: 1
     phase: 2
     tier: host
+    nivel: confort
     verifies: [FR-MQTT-02]
     needs: [hosted-ci]
     expect: >
@@ -2860,6 +2974,7 @@ tests:
     wave: 1
     phase: 2
     tier: host
+    nivel: confort
     verifies: [FR-MQTT-08]
     expect: >
       el serializador de status da los 9 campos de §9.3 en su orden y con sus
@@ -2877,6 +2992,7 @@ tests:
     wave: 1
     phase: 2
     tier: bench
+    nivel: importante
     verifies: [FR-HA-01, FR-MQTT-04]
     needs: [bench-driver, bench-flash, bench-wifi-ap, bench-portal-driver, bench-mqtt-broker, bench-serial-monitor, dut-board]
     expect: >
@@ -2905,6 +3021,7 @@ tests:
     wave: 1
     phase: 2
     tier: bench
+    nivel: importante
     verifies: [FR-MQTT-05]
     needs: [bench-driver, bench-flash, bench-wifi-ap, bench-portal-driver, bench-mqtt-broker, bench-operator-prompt, dut-board]
     expect: >
@@ -2934,6 +3051,7 @@ tests:
     wave: 1
     phase: 2
     tier: host
+    nivel: confort
     verifies: [FR-HA-02, FR-HA-03]
     needs: [hosted-ci]
     expect: >
@@ -2954,6 +3072,7 @@ tests:
     wave: 1           # la protección es parte del camino estándar en un repo público
     phase: 1
     tier: other
+    nivel: confort
     verifies: [NFR-SEC-01]
     needs: [hosted-ci]
     expect: gitleaks sobre árbol e historial sin hallazgos; lista de patrones de la instalación sin coincidencias
@@ -2971,6 +3090,7 @@ tests:
     wave: 1
     phase: 1
     tier: other
+    nivel: confort
     verifies: [C-LOG-01]
     needs: [hosted-ci]
     expect: la imagen de producción no contiene NODO-BENCH-IMAGE y la de banco sí (cada ejecución verifica la suya)
@@ -2988,6 +3108,7 @@ tests:
     wave: 1
     phase: 5
     tier: host
+    nivel: confort
     verifies: [FR-MQTT-10, FR-MQTT-11]
     needs: [hosted-ci]
     expect: >
@@ -3004,6 +3125,7 @@ tests:
     wave: 1
     phase: 5
     tier: host
+    nivel: confort
     verifies: [FR-MQTT-08, FR-MQTT-11]
     needs: [hosted-ci]
     expect: >
@@ -3018,6 +3140,7 @@ tests:
     wave: 1
     phase: 5
     tier: bench+
+    nivel: importante
     verifies: [FR-MQTT-10, FR-MQTT-11]
     needs: [bench-driver, bench-flash, bench-wifi-ap, bench-wifi-ap-outage, bench-ap-internet, bench-mqtt-broker, bench-broker-outage, bench-serial-monitor, dut-board]
     expect: >
@@ -3033,6 +3156,7 @@ tests:
     wave: 1
     phase: 5
     tier: host
+    nivel: confort
     verifies: [FR-TIME-07, FR-TIME-08]
     needs: [hosted-ci]
     expect: >
@@ -3048,6 +3172,7 @@ tests:
     wave: 1
     phase: 5
     tier: bench+
+    nivel: importante
     verifies: [FR-TIME-01, FR-TIME-08]
     needs: [bench-driver, bench-flash, bench-wifi-ap, bench-ap-internet, bench-mqtt-broker, bench-serial-monitor, dut-board]
     expect: >
@@ -3062,6 +3187,7 @@ tests:
     wave: 1
     phase: 5
     tier: bench
+    nivel: importante
     verifies: [FR-TIME-01, FR-TIME-07]
     needs: [bench-driver, bench-flash, bench-wifi-ap, bench-ntp-lan, bench-mqtt-broker, bench-serial-monitor, dut-board]
     expect: >
@@ -3075,6 +3201,7 @@ tests:
     wave: 1
     phase: 5
     tier: field
+    nivel: importante
     verifies: [FR-TIME-07]
     needs: [field-site]
     expect: >
@@ -3088,6 +3215,7 @@ tests:
     wave: 1
     phase: 5
     tier: other
+    nivel: confort
     verifies: [FR-TIME-07, C-CFG-01]
     needs: [hosted-ci]
     expect: >
@@ -3102,6 +3230,7 @@ tests:
     wave: 1
     phase: 5
     tier: host
+    nivel: confort
     verifies: [FR-POR-03, FR-POR-04]
     needs: [hosted-ci]
     expect: >
