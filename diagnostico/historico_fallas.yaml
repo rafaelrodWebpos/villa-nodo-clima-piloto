@@ -1,0 +1,51 @@
+# Hoja de datos del histórico de fallas del nodo-clima (piloto) (IBM: falla → causa probable → revisión recomendada).
+# Mismo formato que la hoja de agua v2 y la de seguridad (diagnostico/historico_fallas.yaml) y que el paquete del histórico
+# (Villa-Automatizacion, compartido/pantallas/paquete-historico/). Sin datos de ninguna casa (repo público).
+# - Fuente única: testing/sintomas.md (PIL-I2C-01, PIL-I2C-02, PIL-SEN-01). Esta hoja los resume; si cambian, cambia esta hoja
+#   (scripts/ci/historico_check.py: los códigos están en sintomas.md y las pruebas en el plan). No hay procedimientos A-34
+#   en YAML para este nodo todavía: `procedimiento: null`.
+# - `modo_falla` (decisión del propietario, 16-dic-2026): código PIL-MF-nn (PIL = el prefijo de los códigos A-34 de este nodo).
+#   El número nn es la fila de la tabla de 20 modos de falla del FSD (FSD-nodo-clima §23). Las tres fallas son de sensor:
+#   fila 12 («Sensor desconectado, fuera de rango, atascado o con ruido»). La columna «Código MF» llega al FSD con su próxima
+#   ronda (H-05); entonces se confirma.
+# - `tiempo_solucion_min`: ESTIMADO del autor (rango mínimo y máximo, con la pieza a mano), no medido.
+# - `ve_el_propietario`: lo que se nota en casa o en el aviso, sin tecnicismos.
+# - `lado_seguro`: qué hace el nodo solo. El nodo de clima solo mide: no tiene actuadores (FSD §23, fila 13).
+# - Regla P-009 (13-dic-2026): ante «el sensor no contesta», el primer paso es la foto del reverso de la placa y comparar cada
+#   cable con los pines del firmware, antes del tester y antes de cambiar nada.
+version: 2
+nodo: nodo-clima
+fallas:
+- codigo: PIL-I2C-01
+  modo_falla: PIL-MF-12
+  modo_de_falla: el sensor de temperatura y humedad no contesta y el bus da ACK en muchas direcciones (línea al aire o cable en otro pin)
+  senal: i2c
+  ve_el_propietario: el panel no muestra temperatura ni humedad del cuarto; cada ciclo sale lectura inválida
+  causa_probable: [línea del bus al aire (sin pull-up que la sostenga), SDA o SCL en otro pin que el firmware no maneja]
+  primera_revision: foto del reverso de la placa; seguir cada cable hasta su pin IO y compararlo con SDA = IO8 y SCL = IO9 (regla P-009), antes de usar el tester
+  tiempo_solucion_min: [15, 60]
+  lado_seguro: 'el nodo no publica basura: marca la lectura inválida y sigue; no tiene actuadores'
+  procedimiento: null
+  pruebas_plan: [TC-HW-05]
+- codigo: PIL-I2C-02
+  modo_falla: PIL-MF-12
+  modo_de_falla: el sensor de temperatura y humedad no contesta y el bus no da ACK con las líneas en alto
+  senal: i2c
+  ve_el_propietario: el panel no muestra temperatura ni humedad del cuarto; cada ciclo sale lectura inválida (nack)
+  causa_probable: [sensor sin alimentación (VIN o GND sueltos), cable cortado, SDA y SCL cruzados o en otro pin]
+  primera_revision: foto del reverso (pines contra el firmware) y mirar que VIN y GND del sensor lleguen a 3V3 y GND (regla P-009)
+  tiempo_solucion_min: [15, 60]
+  lado_seguro: 'el nodo no publica basura: marca la lectura inválida y sigue; no tiene actuadores'
+  procedimiento: null
+  pruebas_plan: [TC-HW-05, TC-SEN-04]
+- codigo: PIL-SEN-01
+  modo_falla: PIL-MF-12
+  modo_de_falla: 'lecturas del sensor que saltan: a ratos inválidas (crc o nack) entre lecturas buenas'
+  senal: sensor
+  ve_el_propietario: la temperatura y la humedad aparecen y desaparecen en el panel sin ningún patrón de hora
+  causa_probable: [contacto sulfatado (salitre de playa), conector flojo, cable largo sin trenzar cerca de una carga]
+  primera_revision: 'foto de cerca del conector y de las puntas del cable: buscar verde o blanco en el cobre, o un cable que se mueve'
+  tiempo_solucion_min: [20, 90]
+  lado_seguro: una lectura inválida no se publica ni genera punto de rocío; el nodo sigue midiendo; no tiene actuadores
+  procedimiento: null
+  pruebas_plan: [TC-SEN-02, TC-MED-04]
