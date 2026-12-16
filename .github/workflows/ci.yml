@@ -49,6 +49,8 @@ jobs:
           python3 scripts/ci/plan_check.py testing/test-plan.yaml
       - name: Nivel de riesgo de cada prueba del plan (reglas 4.1 y 4.12; lo que usa el banco no es CONFORT)
         run: python3 tests/host/test_nivel.py
+      - name: A-34 hoja de fallas del piloto — códigos PIL, PIL-MF-nn, pruebas del plan y tiempos
+        run: python3 scripts/ci/historico_check.py
 
   config-checks:        # revisión + CI (nivel other): TC-CFG-01 · C-CFG-01, TC-HW-04 · C-HW-04/05, TC-HW-07, TC-HW-08
     runs-on: ubuntu-latest
