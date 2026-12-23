@@ -13,7 +13,7 @@ _____________ test_tc_ota_17_abort_slow_download_then_new_command ______________
 testbench = <testbench_driver.TestbenchDriver object at 0x77c8d3237b60>
 dut_slot = 'SLOT1', dut_mac = 'XX:XX:XX:XX:XX:XX'
 firmware = {'ci_run': None, 'commit': None, 'dir': PosixPath('/tmp/cadena-fw-9e80669/banco'), 'variant': 'bench', ...}
-run_dir = PosixPath('/home/rafael_rodriguez/villa/villa-nodo-clima-piloto/test-results/20261121T154507Z-9c25407')
+run_dir = PosixPath('/home/usuario/villa/villa-nodo-clima-piloto/test-results/20261121T154507Z-9c25407')
 tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-3/test_tc_ota_17_abort_slow_down0')
 
     def test_tc_ota_17_abort_slow_download_then_new_command(testbench, dut_slot, dut_mac, firmware, run_dir, tmp_path):
