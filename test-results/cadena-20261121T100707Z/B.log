@@ -17,7 +17,7 @@ _________________________ test_tc_con_03_wifi_backoff __________________________
 testbench = <testbench_driver.TestbenchDriver object at 0x729715987ec0>
 dut_slot = 'SLOT1', dut_mac = 'XX:XX:XX:XX:XX:XX'
 firmware = {'ci_run': None, 'commit': None, 'dir': PosixPath('/tmp/cadena-fw-9e80669/banco'), 'variant': 'bench', ...}
-run_dir = PosixPath('/home/rafael_rodriguez/villa/villa-nodo-clima-piloto/test-results/20261121T104022Z-0f1e85c')
+run_dir = PosixPath('/home/usuario/villa/villa-nodo-clima-piloto/test-results/20261121T104022Z-0f1e85c')
 tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-1/test_tc_con_03_wifi_backoff0')
 
 >   ???
@@ -219,7 +219,7 @@ During handling of the above exception, another exception occurred:
 testbench = <testbench_driver.TestbenchDriver object at 0x729715987ec0>
 dut_slot = 'SLOT1', dut_mac = 'XX:XX:XX:XX:XX:XX'
 firmware = {'ci_run': None, 'commit': None, 'dir': PosixPath('/tmp/cadena-fw-9e80669/banco'), 'variant': 'bench', ...}
-run_dir = PosixPath('/home/rafael_rodriguez/villa/villa-nodo-clima-piloto/test-results/20261121T104022Z-0f1e85c')
+run_dir = PosixPath('/home/usuario/villa/villa-nodo-clima-piloto/test-results/20261121T104022Z-0f1e85c')
 tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-1/test_tc_log_08_udp_log_unicast0')
 
     def test_tc_log_08_udp_log_unicast_only(testbench, dut_slot, dut_mac, firmware, run_dir, tmp_path):
@@ -461,7 +461,7 @@ During handling of the above exception, another exception occurred:
 testbench = <testbench_driver.TestbenchDriver object at 0x729715987ec0>
 dut_slot = 'SLOT1', dut_mac = 'XX:XX:XX:XX:XX:XX'
 firmware = {'ci_run': None, 'commit': None, 'dir': PosixPath('/tmp/cadena-fw-9e80669/banco'), 'variant': 'bench', ...}
-run_dir = PosixPath('/home/rafael_rodriguez/villa/villa-nodo-clima-piloto/test-results/20261121T104022Z-0f1e85c')
+run_dir = PosixPath('/home/usuario/villa/villa-nodo-clima-piloto/test-results/20261121T104022Z-0f1e85c')
 tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-1/test_tc_log_08_udp_log_unicast0')
 
     def test_tc_log_08_udp_log_unicast_only(testbench, dut_slot, dut_mac, firmware, run_dir, tmp_path):
@@ -708,7 +708,7 @@ During handling of the above exception, another exception occurred:
 testbench = <testbench_driver.TestbenchDriver object at 0x729715987ec0>
 dut_slot = 'SLOT1', dut_mac = 'XX:XX:XX:XX:XX:XX'
 firmware = {'ci_run': None, 'commit': None, 'dir': PosixPath('/tmp/cadena-fw-9e80669/banco'), 'variant': 'bench', ...}
-run_dir = PosixPath('/home/rafael_rodriguez/villa/villa-nodo-clima-piloto/test-results/20261121T104022Z-0f1e85c')
+run_dir = PosixPath('/home/usuario/villa/villa-nodo-clima-piloto/test-results/20261121T104022Z-0f1e85c')
 tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-1/test_tc_log_08_udp_log_unicast0')
 
     def test_tc_log_08_udp_log_unicast_only(testbench, dut_slot, dut_mac, firmware, run_dir, tmp_path):

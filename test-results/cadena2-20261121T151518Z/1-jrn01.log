@@ -10,7 +10,7 @@ ________________________ test_jrn_01_3_wifi_and_udp_log ________________________
 
 testbench = <testbench_driver.TestbenchDriver object at 0x7dcc320ee5d0>
 dut_slot = 'SLOT1'
-run_dir = PosixPath('/home/rafael_rodriguez/villa/villa-nodo-clima-piloto/test-results/20261121T151521Z-722ecc3')
+run_dir = PosixPath('/home/usuario/villa/villa-nodo-clima-piloto/test-results/20261121T151521Z-722ecc3')
 firmware = {'ci_run': None, 'commit': None, 'dir': PosixPath('/tmp/cadena-fw-9e80669/banco'), 'variant': 'bench', ...}
 
     def test_jrn_01_3_wifi_and_udp_log(testbench, dut_slot, run_dir, firmware):

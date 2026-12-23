@@ -13,7 +13,7 @@ ________________________ test_jrn_02_1_ota_to_b1_and_b2 ________________________
 testbench = <testbench_driver.TestbenchDriver object at 0x7520fa684530>
 dut_slot = 'SLOT1', dut_mac = 'XX:XX:XX:XX:XX:XX'
 firmware = {'ci_run': None, 'commit': None, 'dir': PosixPath('/tmp/cadena-fw-9e80669/banco'), 'variant': 'bench', ...}
-run_dir = PosixPath('/home/rafael_rodriguez/villa/villa-nodo-clima-piloto/test-results/20261121T115644Z-5334375')
+run_dir = PosixPath('/home/usuario/villa/villa-nodo-clima-piloto/test-results/20261121T115644Z-5334375')
 tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-3/test_jrn_02_1_ota_to_b1_and_b20')
 
     def test_jrn_02_1_ota_to_b1_and_b2(testbench, dut_slot, dut_mac, firmware, run_dir, tmp_path):
@@ -55,7 +55,7 @@ ____________ test_jrn_02_2_rollback_when_new_image_never_operative _____________
 testbench = <testbench_driver.TestbenchDriver object at 0x7520fa684530>
 dut_slot = 'SLOT1', dut_mac = 'XX:XX:XX:XX:XX:XX'
 firmware = {'ci_run': None, 'commit': None, 'dir': PosixPath('/tmp/cadena-fw-9e80669/banco'), 'variant': 'bench', ...}
-run_dir = PosixPath('/home/rafael_rodriguez/villa/villa-nodo-clima-piloto/test-results/20261121T115644Z-5334375')
+run_dir = PosixPath('/home/usuario/villa/villa-nodo-clima-piloto/test-results/20261121T115644Z-5334375')
 tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-3/test_jrn_02_2_rollback_when_ne0')
 
     def test_jrn_02_2_rollback_when_new_image_never_operative(testbench, dut_slot, dut_mac, firmware, run_dir, tmp_path):
@@ -99,7 +99,7 @@ __________________________ test_tc_ota_06_rejections ___________________________
 testbench = <testbench_driver.TestbenchDriver object at 0x7520fa684530>
 dut_slot = 'SLOT1', dut_mac = 'XX:XX:XX:XX:XX:XX'
 firmware = {'ci_run': None, 'commit': None, 'dir': PosixPath('/tmp/cadena-fw-9e80669/banco'), 'variant': 'bench', ...}
-run_dir = PosixPath('/home/rafael_rodriguez/villa/villa-nodo-clima-piloto/test-results/20261121T115644Z-5334375')
+run_dir = PosixPath('/home/usuario/villa/villa-nodo-clima-piloto/test-results/20261121T115644Z-5334375')
 tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-3/test_tc_ota_06_rejections0')
 
     def test_tc_ota_06_rejections(testbench, dut_slot, dut_mac, firmware, run_dir, tmp_path):
@@ -142,7 +142,7 @@ ___________________ test_tc_ota_07_retained_command_ignored ____________________
 testbench = <testbench_driver.TestbenchDriver object at 0x7520fa684530>
 dut_slot = 'SLOT1', dut_mac = 'XX:XX:XX:XX:XX:XX'
 firmware = {'ci_run': None, 'commit': None, 'dir': PosixPath('/tmp/cadena-fw-9e80669/banco'), 'variant': 'bench', ...}
-run_dir = PosixPath('/home/rafael_rodriguez/villa/villa-nodo-clima-piloto/test-results/20261121T115644Z-5334375')
+run_dir = PosixPath('/home/usuario/villa/villa-nodo-clima-piloto/test-results/20261121T115644Z-5334375')
 tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-3/test_tc_ota_07_retained_comman0')
 
     def test_tc_ota_07_retained_command_ignored(testbench, dut_slot, dut_mac, firmware, run_dir, tmp_path):
@@ -186,7 +186,7 @@ ___________________ test_tc_ota_08_missing_asset_http_error ____________________
 testbench = <testbench_driver.TestbenchDriver object at 0x7520fa684530>
 dut_slot = 'SLOT1', dut_mac = 'XX:XX:XX:XX:XX:XX'
 firmware = {'ci_run': None, 'commit': None, 'dir': PosixPath('/tmp/cadena-fw-9e80669/banco'), 'variant': 'bench', ...}
-run_dir = PosixPath('/home/rafael_rodriguez/villa/villa-nodo-clima-piloto/test-results/20261121T115644Z-5334375')
+run_dir = PosixPath('/home/usuario/villa/villa-nodo-clima-piloto/test-results/20261121T115644Z-5334375')
 tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-3/test_tc_ota_08_missing_asset_h0')
 
     def test_tc_ota_08_missing_asset_http_error(testbench, dut_slot, dut_mac, firmware, run_dir, tmp_path):
@@ -228,7 +228,7 @@ ________________ test_tc_ota_09_untrusted_certificate_tls_error ________________
 testbench = <testbench_driver.TestbenchDriver object at 0x7520fa684530>
 dut_slot = 'SLOT1', dut_mac = 'XX:XX:XX:XX:XX:XX'
 firmware = {'ci_run': None, 'commit': None, 'dir': PosixPath('/tmp/cadena-fw-9e80669/banco'), 'variant': 'bench', ...}
-run_dir = PosixPath('/home/rafael_rodriguez/villa/villa-nodo-clima-piloto/test-results/20261121T115644Z-5334375')
+run_dir = PosixPath('/home/usuario/villa/villa-nodo-clima-piloto/test-results/20261121T115644Z-5334375')
 tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-3/test_tc_ota_09_untrusted_certi0')
 
     def test_tc_ota_09_untrusted_certificate_tls_error(testbench, dut_slot, dut_mac, firmware, run_dir, tmp_path):
@@ -270,7 +270,7 @@ __________________________ test_tc_ota_10_bad_images ___________________________
 testbench = <testbench_driver.TestbenchDriver object at 0x7520fa684530>
 dut_slot = 'SLOT1', dut_mac = 'XX:XX:XX:XX:XX:XX'
 firmware = {'ci_run': None, 'commit': None, 'dir': PosixPath('/tmp/cadena-fw-9e80669/banco'), 'variant': 'bench', ...}
-run_dir = PosixPath('/home/rafael_rodriguez/villa/villa-nodo-clima-piloto/test-results/20261121T115644Z-5334375')
+run_dir = PosixPath('/home/usuario/villa/villa-nodo-clima-piloto/test-results/20261121T115644Z-5334375')
 tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-3/test_tc_ota_10_bad_images0')
 
     def test_tc_ota_10_bad_images(testbench, dut_slot, dut_mac, firmware, run_dir, tmp_path):
@@ -312,7 +312,7 @@ ____________________ test_tc_ota_11_ap_lost_during_download ____________________
 testbench = <testbench_driver.TestbenchDriver object at 0x7520fa684530>
 dut_slot = 'SLOT1', dut_mac = 'XX:XX:XX:XX:XX:XX'
 firmware = {'ci_run': None, 'commit': None, 'dir': PosixPath('/tmp/cadena-fw-9e80669/banco'), 'variant': 'bench', ...}
-run_dir = PosixPath('/home/rafael_rodriguez/villa/villa-nodo-clima-piloto/test-results/20261121T115644Z-5334375')
+run_dir = PosixPath('/home/usuario/villa/villa-nodo-clima-piloto/test-results/20261121T115644Z-5334375')
 tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-3/test_tc_ota_11_ap_lost_during_0')
 
     def test_tc_ota_11_ap_lost_during_download(testbench, dut_slot, dut_mac, firmware, run_dir, tmp_path):
@@ -354,7 +354,7 @@ _____________________ test_tc_ota_12_busy_during_download ______________________
 testbench = <testbench_driver.TestbenchDriver object at 0x7520fa684530>
 dut_slot = 'SLOT1', dut_mac = 'XX:XX:XX:XX:XX:XX'
 firmware = {'ci_run': None, 'commit': None, 'dir': PosixPath('/tmp/cadena-fw-9e80669/banco'), 'variant': 'bench', ...}
-run_dir = PosixPath('/home/rafael_rodriguez/villa/villa-nodo-clima-piloto/test-results/20261121T115644Z-5334375')
+run_dir = PosixPath('/home/usuario/villa/villa-nodo-clima-piloto/test-results/20261121T115644Z-5334375')
 tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-3/test_tc_ota_12_busy_during_dow0')
 
     def test_tc_ota_12_busy_during_download(testbench, dut_slot, dut_mac, firmware, run_dir, tmp_path):
@@ -396,7 +396,7 @@ ______________ test_nfr_ota_01_measurement_period_during_download ______________
 testbench = <testbench_driver.TestbenchDriver object at 0x7520fa684530>
 dut_slot = 'SLOT1', dut_mac = 'XX:XX:XX:XX:XX:XX'
 firmware = {'ci_run': None, 'commit': None, 'dir': PosixPath('/tmp/cadena-fw-9e80669/banco'), 'variant': 'bench', ...}
-run_dir = PosixPath('/home/rafael_rodriguez/villa/villa-nodo-clima-piloto/test-results/20261121T115644Z-5334375')
+run_dir = PosixPath('/home/usuario/villa/villa-nodo-clima-piloto/test-results/20261121T115644Z-5334375')
 tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-3/test_nfr_ota_01_measurement_pe0')
 
     def test_nfr_ota_01_measurement_period_during_download(testbench, dut_slot, dut_mac, firmware, run_dir, tmp_path):
@@ -438,7 +438,7 @@ _____________ test_tc_ota_17_abort_slow_download_then_new_command ______________
 testbench = <testbench_driver.TestbenchDriver object at 0x7520fa684530>
 dut_slot = 'SLOT1', dut_mac = 'XX:XX:XX:XX:XX:XX'
 firmware = {'ci_run': None, 'commit': None, 'dir': PosixPath('/tmp/cadena-fw-9e80669/banco'), 'variant': 'bench', ...}
-run_dir = PosixPath('/home/rafael_rodriguez/villa/villa-nodo-clima-piloto/test-results/20261121T115644Z-5334375')
+run_dir = PosixPath('/home/usuario/villa/villa-nodo-clima-piloto/test-results/20261121T115644Z-5334375')
 tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-3/test_tc_ota_17_abort_slow_down0')
 
     def test_tc_ota_17_abort_slow_download_then_new_command(testbench, dut_slot, dut_mac, firmware, run_dir, tmp_path):

@@ -12,7 +12,7 @@ _____________________ test_tc_time_05_publish_without_time _____________________
 testbench = <testbench_driver.TestbenchDriver object at 0x775cae440530>
 dut_slot = 'SLOT1', dut_mac = 'XX:XX:XX:XX:XX:XX'
 firmware = {'ci_run': None, 'commit': None, 'dir': PosixPath('/tmp/cadena-fw-9e80669/banco'), 'variant': 'bench', ...}
-run_dir = PosixPath('/home/rafael_rodriguez/villa/villa-nodo-clima-piloto/test-results/20261121T115558Z-5334375')
+run_dir = PosixPath('/home/usuario/villa/villa-nodo-clima-piloto/test-results/20261121T115558Z-5334375')
 tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-2/test_tc_time_05_publish_withou0')
 
 >   ???
@@ -244,7 +244,7 @@ During handling of the above exception, another exception occurred:
 testbench = <testbench_driver.TestbenchDriver object at 0x775cae440530>
 dut_slot = 'SLOT1', dut_mac = 'XX:XX:XX:XX:XX:XX'
 firmware = {'ci_run': None, 'commit': None, 'dir': PosixPath('/tmp/cadena-fw-9e80669/banco'), 'variant': 'bench', ...}
-run_dir = PosixPath('/home/rafael_rodriguez/villa/villa-nodo-clima-piloto/test-results/20261121T115558Z-5334375')
+run_dir = PosixPath('/home/usuario/villa/villa-nodo-clima-piloto/test-results/20261121T115558Z-5334375')
 tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-2/test_tc_time_06_sntp_retry_wit0')
 
 >   ???
@@ -287,7 +287,7 @@ _____________________ test_tc_time_08_reboot_without_sntp ______________________
 testbench = <testbench_driver.TestbenchDriver object at 0x775cae440530>
 dut_slot = 'SLOT1', dut_mac = 'XX:XX:XX:XX:XX:XX'
 firmware = {'ci_run': None, 'commit': None, 'dir': PosixPath('/tmp/cadena-fw-9e80669/banco'), 'variant': 'bench', ...}
-run_dir = PosixPath('/home/rafael_rodriguez/villa/villa-nodo-clima-piloto/test-results/20261121T115558Z-5334375')
+run_dir = PosixPath('/home/usuario/villa/villa-nodo-clima-piloto/test-results/20261121T115558Z-5334375')
 tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-2/test_tc_time_08_reboot_without0')
 
     def test_tc_time_08_reboot_without_sntp(testbench, dut_slot, dut_mac, firmware, run_dir, tmp_path):
@@ -329,7 +329,7 @@ _________________________ test_tc_wdt_02_task_watchdog _________________________
 testbench = <testbench_driver.TestbenchDriver object at 0x775cae440530>
 dut_slot = 'SLOT1', dut_mac = 'XX:XX:XX:XX:XX:XX'
 firmware = {'ci_run': None, 'commit': None, 'dir': PosixPath('/tmp/cadena-fw-9e80669/banco'), 'variant': 'bench', ...}
-run_dir = PosixPath('/home/rafael_rodriguez/villa/villa-nodo-clima-piloto/test-results/20261121T115558Z-5334375')
+run_dir = PosixPath('/home/usuario/villa/villa-nodo-clima-piloto/test-results/20261121T115558Z-5334375')
 tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-2/test_tc_wdt_02_task_watchdog0')
 
     def test_tc_wdt_02_task_watchdog(testbench, dut_slot, dut_mac, firmware, run_dir, tmp_path):
