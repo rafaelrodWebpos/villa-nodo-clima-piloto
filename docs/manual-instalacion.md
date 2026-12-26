@@ -1,6 +1,6 @@
 # Manual de instalación: nodo clima
 
-**Placa:** Waveshare ESP32-S3-DEV-KIT-N8R8 · **Sensor:** SHT41 · **FSD:** 0.9.14 · **Datos tomados del commit:** e96a696
+**Placa:** Waveshare ESP32-S3-DEV-KIT-N8R8 · **Sensor:** SHT41 · **FSD:** 0.9.14 · **Datos tomados del commit:** 9c94bbf
 
 Para el dueño de la casa y quien instala. Este nodo **solo mide y avisa**: no enciende ni corta nada.
 No se ha probado en obra.
@@ -41,12 +41,12 @@ El pin de alimentación del sensor puede venir marcado «VDD» o «VIN», según
 
 ## 3. Primera configuración
 
-1. Encienda el nodo. Sin configuración, abre un Wi-Fi sin clave llamado `clima-` y seis letras o números (FSD:1287, FSD:1487, `main/main.c:857`).
+1. Encienda el nodo. Sin configuración, abre un Wi-Fi sin clave llamado `clima-` y seis letras o números (FSD:1287, FSD:1487, `main/main.c:874`).
 2. Únase a ese Wi-Fi con el teléfono. Si el formulario no sale solo, abra `http://192.168.4.1/` (`components/portal/include/portal_cautivo.h:8`).
-3. Llene Wi-Fi, servidor MQTT, sitio y zona. Toque «Guardar y conectar» (`components/portal/include/portal_textos.h:32`).
-4. Si sale «Conectado. El nodo se reinicia…», quedó guardado (`components/portal/include/portal_textos.h:39`). Si sale «No se pudo conectar…», no se guardó nada: revise los datos (`components/portal/include/portal_textos.h:38`).
+3. Llene Wi-Fi, servidor MQTT, sitio y zona. «Servidor de hora (opcional)» se deja vacío: el nodo pide la hora al mismo servidor MQTT de la casa y, de respaldo, a `pool.ntp.org` (`components/portal/include/portal_textos.h:20`, `components/portal/include/portal_textos.h:21`, `components/hora/include/hora.h:12`). Toque «Guardar y conectar» (`components/portal/include/portal_textos.h:34`).
+4. Si sale «Conectado. El nodo se reinicia…», quedó guardado (`components/portal/include/portal_textos.h:41`). Si sale «No se pudo conectar…», no se guardó nada: revise los datos (`components/portal/include/portal_textos.h:40`).
 
-- El formulario cierra a los **10 minutos** (FSD:1307, `main/main.c:108`). Para abrirlo otra vez, desenchufe el nodo y vuelva a enchufarlo.
+- El formulario cierra a los **10 minutos** (FSD:1307, `main/main.c:110`). Para abrirlo otra vez, desenchufe el nodo y vuelva a enchufarlo.
 - Un nodo ya configurado **no** vuelve a abrir ese Wi-Fi aunque falle la red (FSD:758). Para cambiarle los datos hay que borrar su memoria por USB, y eso es del técnico (FSD:546). El comando está pendiente en el manual de usuario (`docs/UserDocumentation/Manual-de-usuario.md:63`).
 - Quien tenga el nodo en la mano puede sacarle la clave del Wi-Fi (FSD:1659). Si se pierde o se bota, cambie la clave.
 
@@ -66,9 +66,11 @@ Una falla aquí **nunca es una emergencia** (`docs/UserDocumentation/Guia-avisos
 
 Al llamar, diga qué vio, a qué hora (hora de RD), y si había luz y red.
 
+El mensaje `status` del nodo lleva desde el arranque cuántas veces perdió el Wi-Fi (`caidas_red`) y el servidor (`caidas_broker`), y los datos de la última caída (`ultima_caida`) (`components/publicador/publicador.c:75`). Los contadores vuelven a cero al reiniciar.
+
 ### Para el técnico: consola por USB-C
 
-Con una computadora y el mismo USB-C se lee la consola. El nodo mide cada 60 segundos (`main/main.c:918`).
+Con una computadora y el mismo USB-C se lee la consola. El nodo mide cada 60 segundos (`main/main.c:935`).
 
 | Línea | Qué significa | Qué hacer |
 |---|---|---|
@@ -78,6 +80,7 @@ Con una computadora y el mismo USB-C se lee la consola. El nodo mide cada 60 seg
 | `autoprueba: … res=falla …` | Falló tras tres lecturas seguidas (`components/autoprueba/include/autoprueba.h:23`) | Igual que «el sensor no contesta». Solo sale en firmware posterior a la v0.0.2 (sección 5) |
 | `con: … -> CONECTANDO_WIFI (…)` | Sin Wi-Fi, o el servidor faltó 10 minutos y el nodo se volvió a unir (FSD:654, FSD:696) | Revise router, señal y servidor |
 | `con: … -> CONECTANDO_BROKER (…)` | Tiene Wi-Fi, pero todavía no servidor MQTT (FSD:655) | Si no pasa de ahí, revise el servidor, su dirección y el usuario |
+| `sntp: inicio <servidor>` sin un `sntp: sincronizado` después | El nodo pide la hora y no le contestan (`main/main.c:390`). Sigue midiendo y publica sin hora (FSD:522) | Revise que el servidor de la casa dé la hora en la red |
 | `con: PORTAL -> ESPERA (portal_vence)` | Pasaron 10 minutos sin configurarlo (FSD:693) | Desenchufe y vuelva a enchufar |
 
 ## 5. Contradicciones entre el FSD y el código
@@ -86,10 +89,7 @@ Sin resolver: este manual no elige. Las decide el propietario o la próxima rond
 
 | Tema | El FSD dice | El código o el repo dice |
 |---|---|---|
-| Campos del formulario | Nueve, con el servidor de hora `sntp_host` opcional (FSD:1293, FSD:1509) | Ocho, sin `sntp_host` (`components/portal/include/portal_form.h:6`) |
-| Servidor de hora | Primero el servidor MQTT de la casa; `pool.ntp.org` solo de respaldo (FSD:1405) | Siempre `pool.ntp.org` (`main/main.c:350`): sin internet, el nodo no tiene hora |
-| Contador de caídas en `status` | `caidas_red`, `caidas_broker` y `ultima_caida` (FSD:1135, FSD:1169) | No están en `main/` ni en `components/` (`components/publicador/publicador.c:71`) |
-| Línea `autoprueba` | No está en la lista de líneas de consola (FSD:1543) | Sale al arrancar y cada hora (`main/main.c:927`). La v0.0.2 publicada no la trae |
+| Línea `autoprueba` | No está en la lista de líneas de consola (FSD:1543) | Sale al arrancar y cada hora (`main/main.c:944`). La v0.0.2 publicada no la trae |
 
 El FSD (FSD:8) y el manual de usuario (`docs/UserDocumentation/Manual-de-usuario.md:6`) dicen que no hay firmware, pero la v0.0.2 está publicada (`testing/release-v0.0.2.md:25`).
 
@@ -98,4 +98,4 @@ El FSD (FSD:8) y el manual de usuario (`docs/UserDocumentation/Manual-de-usuario
 - Todo lo marcado «por confirmar»: borneras, largos, protección contra picos, caja, fuente y luz de la placa.
 - Decidir las contradicciones de la sección 5.
 - El comando para borrar la memoria por USB.
-- Qué versión del firmware se instala. La v0.0.2 no trae los cambios de red del FSD §3.6 ni la autoprueba.
+- Qué versión del firmware se instala. La v0.0.2 no trae los cambios de red del FSD §3.6, ni la autoprueba, ni el servidor de hora y los contadores de caídas descritos en este manual: hace falta publicar una versión nueva.
