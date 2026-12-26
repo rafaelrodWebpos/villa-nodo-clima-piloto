@@ -19,7 +19,7 @@ from test_mqtt import MEDIDAS, _a_operativo, _ms, _nodo, _suscribir, configurado
 
 WIFI_UP = "con: CONECTANDO_WIFI -> CONECTANDO_BROKER (wifi_up)"
 SINC = re.compile(r"sntp: sincronizado ts=(\d+)")
-SINC_LIMITE_S = 30          # FR-TIME-01
+SINC_LIMITE_S = 75          # FR-TIME-01: 75 s si contesta solo el respaldo (el broker del banco no da la hora)
 TS_TOL_S = 2                # FR-MQTT-03
 
 
@@ -62,7 +62,7 @@ def _guardar(c, reg, msgs, t0):
 
 def test_jrn_01_6_sntp_and_measures(testbench, dut_slot, dut_mac, firmware, run_dir, tmp_path):
     """JRN-01.6 · FR-MED-01, FR-MQTT-01, FR-MQTT-03, FR-TIME-01 — AP con salida a Internet desde
-    que se levanta: «sntp: sincronizado» ≤ 30 s después de wifi_up (marcas del DUT) y hora_valida
+    que se levanta: «sntp: sincronizado» ≤ 75 s después de wifi_up (marcas del DUT) y hora_valida
     = true en el primer status posterior; llega en vivo una medida válida de cada tópico y la
     siguiente de temperatura 60 ± 1 s después; ts no nulo y |ts − llegada| ≤ 2 s. Pone su propia
     precondición (configurado), como JRN-01.7."""

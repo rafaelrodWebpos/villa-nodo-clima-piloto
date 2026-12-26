@@ -7,6 +7,7 @@ typedef enum {
     PORTAL_WIFI_SSID, PORTAL_WIFI_PASS,
     PORTAL_MQTT_HOST, PORTAL_MQTT_PORT, PORTAL_MQTT_USER, PORTAL_MQTT_PASS,
     PORTAL_SITIO, PORTAL_ZONA,
+    PORTAL_SNTP_HOST,                        /* opcional: vacío = mqtt_host (FR-TIME-07) */
     PORTAL_N_CAMPOS
 } portal_campo_t;
 

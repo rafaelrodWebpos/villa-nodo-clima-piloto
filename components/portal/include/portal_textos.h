@@ -17,6 +17,8 @@
 #define TX_PUERTO           "Puerto"
 #define TX_USUARIO_OPC      "Usuario (opcional)"
 #define TX_CLAVE_OPC        "Contraseña (opcional)"
+#define TX_SNTP_OPC         "Servidor de hora (opcional)"
+#define TX_AYUDA_SNTP       "Vacío = el mismo servidor de arriba (la hora la da el servidor de la casa)."
 
 #define TX_BLOQUE_UBICACION "Ubicación"
 #define TX_SITIO            "Sitio"
@@ -50,4 +52,5 @@
 #define TX_ERR_MQTT_PORT    "Escribe un número entre 1 y 65535."
 #define TX_ERR_MQTT_USER    "Hasta 64 caracteres."
 #define TX_ERR_MQTT_PASS    "Hasta 64 caracteres."
+#define TX_ERR_SNTP_HOST    "Déjalo vacío o escribe un nombre (letras, números, . y -) o una dirección IP, hasta 63 caracteres."
 #define TX_ERR_ID           "De 1 a 32 caracteres: minúsculas, números, - y _."

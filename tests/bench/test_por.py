@@ -11,7 +11,7 @@ from benchlib import (_after_last_reset, _boot_capture, _boot_ids, _lines, borra
 
 PORTAL_IP = "192.168.4.1"          # FSD §11.1: el servidor del portal
 NAMES_17 = {"wifi_ssid", "wifi_pass", "mqtt_host", "mqtt_port",
-            "mqtt_user", "mqtt_pass", "zona", "sitio"}
+            "mqtt_user", "mqtt_pass", "zona", "sitio", "sntp_host"}
 SECRETOS = {"wifi_pass", "mqtt_pass"}
 
 
@@ -33,7 +33,7 @@ def _en_portal(tb, slot, c, tmp_dir=None):
 
 
 def test_tc_por_02_get_form(testbench, dut_slot, run_dir, tmp_path):
-    """TC-POR-02 · FR-POR-03 (bench) — GET / sirve los 8 campos de §17, sin secretos rellenos."""
+    """TC-POR-02 · FR-POR-03 (bench) — GET / sirve los 9 campos de §17, sin secretos rellenos."""
     tb = testbench
     with case(tb, "TC-POR-02", "GET / sirve el formulario", run_dir, spec="TC-POR villa-nodo-clima-piloto") as c:
         ssid = _en_portal(tb, dut_slot, c, tmp_path)
@@ -64,7 +64,7 @@ def test_tc_por_02_get_form(testbench, dut_slot, run_dir, tmp_path):
             if n in SECRETOS:
                 assert 'type="password"' in t, f"{n} no es password"
                 assert not re.search(r'\bvalue="[^"]+"', t), f"{n} vuelve relleno (FR-POR-03, «No debe ocurrir»)"
-        c.passed(f"GET / en {ssid}: los 8 campos de §17, secretos vacíos")
+        c.passed(f"GET / en {ssid}: los 9 campos de §17, secretos vacíos")
 
 
 # Valores ficticios (nunca datos del banco ni de la vivienda): ningún envío es válido

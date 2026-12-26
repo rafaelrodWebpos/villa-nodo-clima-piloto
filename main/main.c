@@ -8,7 +8,7 @@
  * (guardar y reiniciar, o «no se pudo conectar»), y T01 en su parte de
  * arrancar el STA con la configuración guardada (E4). Pendiente, cada uno con su
  * test: el resto de §6.3. T08 arranca el cliente MQTT y SNTP (§13: una petición
- * cada 10 s sin hora válida, resincronización cada hora), T09/T10 reintentan la unión con el backoff de FR-CON-02 y T11–T16
+ * cada 10 s sin hora válida, al principal o al respaldo; resincronización cada hora), T09/T10 reintentan la unión con el backoff de FR-CON-02 y T11–T16
  * llevan el broker (§9): status online al conectar, medidas y status en cada
  * ciclo en OPERATIVO, Last Will offline. El ciclo de medición (FSD §5.4) lee
  * el SHT41 cada 60 s en cualquier estado y escribe E3.
@@ -38,6 +38,7 @@
 
 #include "conectividad.h"
 #include "conectividad_backoff.h"
+#include "conectividad_caidas.h"
 #include "diag_reset.h"
 #include "identidad.h"
 #include "medicion.h"
@@ -65,6 +66,7 @@ static const char *s_version;
  * Wi-Fi (tareas distintas): toda transición pasa por s_lock. */
 static con_estado_t s_estado = CON_ARRANQUE;
 static SemaphoreHandle_t s_lock;
+static caidas_t s_caidas;                      /* FR-MQTT-10/11: en RAM, a 0 en cada arranque; bajo s_lock */
 
 static portal_config_t s_pendiente;            /* datos del envío en prueba (T04..T06) */
 static portal_config_t s_cfg;                  /* configuración leída de la NVS (T01) */
@@ -133,6 +135,8 @@ static con_transicion_t transicion(con_evento_t ev, con_guardas_t g)
     if (t.fila) {
         s_estado = t.siguiente;   /* antes de la acción: un evento de la acción ya ve el estado nuevo */
         con_vigia_entrar(&s_vigia, t.siguiente, (uint32_t)(esp_timer_get_time() / 1000));
+        /* FR-MQTT-11: antes de la acción, para que el status de la T11 ya lleve la caída */
+        caidas_transicion(&s_caidas, origen, t.siguiente, ev, esp_timer_get_time() / 1000);
         ejecutar(origen, ev, t);
     }
     xSemaphoreGiveRecursive(s_lock);
@@ -179,10 +183,12 @@ static bool config_valida(void)
 {
     nvs_handle_t h;
     if (nvs_open("nodo", NVS_READONLY, &h) != ESP_OK) return false;
+    static union { portal_config_t v2; portal_config_v1_t v1; } blob;   /* la 1 se migra (sntp_host vacío) */
     portal_config_t c;
-    size_t len = sizeof c;
-    bool leida = nvs_get_blob(h, "cfg", &c, &len) == ESP_OK && len == sizeof c &&
-                 c.version == PORTAL_CONFIG_VERSION;
+    size_t len = sizeof blob;
+    /* La NVS no se reescribe al migrar: si la OTA vuelve atrás (T23), la imagen anterior sigue leyendo su registro */
+    bool leida = nvs_get_blob(h, "cfg", &blob, &len) == ESP_OK && portal_config_leer(&blob, len, &c) == 0;
+    memset(&blob, 0, sizeof blob);                              /* sin secretos fuera de s_cfg */
     nvs_close(h);
     if (!leida) return false;
     char puerto[6];
@@ -347,7 +353,7 @@ static void intentar_mqtt(void);
  * planificador lo tocan el tick (tarea esp_timer) y el aviso de sincronización
  * (tarea de lwIP): va bajo s_mux_hora, y fuera de él se escribe el log y se
  * llama a lwIP (nunca desde el aviso, que corre en la propia tarea de lwIP). */
-#define SNTP_SERVIDOR "pool.ntp.org"            /* FR-TIME-01 */
+/* FR-TIME-07/08: principal = sntp_host o mqtt_host (s_cfg, de la NVS); respaldo = HORA_RESPALDO */
 static hora_sntp_t s_hora;
 static portMUX_TYPE s_mux_hora = portMUX_INITIALIZER_UNLOCKED;
 static esp_timer_handle_t s_t_sntp;
@@ -367,20 +373,23 @@ static bool hora_valida(void)
 static void al_sincronizar(struct timeval *tv)
 {
     taskENTER_CRITICAL(&s_mux_hora);
-    hora_sincronizada(&s_hora, ahora_ms());
+    bool vale = hora_respuesta(&s_hora, ahora_ms(), (int64_t)tv->tv_sec, s_build_epoch);
     taskEXIT_CRITICAL(&s_mux_hora);
-    ESP_LOGI(TAG, "sntp: sincronizado ts=%lld", (long long)tv->tv_sec);      /* E6 */
+    if (vale) ESP_LOGI(TAG, "sntp: sincronizado ts=%lld", (long long)tv->tv_sec);      /* E6 */
 }
 
 static void al_tick_sntp(void *arg)
 {
     taskENTER_CRITICAL(&s_mux_hora);
     unsigned acc = hora_tick(&s_hora, ahora_ms());
+    bool respaldo = hora_al_respaldo(&s_hora);
     taskEXIT_CRITICAL(&s_mux_hora);
     if (acc & HORA_FALLO) ESP_LOGW(TAG, "sntp: fallo");                       /* E6 */
     if (acc & HORA_PEDIR) {
-        ESP_LOGI(TAG, "sntp: inicio %s", SNTP_SERVIDOR);                        /* E6 */
+        const char *srv = respaldo ? HORA_RESPALDO : hora_principal(s_cfg.sntp_host, s_cfg.mqtt_host);
+        ESP_LOGI(TAG, "sntp: inicio %s", srv);                                  /* E6, FR-TIME-08 */
         esp_sntp_stop();
+        esp_sntp_setservername(0, srv);                                         /* un servidor por intento */
         esp_sntp_init();
     } else if (esp_sntp_enabled()) {
         esp_sntp_stop();                        /* sincronizado o intento terminado: sin sondeo propio de lwIP */
@@ -393,7 +402,7 @@ static void sntp_configurar(const char *fecha, const char *hora)
     s_build_epoch = hora_build_epoch(fecha, hora);
     hora_iniciar(&s_hora);
     esp_sntp_setoperatingmode(ESP_SNTP_OPMODE_POLL);
-    esp_sntp_setservername(0, SNTP_SERVIDOR);
+    esp_sntp_setservername(0, HORA_RESPALDO);       /* se cambia en cada petición (al_tick_sntp) */
     sntp_set_time_sync_notification_cb(al_sincronizar);
     const esp_timer_create_args_t ts = {.callback = al_tick_sntp, .name = "sntp"};
     ESP_ERROR_CHECK(esp_timer_create(&ts, &s_t_sntp));
@@ -416,6 +425,9 @@ static void red_lista(void)
     esp_timer_start_once(s_t_primer_mqtt, 1000);   /* tras la línea con: de T08 (§6.6), muy dentro de su 1 s */
 #endif
     esp_timer_stop(s_t_sntp);
+    taskENTER_CRITICAL(&s_mux_hora);
+    hora_red_lista(&s_hora);                        /* FR-TIME-08: tras wifi_up, al principal */
+    taskEXIT_CRITICAL(&s_mux_hora);
     esp_timer_start_once(s_t_sntp, 500 * 1000);     /* primera petición tras la línea con: de T08 (FR-TIME-06) */
 }
 
@@ -596,11 +608,16 @@ static void publicar_status(void)
     char ota[OTA_DIAG_MAX];
     xSemaphoreTakeRecursive(s_lock, portMAX_DELAY);
     memcpy(ota, s_ota.valor, sizeof ota);
+    caidas_t c = s_caidas;
     xSemaphoreGiveRecursive(s_lock);
     pub_status_t st = {.online = true, .fw = s_version, .rssi = rssi, .reset = causa_reset(),
                        .uptime_s = (uint32_t)(esp_timer_get_time() / 1000000), .lecturas = s_lecturas,
-                       .err_sensor = s_err_sensor, .ota = ota, .hora_valida = hora_valida()};   /* FR-TIME-02 */
-    char json[256];
+                       .err_sensor = s_err_sensor, .ota = ota, .hora_valida = hora_valida(),   /* FR-TIME-02 */
+                       .caidas_red = c.red, .caidas_broker = c.broker, .hay_ultima = c.hay_ultima,    /* FR-MQTT-10/11 */
+                       .ult_tipo = caidas_nombre_tipo(c.ult_tipo), .ult_inicio_uptime_s = c.ult_inicio_uptime_s,
+                       .ult_duracion_s = c.ult_duracion_s};
+    st.ult_hay_inicio = caidas_inicio(&c, st.hora_valida, (int64_t)time(NULL), st.uptime_s, s_build_epoch, &st.ult_inicio);
+    char json[PUB_STATUS_MAX];
     if (pub_status_json(json, sizeof json, &st) > 0)
         esp_mqtt_client_publish(s_mqtt, s_top_status, json, 0, 1, 1);          /* §9.2: QoS 1, retain */
 }

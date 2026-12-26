@@ -4,6 +4,7 @@
  * valores no secretos conservados y secretos nunca rellenos. */
 #include <stdio.h>
 #include <string.h>
+#include "portal_textos.h"
 #include "portal_urlenc.h"
 #include "portal_validar.h"
 
@@ -15,7 +16,7 @@ int main(void)
 {
     /* Decodificación */
     char body[] = "wifi_ssid=Mi+Red%21&wifi_pass=clave%20123&mqtt_host=broker.local&mqtt_port=1883"
-                  "&mqtt_user=&sitio=sitio1&zona=Zona%231&desconocido=x&zona=otra&mqtt_pass=a%2Gb";
+                  "&mqtt_user=&sitio=sitio1&zona=Zona%231&sntp_host=ntp.example&desconocido=x&zona=otra&mqtt_pass=a%2Gb";
     const char *v[PORTAL_N_CAMPOS];
     portal_decodificar(body, v);
     ESPERA(IGUAL(v[PORTAL_WIFI_SSID], "Mi Red!"), "wifi_ssid '%s'", v[PORTAL_WIFI_SSID] ? v[PORTAL_WIFI_SSID] : "(null)");
@@ -24,6 +25,7 @@ int main(void)
     ESPERA(IGUAL(v[PORTAL_MQTT_PORT], "1883"), "mqtt_port");
     ESPERA(IGUAL(v[PORTAL_MQTT_USER], ""), "mqtt_user vacío presente");
     ESPERA(IGUAL(v[PORTAL_SITIO], "sitio1"), "sitio");
+    ESPERA(IGUAL(v[PORTAL_SNTP_HOST], "ntp.example"), "sntp_host");
     ESPERA(IGUAL(v[PORTAL_ZONA], "Zona#1"), "zona: la primera aparición cuenta");
     ESPERA(IGUAL(v[PORTAL_MQTT_PASS], "a%2Gb"), "%%XX mal formado se conserva literal: '%s'", v[PORTAL_MQTT_PASS] ? v[PORTAL_MQTT_PASS] : "(null)");
     char vacio[] = "";
@@ -55,6 +57,29 @@ int main(void)
            "no conserva los valores no secretos");
     ESPERA(strstr(html, "value=\"Zona#1\""), "no conserva el valor inválido de zona");
     ESPERA(!strstr(html, "corta"), "la contraseña inválida vuelve rellena");
+
+    /* sntp_host malo: rechazado, nombrado y conservado para corregirlo (TC-POR-15) */
+    char b3[] = "wifi_ssid=red-de-prueba&wifi_pass=&mqtt_host=broker.local&mqtt_port=1883&sitio=sitio1&zona=zona1&sntp_host=ntp_casa";
+    portal_decodificar(b3, v);
+    portal_validar(v, &r);
+    portal_form_t e = {.id = "clima-a1b2c3", .version = "0.3.0"};
+    memcpy(e.valores, v, sizeof e.valores);
+    memcpy(e.error, r.error, sizeof e.error);
+    ESPERA(r.n_errores == 1 && portal_form_html(html, sizeof html, &e) > 0 && strstr(html, "id=\"err-sntp_host\"") &&
+           strstr(html, "value=\"ntp_casa\""), "sntp_host malo sin su error o sin conservar");
+
+    /* El formulario más grande (todo con error y los valores que más crecen al escaparlos) cabe en 8192 */
+    static const int LARGO[PORTAL_N_CAMPOS] = {[PORTAL_WIFI_SSID] = 32, [PORTAL_MQTT_HOST] = 63, [PORTAL_MQTT_PORT] = 5,
+        [PORTAL_MQTT_USER] = 64, [PORTAL_SITIO] = 32, [PORTAL_ZONA] = 32, [PORTAL_SNTP_HOST] = 63};   /* maxlength de §17 */
+    static char largo[PORTAL_N_CAMPOS][65];
+    for (int i = 0; i < PORTAL_N_CAMPOS; i++) {
+        memset(largo[i], '"', (size_t)LARGO[i]);
+        e.valores[i] = largo[i];
+        e.error[i] = TX_ERR_SNTP_HOST;                   /* el mensaje más largo */
+    }
+    n = portal_form_html(html, sizeof html, &e);
+    ESPERA(n > 0, "el formulario más grande no cabe");
+    printf("formulario más grande: %zu de %zu bytes\n", n, sizeof html);
 
     /* Sin errores: sin aviso ni err-* */
     portal_form_t g = {.id = "clima-a1b2c3", .version = "0.3.0"};

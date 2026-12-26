@@ -165,7 +165,8 @@ def test_fork_02_internet_and_sntp_block(testbench, dut_slot, dut_mac, firmware,
     """FORK-02 — DUT en OPERATIVO con el broker del banco. Salida encendida: «sntp: sincronizado»
     en ≤ 90 s, status hora_valida = true y medidas con ts real (± 10 s del reloj de la laptop).
     Con SNTP bloqueado y el DUT reiniciado: ninguna sincronización en 75 s, «sntp: fallo» y
-    hora_valida = false. Desbloqueado: sincroniza en ≤ 40 s."""
+    hora_valida = false. Desbloqueado: sincroniza en ≤ 75 s (FSD 0.9.14: el banco sin NTP obliga a pasar por el
+    respaldo, FR-TIME-08)."""
     tb = testbench
     nodo = _nodo(dut_mac)
     base = f"sitio1/zona1/{nodo}"
@@ -216,7 +217,7 @@ def test_fork_02_internet_and_sntp_block(testbench, dut_slot, dut_mac, firmware,
                 c.step("Desbloquear SNTP")
                 t_u = time.time()
                 res["estado_unblock"] = _sntp_block(False)
-                hit = _esperar_regex(reg, SINCRONIZADO, t_u - 1, 40)
+                hit = _esperar_regex(reg, SINCRONIZADO, t_u - 1, 75)
                 res["sinc_unblock"] = (hit["text"].strip(), hit["ts"] - t_u) if hit else None
                 msgs = sub.mensajes()
         finally:
@@ -235,7 +236,7 @@ def test_fork_02_internet_and_sntp_block(testbench, dut_slot, dut_mac, firmware,
                f"- SNTP bloqueado: {_resumen(res['estado_block'])}; tras reiniciar el DUT, 75 s: "
                f"{len(res['fallos_block'])} «sntp: fallo», {len(res['sinc_block'])} sincronizaciones, "
                f"hora_valida en los status: {res['status_block']}",
-               f"- SNTP desbloqueado: " + (f"`{res['sinc_unblock'][0]}` a {res['sinc_unblock'][1]:.1f} s" if res["sinc_unblock"] else "sin sincronizar en 40 s"))
+               f"- SNTP desbloqueado: " + (f"`{res['sinc_unblock'][0]}` a {res['sinc_unblock'][1]:.1f} s" if res["sinc_unblock"] else "sin sincronizar en 75 s"))
         assert res["estado_on"]["internet"] and res["estado_on"]["rules_ok"]
         assert res["sinc"], "el DUT no sincronizó SNTP con la salida encendida"
         assert sm, "ningún status con hora_valida = true"

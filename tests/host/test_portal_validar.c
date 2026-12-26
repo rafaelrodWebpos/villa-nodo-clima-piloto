@@ -55,6 +55,11 @@ int main(void)
     OK(PORTAL_MQTT_HOST, "Broker-1.local"); OK(PORTAL_MQTT_HOST, "10.0.0.5");
     MAL(PORTAL_MQTT_HOST, "broker local"); MAL(PORTAL_MQTT_HOST, "broker_1"); MAL(PORTAL_MQTT_HOST, "mqtt://broker");
     MAL(PORTAL_MQTT_HOST, "10.0.0.256"); MAL(PORTAL_MQTT_HOST, "10.0.0"); MAL(PORTAL_MQTT_HOST, "10..0.5");
+    /* sntp_host (TC-POR-15): vacío o ausente, o la regla de mqtt_host */
+    OK(PORTAL_SNTP_HOST, ""); OK(PORTAL_SNTP_HOST, NULL); OK(PORTAL_SNTP_HOST, "ntp.example"); OK(PORTAL_SNTP_HOST, "192.0.2.10");
+    OK(PORTAL_SNTP_HOST, rep('n', 63)); MAL(PORTAL_SNTP_HOST, rep('n', 64));
+    MAL(PORTAL_SNTP_HOST, " "); MAL(PORTAL_SNTP_HOST, "ntp casa"); MAL(PORTAL_SNTP_HOST, "ntp_casa"); MAL(PORTAL_SNTP_HOST, "ntp://casa");
+    MAL(PORTAL_SNTP_HOST, "192.0.2.300"); MAL(PORTAL_SNTP_HOST, "192.0.2"); MAL(PORTAL_SNTP_HOST, "a,b");
     /* mqtt_port: 1–65535 */
     MAL(PORTAL_MQTT_PORT, ""); MAL(PORTAL_MQTT_PORT, "0"); OK(PORTAL_MQTT_PORT, "1"); OK(PORTAL_MQTT_PORT, "65535");
     MAL(PORTAL_MQTT_PORT, "65536"); MAL(PORTAL_MQTT_PORT, "18a3"); MAL(PORTAL_MQTT_PORT, "-1"); MAL(PORTAL_MQTT_PORT, "1883 ");

@@ -1,6 +1,6 @@
 /* L1 publicador — tópicos y payloads MQTT (FSD §9.2, §9.3): tópicos
  * <sitio>/<zona>/<nodo>/<medida|status> (FR-MQTT-01), payload de medida
- * (FR-MQTT-02) y `status` con los 9 campos de diagnóstico (FR-MQTT-08).
+ * (FR-MQTT-02) y `status` con los 12 campos de diagnóstico (FR-MQTT-08).
  * Núcleo puro, sin ESP-IDF; lo compila tests/host. Todas las funciones
  * devuelven la longitud escrita, o -1 si no cabe (el búfer queda vacío). */
 #pragma once
@@ -29,9 +29,17 @@ typedef struct {
     uint32_t err_sensor;
     const char *ota;        /* ninguno | en_curso | ok | rechazado:… | error:… */
     bool hora_valida;
+    uint32_t caidas_red, caidas_broker;    /* FR-MQTT-10 */
+    bool hay_ultima;                       /* false: "ultima_caida":null */
+    const char *ult_tipo;                  /* red | broker */
+    bool ult_hay_inicio;                   /* false: "inicio":null (sin hora válida, FR-MQTT-11) */
+    int64_t ult_inicio;
+    uint32_t ult_inicio_uptime_s, ult_duracion_s;
 } pub_status_t;
 
-/* Diagnóstico de §9.3 en su orden: estado, fw, rssi, reset, uptime_s, lecturas, err_sensor, ota, hora_valida */
+/* Diagnóstico de §9.3 en su orden: estado, fw, rssi, reset, uptime_s, lecturas, err_sensor, ota,
+ * hora_valida, caidas_red, caidas_broker, ultima_caida */
+#define PUB_STATUS_MAX 512                  /* el peor caso cabe (TC-MQTT-06) */
 int pub_status_json(char *buf, size_t cap, const pub_status_t *s);
 
 /* Last Will de `status` (§9.2) */
