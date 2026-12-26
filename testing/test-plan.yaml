@@ -2981,7 +2981,7 @@ tests:
       tipos (estado online|offline, enteros sin comillas, hora_valida booleano),
       escapa las cadenas, nunca escribe (null) y nunca trunca
     needs: [hosted-ci]
-    impl: tests/host/test_publicador.c   # caso mqtt02
+    impl: tests/host/test_publicador.c   # caso mqtt02 hasta 0.9.13; desde el firmware de 0.9.14 lo sustituye TC-MQTT-06 (caso mqtt06, incluye sus comprobaciones)
     status: successful
     commit: 56e2b85
     date: 2026-11-07
@@ -3101,7 +3101,8 @@ tests:
     evidence: "runs 38164183233 (producción, push) y 38164188670 (banco, workflow_dispatch) en el mismo commit"
 
   # --- FSD 0.9.14 (G2 y G6, tablero §26.6, propietario 2026-12-05): §3.7, fase 5 ---
-  # Sin firmware todavía (ronda siguiente): impl null, como TC-CON-16 a 18 en 0.9.12.
+  # Firmware escrito el 2026-12-26 (H-111): las filas host y other tienen impl; las de banco
+  # (TC-MQTT-07, TC-TIME-10) siguen en null hasta su ronda de banco.
   - id: TC-DIAG-02
     shape: atomic
     kind: standard
@@ -3118,7 +3119,7 @@ tests:
       caída, lo de antes de la primera OPERATIVO ni T06; saturación en 2³² − 1; tipo,
       inicio_uptime_s y duracion_s (desde el evento que la abrió hasta T11); inicio null sin hora
       válida; un reinicio pone todo en 0 y ultima_caida en null
-    impl: null   # sin firmware: ronda siguiente (§3.7)
+    impl: tests/host/test_caidas.c
   - id: TC-MQTT-06
     shape: atomic
     kind: standard
@@ -3133,7 +3134,7 @@ tests:
       antes sin cambio y caidas_red, caidas_broker, ultima_caida al final); "ultima_caida":null
       antes de la primera caída; el objeto con tipo, inicio, inicio_uptime_s y duracion_s; "inicio":null
       sin hora válida; nunca inicio = 0. Sustituye a TC-MQTT-02 (9 campos) cuando llegue el firmware
-    impl: null   # sin firmware: ronda siguiente (§3.7)
+    impl: tests/host/test_publicador.c   # caso mqtt06
   - id: TC-MQTT-07
     shape: atomic
     kind: standard
@@ -3149,7 +3150,7 @@ tests:
       parado → caidas_broker +1, tipo broker, duracion_s 110–195; |inicio − corte| ≤ 15 s; contadores
       nunca bajan sin boot:; reset del banco → 0, 0 y ultima_caida null; ninguna línea boot:
       durante los cortes
-    impl: null   # sin firmware: ronda siguiente (§3.7)
+    impl: null   # firmware escrito (H-111); falta la prueba de banco
   - id: TC-TIME-09
     shape: atomic
     kind: standard
@@ -3165,7 +3166,7 @@ tests:
       (broker.example, ntp.example, 192.0.2.10); planificador: el primer intento al principal,
       alterna tras cada fallo de 30 s, sigue pidiendo cada ≤ 15 s sin ninguno, y la
       resincronización empieza por el principal. Amplía TC-TIME-07
-    impl: null   # sin firmware: ronda siguiente (§3.7)
+    impl: tests/host/test_hora_servidor.c
   - id: TC-TIME-10
     shape: atomic
     kind: standard
@@ -3180,7 +3181,7 @@ tests:
       sntp_host vacío; reset del banco: primera «sntp: inicio <mqtt_host>», tras su «sntp: fallo»
       «sntp: inicio pool.ntp.org» y «sntp: sincronizado» en ≤ 75 s desde wifi_up; hora_valida
       true; ninguna línea boot: ni medida perdida
-    impl: null   # sin firmware: ronda siguiente (§3.7)
+    impl: null   # firmware escrito (H-111); falta la prueba de banco
   - id: TC-TIME-11
     shape: atomic
     kind: standard
@@ -3223,7 +3224,7 @@ tests:
       SNTP compilado es pool.ntp.org; el principal se lee de la NVS; sntp_host arranca vacío (el
       octavo campo de cadena de C-CFG-01). scripts/ci/c_cfg_01.py suma el campo en la ronda de
       firmware
-    impl: null   # sin firmware: ronda siguiente (§3.7)
+    impl: .github/workflows/ci.yml#config-checks (scripts/ci/c_cfg_01.py)
   - id: TC-POR-15
     shape: atomic
     kind: standard
@@ -3238,7 +3239,7 @@ tests:
       sntp_host vacío o con la regla de mqtt_host (1–63 [A-Za-z0-9.-], IPv4 decimal válida si
       solo tiene cifras y puntos) y rechaza, nombrando solo ese campo, 64 caracteres, «_»,
       espacio o una IPv4 mala. Amplía TC-POR-03 y TC-POR-04
-    impl: null   # sin firmware: ronda siguiente (§3.7)
+    impl: tests/host/test_portal_validar.c   # con test_portal_form.c (9 campos), test_portal_envio.c (error y formulario más grande) y test_portal_config.c (migración de la versión 1)
 
 # El journey en el job verify (build.yml) corre sobre la imagen de PRODUCCIÓN
 # del tag (opción a, propietario, 2026-11-02). Pasos que usan algo que solo
@@ -3390,6 +3391,25 @@ fsd_pending:   # no bloqueantes del checker de la puerta 01 sobre cf744e1 (FSD 0
       MAC, IP ni SSID. Firmware y pruebas de host en el PR de la autoprueba (components/autoprueba,
       tests/host/test_autoprueba.c); falta su fila TC y la prueba de banco que lea la línea por
       /api/serial/output.
+  - id: CABECERA-FIRMWARE
+    origin: revisión del FSD contra el código (H-111, 2026-12-26)
+    text: >
+      Cabecera, applicable_firmware_version: dice «ninguna todavía» y ya hay releases v0.0.1 y
+      v0.0.2 publicadas. Poner la versión a la que aplica en la próxima ronda del FSD.
+  - id: HORA-RESPUESTA-MALA
+    origin: H-111 (2026-12-26), al llevar G6 al firmware
+    text: >
+      §13: decir qué pasa si un servidor contesta con una hora anterior al build (p. ej., la Pi sin
+      internet y con la batería del RTC agotada). El firmware lo trata como intento sin respuesta: no
+      escribe «sntp: sincronizado», el intento falla a los 30 s y pasa al otro servidor (FR-TIME-02,
+      FR-TIME-06, FR-TIME-08; TC-TIME-09). Si pasa en una resincronización, la hora deja de ser válida,
+      porque lwIP ya cambió el reloj, y el nodo vuelve a pedir enseguida.
+  - id: TIME-03-PLAZO
+    origin: H-111 (2026-12-26)
+    text: >
+      Contrato bench⁺ de FR-TIME-03: pide hora válida ≤ 30 s tras desbloquear SNTP. Con la alternancia
+      de FR-TIME-08 y un broker sin NTP, el turno del respaldo puede tardar algo más de 30 s. Aclarar si
+      ahí vale el plazo de 75 s de FR-TIME-01. No afecta al código ni al test, que admite ≤ 90 s.
 fsd_applied:
   - applied_in: 0.9.14
     id: G2-G6

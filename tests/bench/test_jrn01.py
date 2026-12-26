@@ -367,7 +367,7 @@ OTA_VALOR = re.compile(r"^(ninguno|en_curso|ok|rechazado:(payload|host|ruta|mism
 
 
 def _tipos_status(st):
-    """Errores de §9.3 en un status: los 9 campos con su tipo (bool no cuenta como entero)."""
+    """Errores de §9.3 en un status: los 12 campos con su tipo (bool no cuenta como entero)."""
     def entero(v): return isinstance(v, int) and not isinstance(v, bool)
     reglas = {
         "estado": lambda v: v == "online",
@@ -379,6 +379,12 @@ def _tipos_status(st):
         "err_sensor": lambda v: entero(v) and v >= 0,
         "ota": lambda v: isinstance(v, str) and bool(OTA_VALOR.match(v)),
         "hora_valida": lambda v: isinstance(v, bool),
+        "caidas_red": lambda v: entero(v) and v >= 0,
+        "caidas_broker": lambda v: entero(v) and v >= 0,
+        "ultima_caida": lambda v: v is None or (
+            isinstance(v, dict) and set(v) == {"tipo", "inicio", "inicio_uptime_s", "duracion_s"}
+            and v["tipo"] in ("red", "broker") and (v["inicio"] is None or entero(v["inicio"]))
+            and entero(v["inicio_uptime_s"]) and entero(v["duracion_s"])),
     }
     errores = [f"{k} ausente" for k in reglas if k not in st]
     errores += [f"{k}={st[k]!r}" for k, ok in reglas.items() if k in st and not ok(st[k])]
@@ -388,7 +394,7 @@ def _tipos_status(st):
 
 def test_jrn_01_4_broker_and_status(testbench, dut_slot, dut_mac, run_dir):
     """JRN-01.4 — con el AP y el broker del banco arriba, el nodo pasa a OPERATIVO (T11) y el
-    primer mensaje que publica es status online con los 9 campos de §9.3, retenido."""
+    primer mensaje que publica es status online con los 12 campos de §9.3, retenido."""
     import json
     from benchlib import esperar_lineas, primera, suscriptor_mqtt
     tb = testbench
@@ -454,7 +460,7 @@ def test_jrn_01_4_broker_and_status(testbench, dut_slot, dut_mac, run_dir):
         ret = [m for m in retenido if m["payload"]]
         assert ret and ret[0]["retain"], "status no quedó retenido en el broker (§9.2)"
         assert json.loads(ret[-1]["payload"]).get("estado") == "online", "el status retenido no dice online"
-        c.passed(f"T11, primer mensaje status online con los 9 campos (fw={st['fw']}, reset={st['reset']}), retenido")
+        c.passed(f"T11, primer mensaje status online con los 12 campos (fw={st['fw']}, reset={st['reset']}), retenido")
 
 
 # --------------------------------------------------------------------------

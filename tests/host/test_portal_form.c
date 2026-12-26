@@ -8,7 +8,7 @@ static int fallos;
 #define ESPERA(cond, ...) do { if (!(cond)) { fallos++; printf("FALLO %s:%d: ", __FILE__, __LINE__); printf(__VA_ARGS__); puts(""); } } while (0)
 
 static const char *NAMES_17[] = {"wifi_ssid", "wifi_pass", "mqtt_host", "mqtt_port",
-                                 "mqtt_user", "mqtt_pass", "zona", "sitio"};
+                                 "mqtt_user", "mqtt_pass", "zona", "sitio", "sntp_host"};
 
 /* Devuelve la etiqueta <input …> que lleva name="n", o NULL. */
 static const char *input_de(const char *html, const char *n, char *out, size_t cap)
@@ -38,13 +38,13 @@ int main(void)
     size_t n = portal_form_html(html, sizeof html, &f);
     ESPERA(n > 0 && n == strlen(html), "longitud %zu", n);
 
-    /* Los 8 campos de §17, cada uno una sola vez, en un <input> */
+    /* Los 9 campos de §17, cada uno una sola vez, en un <input> */
     for (size_t i = 0; i < sizeof NAMES_17 / sizeof *NAMES_17; i++) {
         char pat[64]; snprintf(pat, sizeof pat, "name=\"%s\"", NAMES_17[i]);
         ESPERA(cuenta(html, pat) == 1, "%s aparece %d veces", NAMES_17[i], cuenta(html, pat));
         ESPERA(input_de(html, NAMES_17[i], tag, sizeof tag), "%s no es un <input>", NAMES_17[i]);
     }
-    ESPERA(cuenta(html, "<input ") == 8, "hay %d <input> (esperados 8)", cuenta(html, "<input "));
+    ESPERA(cuenta(html, "<input ") == 9, "hay %d <input> (esperados 9)", cuenta(html, "<input "));
 
     /* Secretos: type=password, sin value, y el valor recibido no aparece en ningún sitio */
     const char *secretos[] = {"wifi_pass", "mqtt_pass"};
@@ -55,13 +55,17 @@ int main(void)
     ESPERA(!strstr(html, "SECRETO-"), "un secreto sale relleno");
 
     /* H-39: el teclado del teléfono no pone mayúsculas ni corrige en los campos de texto */
-    const char *texto[] = {"wifi_ssid", "mqtt_host", "mqtt_user", "sitio", "zona"};
-    for (int i = 0; i < 5; i++)
+    const char *texto[] = {"wifi_ssid", "mqtt_host", "mqtt_user", "sitio", "zona", "sntp_host"};
+    for (int i = 0; i < 6; i++)
         ESPERA(input_de(html, texto[i], tag, sizeof tag) && strstr(tag, "autocapitalize=\"none\"") &&
                strstr(tag, "autocorrect=\"off\"") && strstr(tag, "spellcheck=\"false\""), "%s sin los atributos de H-39", texto[i]);
 
     /* Puerto por defecto 1883 (§17) */
     ESPERA(input_de(html, "mqtt_port", tag, sizeof tag) && strstr(tag, "value=\"1883\""), "mqtt_port sin 1883: %s", tag);
+
+    /* sntp_host es opcional: ni obligatorio ni relleno por defecto (FR-TIME-07) */
+    ESPERA(input_de(html, "sntp_host", tag, sizeof tag) && !strstr(tag, "required") && !strstr(tag, "value=") &&
+           strstr(tag, "maxlength=\"63\""), "sntp_host: %s", tag);
 
     /* Envío al propio portal, por POST */
     ESPERA(strstr(html, "<form") && strstr(html, "method=\"post\"") && strstr(html, "action=\"/\""), "formulario sin POST a /");

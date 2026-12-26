@@ -19,7 +19,7 @@
 
 #define HTML_MAX 8192
 #define REFRESCO_S 1   /* «Probando…» se recarga cada segundo: «Conectado…» dura poco (T05) */
-#define BODY_MAX 1024      /* 8 campos de §17 con sus máximos, urlencoded, caben con holgura */
+#define BODY_MAX 1024      /* 9 campos de §17 con sus máximos, urlencoded (953 bytes en el peor caso) */
 
 static const char *TAG = "portal";
 static const char *s_id, *s_version;

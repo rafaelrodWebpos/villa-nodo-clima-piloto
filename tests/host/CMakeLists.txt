@@ -71,6 +71,7 @@ add_test(NAME TC-POR-14 COMMAND test_portal_origen)
 add_executable(test_portal_validar test_portal_validar.c ${COMP}/portal/portal_validar.c ${COMP}/portal/portal_form.c)
 target_include_directories(test_portal_validar PRIVATE ${COMP}/portal/include)
 add_test(NAME TC-POR-03 COMMAND test_portal_validar)
+add_test(NAME TC-POR-15 COMMAND test_portal_validar)   # con TC-POR-01 y TC-POR-04: 9 campos y sntp_host
 
 # TC-POR-04 · FR-POR-04 (respuesta a un envío inválido)
 add_executable(test_portal_envio test_portal_envio.c ${COMP}/portal/portal_urlenc.c ${COMP}/portal/portal_validar.c ${COMP}/portal/portal_form.c)
@@ -122,11 +123,16 @@ add_executable(test_diag_reset test_diag_reset.c ${COMP}/diagnostico/diag_reset.
 target_include_directories(test_diag_reset PRIVATE ${COMP}/diagnostico/include)
 add_test(NAME TC-DIAG-01 COMMAND test_diag_reset)
 
-# TC-MQTT-01 · FR-MQTT-02 y TC-MQTT-02 · FR-MQTT-08 (serializadores del publicador)
+# TC-MQTT-01 · FR-MQTT-02 y TC-MQTT-06 · FR-MQTT-08, FR-MQTT-11 (serializadores del publicador)
 add_executable(test_publicador test_publicador.c ${COMP}/publicador/publicador.c)
 target_include_directories(test_publicador PRIVATE ${COMP}/publicador/include)
 add_test(NAME TC-MQTT-01 COMMAND test_publicador mqtt01)
-add_test(NAME TC-MQTT-02 COMMAND test_publicador mqtt02)
+add_test(NAME TC-MQTT-06 COMMAND test_publicador mqtt06)
+
+# TC-DIAG-02 · FR-MQTT-10, FR-MQTT-11 (caídas sin reinicio)
+add_executable(test_caidas test_caidas.c ${COMP}/conectividad/conectividad.c ${COMP}/conectividad/conectividad_caidas.c)
+target_include_directories(test_caidas PRIVATE ${COMP}/conectividad/include)
+add_test(NAME TC-DIAG-02 COMMAND test_caidas)
 
 # TC-HA-01 · FR-HA-02, FR-HA-03 (generador de Discovery)
 add_executable(test_ha_discovery test_ha_discovery.c ${COMP}/ha_discovery/ha_discovery.c)
@@ -150,6 +156,11 @@ add_executable(test_hora test_hora.c ${COMP}/hora/hora.c)
 target_include_directories(test_hora PRIVATE ${COMP}/hora/include)
 add_test(NAME TC-TIME-02 COMMAND test_hora time02)
 add_test(NAME TC-TIME-07 COMMAND test_hora time07)
+
+# TC-TIME-09 · FR-TIME-07, FR-TIME-08 (elección del servidor y alternancia con el respaldo)
+add_executable(test_hora_servidor test_hora_servidor.c ${COMP}/hora/hora.c)
+target_include_directories(test_hora_servidor PRIVATE ${COMP}/hora/include)
+add_test(NAME TC-TIME-09 COMMAND test_hora_servidor)
 
 # Autoprueba (salud del hardware, decisión del propietario del 12-dic; formato común con nodo-agua)
 add_executable(test_autoprueba test_autoprueba.c ${COMP}/autoprueba/autoprueba.c)
