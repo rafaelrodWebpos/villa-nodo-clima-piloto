@@ -3240,6 +3240,19 @@ tests:
       solo tiene cifras y puntos) y rechaza, nombrando solo ese campo, 64 caracteres, «_»,
       espacio o una IPv4 mala. Amplía TC-POR-03 y TC-POR-04
     impl: tests/host/test_portal_validar.c   # con test_portal_form.c (9 campos), test_portal_envio.c (error y formulario más grande) y test_portal_config.c (migración de la versión 1)
+  - id: TC-TERM-01
+    # H-122 (Rafael, 27-dic-2026)
+    shape: atomic
+    kind: standard
+    wave: 1
+    phase: 4
+    tier: manual
+    nivel: confort
+    verifies: [NFR-WDT-01]
+    needs: []
+    expect: '4 h en caja cerrada (la caja definitiva, tapa puesta), con el nodo trabajando y la temperatura registrada (dentro de la caja y del ambiente) → registro de las 4 h sin huecos ni reinicios del nodo. Temperatura máxima admitida, puntos de medida y cadencia: por medir y por fijar (hojas de datos de las piezas de la caja). No debe: darse por cumplida sin el registro'
+    impl: null
+    status: not_run
 
 # El journey en el job verify (build.yml) corre sobre la imagen de PRODUCCIÓN
 # del tag (opción a, propietario, 2026-11-02). Pasos que usan algo que solo
