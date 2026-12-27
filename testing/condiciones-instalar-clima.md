@@ -19,7 +19,7 @@ el commit que dice su evidencia, no para `main` de hoy. «por medir» = no hay d
 | F2 | Se recupera solo de un cuelgue y de un reinicio | sesión del nodo, banco | filas TC-WDT y de conectividad del plan | sí | en banco (commits anteriores a `main` de hoy) | no |
 | F3 | Firmware de `main` con versión publicada y vuelta atrás | sesión del nodo + propietario (tag) | `v0.0.2` es anterior a los cambios de `main`; rollback de app: C-BLD-04 | sí | sin hacer (falta versión nueva) | sí (el tag) |
 | F4 | Arranque sin configuración o con la NVS dañada: estado seguro y aviso | sesión del nodo | filas TC-POR y TC-CFG del plan | sí | en banco (commits anteriores) | no |
-| F5 | Sensor SHT41 probado con el equipo real (regla 4.10) | sesión del nodo, banco | la señal I²C pasó antes; `sht41-wiring` está aparcada (13-dic, F-007) y sus pruebas quedan en xfail; el cableado definitivo se prueba en la casa (C2) | no | en banco (antes del 13-dic) | no (decidido el 13-dic) |
+| F5 | Sensor SHT41 probado con el equipo real (regla 4.10) | sesión del nodo, banco | TC-HW-05 y JRN-01.6 en verde el 13-dic tras corregir los pines (F-007; `test-results/20261213T173509-0400-1c6d28d/` para JRN-01.6, imagen `0.0.0-8cd0429`). `sht41-wiring` está en `available: yes`: ninguna prueba queda en xfail por el sensor. El cableado definitivo se prueba en la casa (C2) | no | en banco (13-dic; antes de los cambios posteriores de `main`) | no |
 | F6 | Puertas del nodo abiertas | sesión del nodo + revisor | `gate_verdicts` del plan: 01 y 02 `OPEN` (6-nov, sobre FSD 0.9.6). La puerta S1 (FSD §3.5) tiene `testing/puerta-s1.md` | sí | sin hacer (03 a 05 sin veredicto en `gate_verdicts`; 01 y 02 son de una versión anterior) | no |
 | F7 | 24 h (TC-WDT-01) sobre la primera versión completa; se repite tras un cambio grande | sesión del nodo, banco | `successful` en `d212ffa` (9-nov). No se repitió con ESP-IDF 6.0.3 (decisión del 20-nov, `testing/regresion-6.0.3.md`). El `when` de TC-WDT-01 aún la pide antes de instalar; 4.1 dice que CONFORT va solo con CI | por decidir | por decidir | **sí: ¿se corre antes de instalar?** |
 | F8 | Auditoría de seguridad de la fase | auditor independiente | `testing/auditoria-seguridad-fase-2.md` y su verificación; auditoría H-91 de la Fase 3: A3-02 y A3-03 hechos en `96a7bf7` (`testing/plan-fase-3.md`). Los cambios posteriores (G2, G6) no tienen auditoría de fase | sí | en laptop | no |
@@ -55,5 +55,5 @@ seguridad.
 ## Ya resuelto
 
 - 2026-11-20: TC-WDT-01 no se repitió en la regresión de ESP-IDF 6.0.3.
-- 2026-12-13: SHT41 del banco aparcado (regla 4.11).
+- 2026-12-13: el SHT41 del banco se aparcó (regla 4.11) y se desaparcó el mismo día: eran dos pines corridos (F-007).
 - FSD §4: sin Secure Boot, sin firma y sin cifrado de flash (riesgo aceptado).
