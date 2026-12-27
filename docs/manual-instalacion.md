@@ -39,6 +39,14 @@ El pin de alimentación del sensor puede venir marcado «VDD» o «VIN», según
 - [ ] El Wi-Fi del lugar es de **2,4 GHz**, con clave WPA2 o abierto. El nodo no usa 5 GHz (FSD:531).
 - [ ] Caja, grado de protección, altura, ventilación del sensor, fuente de 5 V y si el circuito va respaldado: **por confirmar**.
 
+### Preparación de la placa definitiva
+
+Los tres puntos están **pendientes: se hacen al preparar la placa definitiva**. Aprobados por el propietario el 26-dic-2026.
+
+- [ ] **Barniz protector.** Se aplica después de probar la placa y antes de instalarla. No cubra conectores, antena, relés ni sensores. Antes de aplicarlo, compruebe en la hoja de datos del módulo si pone condiciones. *Pendiente: se hace al preparar la placa definitiva.*
+- [ ] **Temperatura del regulador de 3,3 V.** Mídala con la caja cerrada y el nodo funcionando, antes de instalar. El límite sale de la hoja de datos del regulador que traiga la placa: **por definir** mientras no se conozca. *Pendiente: se hace al preparar la placa definitiva.*
+- [ ] **Conectores enchufables con tornillo** en los cables de campo, con la misma etiqueta en las dos mitades. *Pendiente: se hace al preparar la placa definitiva.*
+
 ## 3. Primera configuración
 
 1. Encienda el nodo. Sin configuración, abre un Wi-Fi sin clave llamado `clima-` y seis letras o números (FSD:1287, FSD:1487, `main/main.c:874`).
