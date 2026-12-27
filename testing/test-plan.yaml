@@ -3410,6 +3410,7 @@ fsd_pending:   # no bloqueantes del checker de la puerta 01 sobre cf744e1 (FSD 0
       Contrato bench⁺ de FR-TIME-03: pide hora válida ≤ 30 s tras desbloquear SNTP. Con la alternancia
       de FR-TIME-08 y un broker sin NTP, el turno del respaldo puede tardar algo más de 30 s. Aclarar si
       ahí vale el plazo de 75 s de FR-TIME-01. No afecta al código ni al test, que admite ≤ 90 s.
+  - {date: 2026-12-26, origen: "H-115", nota: "Diagnóstico del chip (H-115). El status (cada 60 s, o el periodo del nodo) lleva mem_min_kb: la RAM interna libre más baja desde el arranque (heap_caps_get_minimum_free_size, MALLOC_CAP_INTERNAL); y temp_chip_c: el sensor interno del ESP32-S3, en °C enteros, null si la lectura falla. Sin mensajes propios. Solo avisa: no corta, no reinicia ni cambia ningún estado. Los dos datos están aprobados para publicarse (propietario, 26-dic-2026). Umbrales PROPUESTOS, por medir en cada placa (la memoria, también durante una OTA): mem_min_kb < 40; temp_chip_c >= 75 en 10 status seguidos, se cierra con < 70. El aviso de HA no se activa hasta que el propietario apruebe los valores medidos."}
 fsd_applied:
   - applied_in: 0.9.14
     id: G2-G6
