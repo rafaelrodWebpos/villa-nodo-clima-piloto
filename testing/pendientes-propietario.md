@@ -148,6 +148,8 @@ Resueltos: FR-SEN-03 (2026-11-08, TC-SEN-04, H-70); JRN-01.7 con la imagen nueva
 
 ## 2026-12-13 · SHT41 de la ES32-1 APARCADO (decisión del propietario, regla 4.11)
 
+> **Ya no vale (mismo 13-dic):** se desaparcó al corregir los pines (F-007). Ver `sht41-wiring` en `testing/test-plan.yaml`.
+
 - La capacidad `sht41-wiring` está en `available: no`, con el campo `aparcada:` y su motivo: el cableado de dupont y protoboard del banco (F-007, ya actualizado por el PM). La señal I²C del SHT41 pasó con equipo real el 2026-11-01, y el clima es CONFORT.
 - `tests/bench/aparcadas.py` y el conftest ponen en xfail sin correr los 14 tests de banco que la necesitan: JRN-01.6, TC-LOG-03, TC-MED-01/02/06, TC-SEN-03/04/05, TC-HW-05, TC-WDT-01 y TC-TIME-03/04/05/06. Prueba de host: `tests/host/test_aparcadas.py`, que corre en la CI.
 - No se piden más fotos ni mediciones. El cableado definitivo se prueba en la villa (A-34). Para desaparcar: quitar `aparcada:` y volver a poner `available: yes` cuando la señal pase.
